@@ -2,7 +2,7 @@
 
 By Nick Polson and [Vadim Sokolov](https://orcid.org/0000-0002-6618-2965).
 
-[PDF](https://github.com/VadimSokolov/proofmark_book/releases/download/v1.0.0/proofmark_book.pdf), [source on GitHub](https://github.com/VadimSokolov/proofmark_book/tree/v1.0.0), [paperback on amazon.com](https://www.amazon.com/dp/B0HXMJXPLD)
+[PDF](https://github.com/VadimSokolov/proofmark_book/releases/download/v1.0.0/proofmark_book.pdf), [source on GitHub](https://github.com/VadimSokolov/proofmark_book/tree/v1.0.0), [paperback on amazon.com](https://www.amazon.com/dp/B0HXMJXPLD) [![DOI 10.5281/zenodo.25646105](https://zenodo.org/badge/DOI/10.5281/zenodo.25646105.svg)](https://doi.org/10.5281/zenodo.25646105)
 
 ## Description
 

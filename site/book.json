@@ -27,6 +27,7 @@
  "date_released": "2026-12-25",
  "publisher": "Independently published",
  "doi": "10.5281/zenodo.25646105",
+ "concept_doi": "10.5281/zenodo.25646104",
  "language": "en",
  "keywords": [
   "formal verification",
@@ -63,6 +64,9 @@
   "repository": "https://github.com/VadimSokolov/proofmark_book",
   "source": "https://github.com/VadimSokolov/proofmark_book/tree/v1.0.0",
   "doi": "https://doi.org/10.5281/zenodo.25646105",
+  "concept_doi": "https://doi.org/10.5281/zenodo.25646104",
+  "zenodo": "https://zenodo.org/records/25646105",
+  "doi_badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.25646105.svg",
   "print": "https://www.amazon.com/dp/B0HXMJXPLD"
  },
  "citation": {
