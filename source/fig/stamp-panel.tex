@@ -1,0 +1,14 @@
+% stamp-panel: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[tx/.style={font=\pmfa,text=pmink,anchor=north west,inner sep=0pt,align=left},sm/.style={font=\pmfc,text=pmgrey,anchor=north west,inner sep=0pt,align=left}]
+\draw[pmboxline,line width=0.8pt,rounded corners=2.5pt,fill=white] (0,0) rectangle (13.8,6.1);
+\fill[pmink,rounded corners=2.5pt] (0,5.35) rectangle (13.8,6.1); \fill[pmink] (0,5.35) rectangle (13.8,5.6);
+\node[white,font=\pmfa\fontseries{sb}\selectfont,anchor=west] at (0.3,5.72) {Company A \quad Product: Manual low bed with rail and mattress, model LB 4200};
+\fill[codebg,rounded corners=2.5pt] (0.4,0.4) rectangle (4.9,4.95);
+\node[tx,text=pmgrey,text width=3.7cm] at (0.75,4.6) {Product photo, price, specifications, add to cart};
+\draw[dsblue,line width=0.8pt,fill=white,rounded corners=2.5pt] (5.3,0.4) rectangle (13.4,4.95);
+\node[tx,font=\pmfa\fontseries{sb}\selectfont,text=dsblue] at (5.65,4.62) {Proofmark stamps};
+\node[font=\pmfc\fontseries{sb}\selectfont,text=pmorange,anchor=north east,inner sep=0pt] at (13.1,4.6) {Illustrative};
+\foreach \y/\a/\b in {3.88/Passes 2 named rules for skilled nursing/{flammability and entrapment rules, checked 2 Apr 2027},2.88/Supplier in good standing/{no open recall, 99.9\% confidence, 4 checks},1.88/Your contract price applied/{tier 2 discount, contract C 1177}}
+  {\node[anchor=north west,inner sep=0pt] at (5.65,\y) {\pmfa\pmok}; \node[tx] at (6.1,\y) {\a}; \node[sm] at (6.1,\y-0.4) {\b};}
+\node[sm,text=dsblue,font=\pmfc\fontseries{sb}\selectfont] at (5.65,0.86) {View rules, sources and proof $\rightarrow$};
+\end{tikzpicture}

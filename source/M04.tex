@@ -1,0 +1,158 @@
+\section{Law as code}\label{ch:law}
+
+Law is the largest body of precise rules that ordinary people must follow. It is also written for human judgment, full of exceptions, cross references, defined terms and deliberate vagueness.
+
+
+
+The idea of writing law as code is older than Lean. In the 1980s Marek Sergot, Robert Kowalski and colleagues at Imperial College translated the British Nationality Act 1981 into the logic programming language Prolog and found ambiguities the drafters had missed. In the 2010s governments took up the idea under the name rules as code. New Zealand's Better Rules program brought policy analysts, lawyers and programmers into the same room to draft legislation and its software version together. The OECD published a primer encouraging the practice. In France, researchers at Inria built Catala, a programming language for tax and benefit law whose syntax mirrors the structure of statutes and handles exceptions the way lawyers write them. In June 2026 the French family benefits fund signed a partnership with Inria to develop it further, and chose it as a key technology for its future work on calculating benefits.
+
+These projects showed that law can be executed. Most of them did little to prove things about it. A rules engine can compute a tax liability; by itself it does not prove that two provisions never conflict, that a procedure always produces a valid result, or that a change to one section leaves another unaffected. Catala has tools for some of these checks. Lean can state all of them and, where they are true, check a proof, and that is why the 2026 wave of Lean law projects matters.
+
+Two projects matter most here. Lexifina has put US federal and state law into Lean, and has written the 2025 US income tax there and searched it for loopholes. A second, \repo{lawlib}, no longer public when we checked on 21 December 2026, described, when we first read it, tax and benefit formulas with a date on every parameter. Appendix~\ref{app:repos} describes these and others. A thread on Zulip, the Lean community's chat forum, titled ``Legal and Lean'' began in April 2025 with a simple question, whether anyone had formalized a legal matter in Lean 4. By the end of 2026 the answer was yes, at scale.
+
+\section{How a statute becomes a rule}\label{sec:statute}
+
+\pmroom{77pt}
+\subsection{The anatomy of a statute}
+
+Most statutes, regulations and contract clauses are built from six kinds of parts. Each has a natural Lean counterpart.
+
+\begin{longtable}{>{\raggedright}p{2.68cm}>{\raggedright}p{6.09cm}>{\raggedright\arraybackslash}p{4.26cm}}
+\toprule
+\hd{Part} & \hd{Example} & \hd{Lean} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+Definitions & ``Landlord means the owner, agent, lessor or sublessor'' & \texttt{structure} or \texttt{def} \\*
+Conditions & ``If the landlord deducts for damage'' & implication $\to$ \\
+Duties & ``shall return the deposit'' & proposition that must hold \\
+Deadlines & ``within 45 days after the date the tenant vacates'' & arithmetic on dates \\
+Exceptions & ``except as provided in subsection (c)'' & priority ordering of rules \\*
+Amounts & ``an amount equal to two times the deposit'' & rational arithmetic \\
+\end{longtable}
+
+The hard parts are exceptions, dates and vague terms. The rest is mostly mechanical.
+
+\subsection{Exceptions and defaults}
+
+Lawyers write rules as defaults with exceptions: the general rule applies unless a special case applies, and the special case may itself have exceptions. Logicians call this defeasible reasoning. Catala was designed around it. In Lean, the simplest faithful encoding is an ordered list of cases, tried in priority order, where the first applicable case wins.
+
+\pmcodespace{6}
+\begin{lstlisting}
+def decideBy : List Case (*$\to$*) Tenancy (*$\to$*) Outcome (*$\to$*) Outcome
+  | [],      _, dflt => dflt
+  | c :: cs, t, dflt => if c.applies t then c.outcome t
+                        else decideBy cs t dflt
+\end{lstlisting}
+\snippetfrom{7}
+
+A \texttt{Case} holds a test, \texttt{applies}, and the \texttt{outcome} that follows when the test is met; \texttt{dflt} is the outcome under the general rule. The code keeps the logic of the statute and turns its order around: special cases are tried first, the general rule last. Proofs about the rule can then ask, for instance, whether two cases, neither of them written as an exception to the other, can apply to the same tenancy with different outcomes, which would indicate a drafting conflict.
+
+\subsection{Counting days}
+
+``Within 45 days'' looks simple. It is not. Does the day the tenant vacates count? What if the 45th day is a Sunday or a public holiday? Are these calendar days or business days? Is the deadline met by mailing or by receipt? Different statutes answer differently, and many do not answer at all, leaving the question to general rules of construction or to courts.
+
+A faithful Lean encoding makes every one of these choices explicit.
+
+\leanref{8}
+
+The first three become fields of the rule; the fourth, mailing or receipt, depends on which date goes into the record. Each of these choices is a question for the expert who signs off. If the statute is silent on one, the signoff records the interpretation chosen and its grade drops from A to B on the scale of Section~\ref{ch:product}, where A is an exact match and D allows no stamp. Writing the rule in Lean does not resolve the ambiguity; it makes the ambiguity impossible to overlook, which is the first step to resolving it.
+
+\subsection{Discretion and vague terms}
+
+Some legal terms are vague on purpose: ``reasonable wear and tear'', ``good faith'', ``adequate staffing'', ``promptly''. They delegate judgment to a person, usually a court or an inspector, who decides case by case. Lean cannot decide them, and Proofmark does not pretend to. Three approaches handle them honestly.
+
+\begin{enumerate}
+\item Leave them out. A deposit stamp can certify that a deposit was returned on time with an itemized statement, without certifying that the deductions were reasonable. The stamp says so.
+\pmkeep\item Use a safe harbor. Some regulators publish bright line guidance. An invented example would be ``staffing of at least one aide per fifteen residents is presumed adequate.'' A stamp can certify the safe harbor while noting that compliance with the general standard is a matter of judgment.
+\pmkeep\item Use evidence. Where a vague standard has been applied in many past cases, a Bayes ledger can report how often similar facts were found to comply. That is an evidence stamp, clearly labeled as such.
+\end{enumerate}
+
+\subsection{Cross references and amendments}
+
+Statutes refer to other statutes, and they change. Two practices keep a Lean law library maintainable.
+
+First, mirror the citation structure in the namespace structure, so that \texttt{Illinois.\allowbreak ILCS765.\allowbreak Act710.\allowbreak Section1} in Lean corresponds to the section a lawyer would cite. A cross reference in the text becomes an import and a qualified name in the code.
+
+Second, date everything. Following \repo{lawlib}, every parameter carries the date it took effect, and every rule version carries its effective date range. A stamp issued for 2027 uses the 2027 rule even if the rule changes in 2028. This is how lawyers already think, and it means a later change in the rule does not make an old stamp silently wrong.
+
+\leanref{9}
+
+
+
+\section{Contracts, conflicts and loopholes}
+
+Contracts are private law, and they are usually easier to formalize than statutes because the parties can choose to write them precisely. Some lawyers are doing exactly that. One attorney who shares templates on GitHub and X structures agreements with a worksheet style order form at the front containing all the deal specific terms, so that the rest of the contract is reusable and the variable parts are separated from the fixed text. A contract written that way is most of the way to a Lean structure: the order form becomes a record, the fixed text becomes rules over that record.
+
+Proofmark's procurement stamps depend on this. Price schedules, tier discounts, rebates, renewal notices and insurance requirements are already numbers and dates in most supply contracts. Encoding them is straightforward; the value comes from checking every invoice against them, every night.
+
+\subsection{Finding conflicts and loopholes}
+
+Formalization does more than check compliance. Once a body of rules is in Lean, you can ask questions about the rules themselves.
+
+\begin{itemize}
+\item Consistency: can any record fall under two provisions that demand different outcomes?
+\pmkeep\item Completeness: is there any record to which no provision applies?
+\item Monotonicity: if a tenant leaves less damage and owes less rent, can the refund ever~fall?
+\pmkeep\item Loopholes: is there a strategy that satisfies every rule while defeating the evident purpose?
+\end{itemize}
+
+Lexifina's loophole search on the income tax is an example of the last. Its finding that some couples could deduct more by filing separately than jointly is the kind of result a drafting office would want to know before a law passes, not after. In the long run, we expect legislatures and regulators to formalize their own drafts before enactment, the way engineers run tests before shipping code.
+
+\pmroom{158pt}
+\subsection{What Proofmark encodes and what it does not}
+
+\begin{keybox}[The line]
+Proofmark encodes rules with precise conditions, deadlines, amounts and required documents, signed off by a named expert: a licensed lawyer where the source is law, the customer's own team where the source is its contract. It does not encode rules that require legal judgment, and it never tells a customer what the law requires of them. A stamp says that a named rule, as read by a named expert, holds on named data. Everything else is the customer's lawyer's job.
+\end{keybox}
+
+That line is meant to keep Proofmark clear of the rules against the unauthorized practice of law, which counsel should confirm in each state, and it keeps the stamp honest. It also leaves an enormous amount of territory. The Illinois hospital licensing code alone contains many precise requirements about staffing plans, committee meetings, reports, record keeping and required policies. Much compliance work is checking precise rules, not exercising judgment.
+
+\section{Arguments, disagreement and human connection}\label{ch:arguments}
+
+Not every use of Lean is commercial. Some of the Lean posts shared on X in 2026 had nothing to do with money. One was an attempt to settle an argument. This section is about what Lean can and cannot do for disagreement between people, and why it matters for a business built on trust.
+
+\subsection{The argument with his wife}
+
+In 2026 an AI practitioner posted on X about trying to formalize an argument with his wife in Lean. The post is funny because it is recognizable. Everyone has been in an argument that went in circles, where each person was sure the other was being illogical. The fantasy of a referee that could check the logic, and say who was right, is Leibniz's fantasy from Chapter~\ref{ch:verify}.
+
+Try it and you discover that the logic is rarely the problem. Most arguments are not about whether conclusions follow from premises. They are about which premises are true, which words mean what, and what each person wants. Lean forces you to write all three down. That is where its value lies.
+
+\subsection{An argument as a proof}
+
+Suppose two partners disagree about whether to spend a holiday with one family or the other. Each believes the other's reasoning is flawed. Written in Lean, the argument starts with a record of the holiday (who hosts, how long the trip is, who hosted last year, what the children prefer) and one rule for each partner.
+
+\leanref{10}
+
+The moment the rules are written, the argument changes. Partner A's rule is about fairness over time; partner B's is about this year's travel and the children. Neither is illogical. They are using different criteria. Once the options are listed, Lean can prove whether any of them satisfies both rules and, if none does, which criteria clash. The disagreement is no longer about who is reasoning badly; it is about which value to weigh more. That is a conversation people can have.
+
+\subsection{Finding the crux}
+
+Philosophers and debaters call the premise on which a disagreement turns the crux. A useful practice in any argument is to find a statement such that, if you changed your mind about it, you would change your conclusion. Lean helps. Given two sets of premises that lead to opposite conclusions, you can remove premises and check whether the contradiction can still be proved. A smallest set whose removal dissolves it is a crux.
+
+In business disputes the same technique is valuable. Two parties disagree about whether an invoice is payable. Encoded in Lean, the dispute often turns out to rest on a single clause read two ways: whether ``delivery'' means shipment or receipt, say. Once the crux is found, the dispute is about one sentence, and one sentence can be negotiated.
+
+\subsection{Agreeing to disagree}
+
+In 1976 Robert Aumann proved a striking theorem: two people who share a common prior and whose posterior beliefs about an event are common knowledge cannot have different posteriors. Rational people with the same starting assumptions, whose beliefs are common knowledge (each knows them, knows that the other knows them, and so on), cannot agree to disagree. In 2026 Axiom Math published a Lean formalization of the theorem.
+
+The theorem is not a description of how people behave. People agree to disagree all the time. It is a diagnosis. If two people persistently disagree, at least one of the conditions fails: they started from different priors, or their beliefs are not common knowledge, or one of them is not updating on evidence. Each failure suggests a remedy. Different priors can be made explicit. Unknown beliefs can be stated. Failure to update can be pointed out, gently.
+
+The Bayes ledger of Appendix~\ref{ch:bayes} is, among other things, a tool for making these conditions visible. Two parties who look at the same ledger, with the same likelihood ratios, start from the same evidence. If they still disagree, the disagreement is located in the prior, and the prior can be discussed.
+
+\subsection{What Lean cannot do}
+
+Lean cannot tell you what you value, whether you are being kind, or whether the relationship is worth more than being right. An argument that is really about feeling unheard will not be resolved by a proof that the other person's syllogism is valid. Lean is a tool for clarity, and clarity is necessary but not sufficient for agreement.
+
+The honest use of Lean in personal disagreement is narrow: write down the rules each person is using, check whether they are consistent, find the crux, and then talk. That is also the honest use of Lean in business. A stamp does not make a supplier trustworthy. It makes one specific claim checkable, so that trust can be extended or withheld on evidence.
+
+\subsection{Why this matters for Proofmark}
+
+Two lessons carry over.
+
+First, most disputes are about premises and meanings, not logic. In Proofmark's terms, most disputes are about statement fidelity and data, not proofs. That is why the signoff and the ledger matter as much as the kernel.
+
+Second, making the rules explicit changes the conversation. When a landlord and a tenant look at the same deposit stamp, with the rule in plain English, the source text and, where the landlord shares them, the dates and any counterexample, the argument is no longer about who is lying. It is about one record and one rule. Most of the time, that is an argument that settles quickly. The cost of settling disputes is one of the transaction costs that the economist Ronald Coase studied (Chapter~\ref{ch:decade}), and lowering it is a large part of what a stamp is for.

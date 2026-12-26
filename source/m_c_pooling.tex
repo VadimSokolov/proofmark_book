@@ -1,0 +1,77 @@
+\section{Hierarchical pooling of likelihood ratios}\label{app:pooling}
+
+Likelihood ratios in a ledger are estimated from data, and new customers have few past audits. This section shows how hierarchical models let each customer's estimates borrow strength from others, and how to carry estimation uncertainty into the ledger.
+
+\subsection{Detection probabilities as binomial data}
+
+Consider a check, such as an audit of training records, applied at facility $j$. Let $\theta_j$ be the probability that the check detects a violation when one exists. Over past audits with known violations, the check detected $y_j$ of $n_j$. The likelihood is binomial,
+\[
+y_j\mid\theta_j\sim\mathrm{Binomial}(n_j,\theta_j).
+\]
+With few audits, the raw estimate $y_j/n_j$ is noisy: two detections in two audits gives an estimate of 1, which would imply an infinite likelihood ratio for a negative result.
+
+\subsection{The beta binomial model}
+
+Assume the facilities' detection probabilities are drawn from a common beta distribution,
+\[
+\theta_j\sim\mathrm{Beta}(a,b),
+\]
+with mean $\mu=a/(a+b)$ and concentration $m=a+b$. The beta is conjugate to the binomial, so
+\[
+\theta_j\mid y_j\sim\mathrm{Beta}(a+y_j,\;b+n_j-y_j),
+\]
+and the posterior mean is
+\[
+\E[\theta_j\mid y_j]=\frac{a+y_j}{a+b+n_j}
+=\frac{m}{m+n_j}\,\mu+\frac{n_j}{m+n_j}\,\frac{y_j}{n_j}.
+\]
+The posterior mean is a weighted average of the group mean and the facility's own rate, with weight on its own data growing as $n_j$ grows. This is shrinkage. A facility with two detections in two audits, in a group with $\mu=0.8$ and $m=20$, gets $\E[\theta_j]=(16+2)/(20+2)\approx 0.82$, not 1.
+
+\subsection{Estimating the hyperparameters}
+
+The hyperparameters $a,b$ can be given a prior and integrated out, or estimated from all facilities together, an empirical Bayes approach. By the method of moments, let $\bar p$ and $s^2$ be the mean and variance of the observed rates $y_j/n_j$ across facilities with similar $n_j=n$. The beta binomial variance of a rate is
+\[
+\mathrm{Var}\!\left(\frac{y_j}{n}\right)=\frac{\mu(1-\mu)}{n}\cdot\frac{m+n}{m+1}.
+\]
+Setting $\mu=\bar p$ and solving for $m$ gives
+\[
+\hat m=\frac{\bar p(1-\bar p)-s^2}{s^2-\bar p(1-\bar p)/n}.
+\]
+When the observed spread is barely larger than binomial noise, $\hat m$ is very large, and when it is smaller, $\hat m$ is negative. Either way the data show no sign that the facilities differ, and full pooling is reasonable.
+
+\subsection{The likelihood ratio under uncertainty}
+
+For a negative result (no violation found), the likelihood ratio in favor of no violation is
+\[
+\LR(\theta)=\frac{\P(\text{negative}\mid\text{no violation})}{\P(\text{negative}\mid\text{violation})}=\frac{1-\phi}{1-\theta},
+\]
+where $\phi$ is the false positive rate. With $\theta$ uncertain, the correct ratio for the ledger averages the likelihoods, not the ratio:
+\[
+\LR=\frac{1-\phi}{\E[1-\theta\mid y]}=\frac{1-\phi}{1-\E[\theta\mid y]}.
+\]
+Because $1/(1-\theta)$ is convex, $\E[\LR(\theta)]>\LR(\E\theta)$ by Jensen's inequality, so plugging in the ratio's average would overstate the evidence. Averaging the likelihood under $\neg H$ first and then forming the ratio is the coherent choice, and it is the conservative one.
+
+\begin{example}
+A training audit has false positive rate $\phi=0.02$. A facility's posterior for $\theta$ has mean $0.82$. The likelihood ratio for a clean audit is $0.98/0.18\approx 5.4$, or $7.4$ decibans. Had the raw estimate $\theta=1$ been used, the ratio would have been infinite.
+\end{example}
+
+\subsection{Pooling across categories}
+
+The same structure extends to many categories of facility, and can be fitted for each check in turn. A three level model places the detection rate $\theta_{jk}$ of facility $j$ within a distribution for its category $k$, and the categories within a global distribution:
+\[
+\theta_{jk}\sim\mathrm{Beta}(m_k\mu_k,\,m_k(1-\mu_k)),\quad
+\mathrm{logit}\,\mu_k\sim\mathrm{N}(\nu,\tau^2).
+\]
+Such models are fitted by Markov chain Monte Carlo or by variational approximations. They let a new assisted living facility in Indiana start with detection rates learned from Illinois facilities, adjusted for the category, and converge to its own rates as audits accumulate.
+
+\subsection{Sparse violations and heavy tails}
+
+Violation rates are typically near zero for most facilities and occasionally large for a few. A normal prior on log odds shrinks the few large ones too much, hiding exactly the facilities that most need attention. Heavy tailed shrinkage priors, such as the horseshoe prior of Carvalho, Polson and Scott, shrink small signals strongly toward zero while leaving large signals almost untouched. For facility effects $\beta_j$ on the log odds of violation,
+\[
+\beta_j\mid\lambda_j,\tau\sim\mathrm{N}(0,\lambda_j^2\tau^2),\qquad \lambda_j\sim\mathrm{C}^{+}(0,1),
+\]
+where $\mathrm{C}^{+}$ is the half Cauchy distribution. The global scale $\tau$ controls overall sparsity and the local scales $\lambda_j$ let individual facilities escape shrinkage. In a portfolio of thousands of facilities, this is the natural prior for finding the handful with real problems.
+
+\runin{Updating as data arrive.}Conjugacy makes updating cheap. After each audit of a facility where a violation is known to have existed, add one to $n_j$, add one to $y_j$ if the audit found it, and recompute the posterior mean. The ledger's likelihood ratios for that facility change accordingly, and stamps that depend on them are rechecked that night. Hyperparameters are refitted periodically, monthly for example, on the whole portfolio.
+
+\runin{Summary.}Hierarchical pooling gives each new customer sensible likelihood ratios from the first day, prevents infinite or extreme ratios from small samples, and lets the data speak as they accumulate. It is the statistical counterpart of what an experienced auditor does intuitively: start from what is typical, then adjust to what you see.

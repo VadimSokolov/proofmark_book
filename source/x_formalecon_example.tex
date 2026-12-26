@@ -1,0 +1,29 @@
+\subsection{FormalEcon as a business example}\label{sec:formalecon_example}
+
+The FormalEcon release is worth reading as a business case, not only as research. It demonstrates that a team of AI agents can take a body of written reasoning, check its stated results, and return a short list of what held, what failed and what needed an extra condition. That is the service Proofmark proposes to sell, applied to economic theory instead of contracts.
+
+\runin{A pricing memo, checked the FormalEcon way.}Suppose a consultant's memo to a retailer says: ``A 10 percent price increase will raise revenue.'' The pricing team runs it through the same three stages. The assumption record shows which conditions a corrected claim would add.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.38cm}>{\raggedright\arraybackslash}p{5.05cm}>{\raggedright\arraybackslash}p{2.60cm}}
+\toprule
+\hd{Row} & \hd{What the memo says} & \hd{Status} \\
+\midrule
+Hypothesis: price rises 10\% & ``a 10 percent price increase'' & Stated \\
+Hypothesis: constant elasticity demand & not mentioned & Added \\
+Hypothesis: elasticity below 1 & not mentioned & Added \\
+Conclusion: revenue rises & ``will raise revenue'' & Stated \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The elasticity is, roughly, the percentage by which the quantity sold falls when the price rises by 1 percent. With constant elasticity demand it is the same at every price, and revenue scales with price raised to the power one minus the elasticity. The printed claim is refuted by a counterexample: at an elasticity of 1.5, a 10 percent price rise cuts revenue by about 4.7 percent. The companion statement, which follows from the formula, is that with constant elasticity demand revenue rises for every price increase if and only if the elasticity is below 1. It has not been written in Lean for this book. The memo goes back to the consultant with three items, exactly as FormalEcon returns a paper: the claim as written, why it fails, and the condition under which it holds.
+
+\begin{figure}[H]
+\centering
+\input{fig/elasticity}
+\caption{Revenue change from a 10 percent price rise. With constant elasticity demand, the memo's claim holds only to the left of elasticity 1, where revenue rises.}
+\end{figure}
+
+\runin{What a business takes from this.}A Proofmark stamp on a consulting report, an investment memo, a rate filing or an expert report in litigation would carry the same kinds of number FormalEcon reports for its library: proved as written, refuted with a companion, and open. The stamp for research reports in Appendix~\ref{sec:researchstamps} builds on this idea.

@@ -1,0 +1,157 @@
+# results.yaml: the catalog of the book's results.
+# It holds the twelve theorems that the authors compiled with Lean and whose Lean statement the book prints. Nine of them are printed with
+# their proofs. The proofs of the other three (pass_through_fixes_margin, volume_price_claim_fails, volume_price_claim_within_tier) are not
+# printed. Results of other authors are named in the chapter summaries. Guide: references/repository.md of the book-writing skill.
+- id: price_guarantee_blind_to_spread
+  name: A price guarantee says nothing about the spread
+  label: res:guarantee_blind_to_spread
+  chapter: "0"
+  origin: book
+  status: proved
+  highlight: true
+  summary: Change what the pharmacies are paid in any way, and a guarantee on the average discount from the list price is met exactly as before, so the guarantee puts no limit on the spread that a pharmacy benefit manager keeps.
+  statement: >-
+    A drug claim $c$ has a list price $\mathrm{awp}(c)$ (the average wholesale price), an amount $\mathrm{billed}(c)$ charged to the health plan and an amount $\mathrm{paid}(c)$ that the pharmacy receives, all rational numbers.
+    A list of claims meets the guarantee with discount $d\in\mathbb{Q}$ when $\sum_c \mathrm{billed}(c)\le (1-d)\sum_c \mathrm{awp}(c)$.
+    If two lists of claims have the same billed amounts and the same list prices, claim by claim, then for every $d$ the first list meets the guarantee if and only if the second does.
+    Nothing is assumed about the amounts $\mathrm{paid}(c)$. The Lean proof is printed in full.
+- id: pass_through_fixes_margin
+  name: Pass through pricing fixes the margin at the fee
+  label: res:passThrough_caps_margin
+  chapter: "0"
+  origin: book
+  status: proved
+  highlight: true
+  summary: If the plan is billed what the pharmacy was paid plus a fixed fee per claim, the total spread is exactly the fee times the number of claims, whatever the drugs cost.
+  statement: >-
+    Let $f\in\mathbb{Q}$ and let every claim $c$ in a list of $n$ claims satisfy $\mathrm{billed}(c)=\mathrm{paid}(c)+f$, where $\mathrm{billed}(c)$ is the amount charged to the health plan and $\mathrm{paid}(c)$ the amount that the pharmacy receives.
+    Then the total spread $\sum_c(\mathrm{billed}(c)-\mathrm{paid}(c))$ equals $f\,n$.
+    The proof, by induction on the list, was compiled with Lean 4.25.0 and is not printed.
+- id: volume_price_claim_fails
+  name: A volume discount under which a larger order costs less
+  label: res:claim_printed_fails
+  chapter: "4"
+  origin: book
+  status: counterexample
+  highlight: false
+  summary: The sales claim that a larger order never costs less in total fails for a price list with a volume tier, because 99 units cost 990 dollars and 100 units cost 800.
+  statement: >-
+    Let a unit cost 10 dollars in an order of fewer than 100 units and 8 dollars in an order of 100 units or more, and let $T(q)$ be the total price of $q$ units.
+    It is not true that $T(a)\le T(b)$ for all natural numbers $a\le b$; for example $T(99)=990$ and $T(100)=800$.
+    The Lean proof was compiled with Lean 4.25.0 and is not printed.
+- id: volume_price_claim_within_tier
+  name: Below the volume tier a larger order never costs less
+  label: res:claim_within_tier
+  chapter: "4"
+  origin: book
+  status: proved
+  highlight: false
+  summary: With a price of 10 dollars a unit below 100 units and 8 dollars from 100 units on, a larger order never costs less in total as long as it stays below 100 units.
+  statement: >-
+    Let a unit cost 10 dollars in an order of fewer than 100 units and 8 dollars in an order of 100 units or more, and let $T(q)$ be the total price of $q$ units.
+    For natural numbers $a\le b$ with $b<100$, $T(a)\le T(b)$.
+    The Lean proof was compiled with Lean 4.25.0 and is not printed.
+- id: reconciliation_missing_line
+  name: A reconciliation with a line left out does not add up
+  label: res:missing_line_fails
+  chapter: "5"
+  origin: book
+  status: proved
+  highlight: false
+  summary: In an invented earnings release, reported income of 96 and the two listed adjustments of 18 and 22 do not give the adjusted figure of 145, because a third adjustment of 9 was left out of the table.
+  statement: >-
+    Say that an adjusted figure $y$ reconciles with a reported figure $x$ through a list of adjustments when $x$ plus the sum of the adjustments equals $y$.
+    The adjusted figure 145 does not reconcile with the reported figure 96 through the adjustments 18 and 22.
+    The figures, in millions of dollars, are those of an invented company whose third adjustment, of 9, was left out of the table.
+    The Lean proof is printed in full.
+- id: protocol_schedule_conflict
+  name: Two pages of a trial protocol that contradict each other
+  label: res:schedule_conflict
+  chapter: "6"
+  origin: book
+  status: counterexample
+  highlight: true
+  summary: One page of an invented protocol allows a test on any of the 28 days before the first dose, another asks for a result at most 14 days old, and a test on day -21 satisfies the first page and violates the second.
+  statement: >-
+    Study days are integers without a day 0, and day 1 is the day of the first dose, so from a day $t<0$ to day 1 there are $-t$ days.
+    One page of an invented protocol allows a test on every day $t$ with $-28\le t\le -1$. Another page asks that on day 1 the result be at most 14 days old.
+    There is a day that the first page allows and for which the second page fails, namely $t=-21$.
+    The Lean proof is printed in full.
+- id: protocol_schedule_repaired
+  name: A screening period of 14 days repairs the protocol
+  label: res:conflict_repaired
+  chapter: "6"
+  origin: book
+  status: proved
+  highlight: false
+  summary: If the test is made in the 14 days before the first dose, its result is never too old on the day of the dose.
+  statement: >-
+    Study days are integers without a day 0, and day 1 is the day of the first dose, so from a day $t<0$ to day 1 there are $-t$ days.
+    A test on any day $t$ with $-14\le t\le -1$ gives a result that is at most 14 days old on day 1.
+    The Lean proof is printed in full.
+- id: dose_increase_is_earned
+  name: The dose goes up only when it has been earned
+  label: res:up_is_earned
+  chapter: "6"
+  origin: book
+  status: proved
+  highlight: true
+  summary: Whenever the book's rule for raising the dose in a trial allows the next dose, at least three people have been treated at the present dose, all of them have been watched to the end, and fewer than two had a limiting side effect.
+  statement: >-
+    At one dose of a trial let $t$ people be treated, $w$ of them watched to the end of the observation period, and $l$ of them have a side effect that counts, with $t,w,l$ natural numbers.
+    The rule has four answers, namely stop (go no higher), wait, up (go to the next dose) and more (treat more people at this dose).
+    It answers stop if $l\ge 2$; otherwise wait if $w<t$; otherwise up if $t\ge 6$, or if $t\ge 3$ and $l=0$; otherwise more.
+    Whenever the rule answers up, $t\ge 3$, $w\ge t$ and $l<2$.
+    The Lean proof is printed in full.
+- id: reporting_one_clock_fails
+  name: A reporting procedure with one clock can break the rule
+  label: res:procedure1_is_not_enough
+  chapter: "6"
+  origin: book
+  status: counterexample
+  highlight: false
+  summary: A company procedure that allows seven days from the finding that a case must be reported does not guarantee the legal limit of seven days from the first information.
+  statement: >-
+    A case has three dates, counted in days, namely $r$ when the sponsor first has the information, $q$ when the sponsor finds that the case must be reported, and $s$ when the report goes to the FDA.
+    The regulation for an unexpected event that is fatal or life threatening, as the book writes it, asks for $s\le r+7$ and $s\le q+15$.
+    The procedure $s\le q+7$ does not guarantee it, since $r=4$, $q=9$, $s=14$ satisfies the procedure and violates the regulation.
+    The Lean proof is printed in full.
+- id: reporting_two_limits_suffice
+  name: A reporting procedure with two limits always keeps the rule
+  label: res:procedure2_is_enough
+  chapter: "6"
+  origin: book
+  status: proved
+  highlight: true
+  summary: If a sponsor decides within two days whether a case must be reported and sends the report within five more, both legal limits are kept, whatever the dates are.
+  statement: >-
+    A case has three dates, counted in days, namely $r$ when the sponsor first has the information, $q$ when the sponsor finds that the case must be reported, and $s$ when the report goes to the FDA.
+    If $q\le r+2$ and $s\le q+5$, then $s\le r+7$ and $s\le q+15$, which are the two limits that the book writes down for an unexpected event that is fatal or life threatening.
+    The words "as soon as possible" of the regulation are not part of the model.
+    The Lean proof is printed in full.
+- id: recoding_subtract_one_swaps
+  name: Subtracting one swaps the treatment groups
+  label: res:subtract_one_swaps
+  chapter: "6"
+  origin: book
+  status: counterexample
+  highlight: false
+  summary: A recoding that turns the codes 1 and 2 into 0 and 1 looks right and gives the groups of the trial the wrong codes.
+  statement: >-
+    A random list writes the treated group as 1 and the control group as 2, and the analysis expects 1 for treated and 0 for control.
+    Call a map of natural numbers faithful when it sends the code of each group on the list to the code that the analysis expects for the same group.
+    The map $n\mapsto n-1$ is not faithful.
+    The Lean proof is printed in full.
+- id: recoding_faithful
+  name: A recoding that keeps the treatment groups
+  label: res:right_recoding
+  chapter: "6"
+  origin: book
+  status: proved
+  highlight: false
+  summary: The recoding that keeps 1 and sends every other code to 0 gives each group of the list the code that the analysis expects, although it would also count a mistyped code as control.
+  statement: >-
+    A random list writes the treated group as 1 and the control group as 2, and the analysis expects 1 for treated and 0 for control.
+    Call a map of natural numbers faithful when it sends the code of each group on the list to the code that the analysis expects for the same group.
+    The map that sends 1 to 1 and every other natural number to 0 is faithful.
+    The Lean proof is printed in full.

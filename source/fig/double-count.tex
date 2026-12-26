@@ -1,0 +1,10 @@
+% double-count: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\node[pm/node,text width=3.6cm] (s) at (2,0) {Serial block 000411 to 000610};
+\node[pm/node,text width=3.9cm] (c1) at (9.2,0.75) {Company's carbon neutral claim};
+\node[pm/leak,text width=3.9cm] (c2) at (9.2,-0.75) {Host country's national target};
+\draw[pm/flow] (s.east) -- (c1.west);
+\draw[pm/leakflow] (s.east) -- (c2.west);
+\node at (10.95,-0.75) {\fontsize{12}{12}\selectfont\pmfail};
+\pmillusnote{south west}{0.05,-1.2}
+\end{tikzpicture}

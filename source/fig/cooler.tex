@@ -1,0 +1,12 @@
+% cooler: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5.3cm,xmin=0,xmax=24,ymin=32,ymax=50,pm value axis,
+  xlabel={Hour of the day \pmillus},ylabel={Degrees F},xtick={0,4,8,12,16,20,24},ytick={35,40,45,50}]
+\fill[pmwarm] (axis cs:0,41) rectangle (axis cs:24,50);
+\draw[pmgrey!45,line width=0.75pt] (axis cs:0,45) -- (axis cs:24,45);
+\addplot[dsorange,line width=0.9pt,dashed,domain=0:24] {41};
+\addplot[dsblue,line width=1.4pt,smooth] coordinates {(0,36) (2,36.5) (4,36) (6,37) (8,38) (10,37.5) (12,38) (14,39) (15,43) (16,46) (17,45) (18,40) (19,38) (20,37) (22,36.5) (24,36)};
+\node[font=\pmfb,text=pmink,anchor=west] at (axis cs:17.0,46.4) {door left open};
+\node[font=\pmfb\fontseries{sb}\selectfont,anchor=north west,text=pmorange] at (axis cs:0.4,49.6) {above 41 F};
+\end{axis}
+\end{tikzpicture}

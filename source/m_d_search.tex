@@ -1,0 +1,88 @@
+\section{Optimal search}\label{app:search}
+
+This section develops the theory of search used in Appendix~\ref{ch:search}: Koopman's allocation of continuous effort, the Bayesian update after an unsuccessful search, and the index rule for sequential search with costs.
+
+\subsection{Setup}
+
+An object is in one of $K$ cells. The prior probability it is in cell $i$ is $p_i$, with $\sum_i p_i=1$. Allocating effort $z_i\ge 0$ to cell $i$ detects the object, if it is there, with probability $b_i(z_i)$, where $b_i$ is increasing with $b_i(0)=0$. The total effort is limited: $\sum_i z_i\le Z$. The probability of detection is
+\[
+P(z)=\sum_{i=1}^{K}p_i\,b_i(z_i).
+\]
+
+\runin{Exponential detection.}Koopman's random search model gives the exponential detection function
+\[
+b_i(z)=1-e^{-\alpha_i z},
+\]
+where $\alpha_i$ is the sweep rate in cell $i$, reflecting how easy the cell is to search. It arises when search effort is spread randomly over the cell, so that each small increment of effort has an independent small chance of detection.
+
+\subsection{The optimal allocation}
+
+Maximize $P(z)$ subject to $\sum_i z_i=Z$ and $z_i\ge0$. The Lagrangian is
+\[
+\mathcal{L}=\sum_i p_i(1-e^{-\alpha_i z_i})-\lambda\Big(\sum_i z_i-Z\Big).
+\]
+The Karush Kuhn Tucker conditions are
+\[
+p_i\alpha_i e^{-\alpha_i z_i}=\lambda\ \text{if } z_i>0,\qquad p_i\alpha_i\le\lambda\ \text{if } z_i=0.
+\]
+Solving the first,
+\[
+z_i^{*}=\frac{1}{\alpha_i}\log\frac{p_i\alpha_i}{\lambda}\quad\text{for cells with } p_i\alpha_i>\lambda,
+\]
+and $z_i^*=0$ otherwise, with $\lambda$ chosen so the effort sums to $Z$.
+
+\begin{theorem}[Koopman]
+For concave, differentiable, increasing detection functions, an allocation that uses the whole budget is optimal if and only if it equalizes the marginal detection rate $p_i b_i'(z_i)$ across all cells receiving effort, and no unsearched cell has a higher marginal rate at zero.
+\end{theorem}
+
+\begin{proof}
+$P$ is a sum of concave functions of separate variables, so it is concave, and the constraint set is convex. The Karush Kuhn Tucker conditions are therefore necessary and sufficient. They state exactly the equalization property.
+\end{proof}
+
+The structure of the solution is ``water filling''. Cells are ranked by $p_i\alpha_i$. Effort goes first to the best cell until its marginal rate falls to that of the second, then to both, and so on. As the budget grows, more cells are searched.
+
+\subsection{The update after an unsuccessful search}
+
+If search with allocation $z$ fails to find the object, Bayes' rule gives the posterior
+\[
+p_i'=\frac{p_i\,(1-b_i(z_i))}{1-\sum_j p_j b_j(z_j)}.
+\]
+A cell loses probability if its detection probability $b_i(z_i)$ exceeds the overall detection probability $\sum_j p_jb_j(z_j)$, and gains if it falls short; unsearched cells always gain. In exponential search, $1-b_i(z_i)=e^{-\alpha_i z_i}$, so the posterior in searched cells is proportional to $p_i e^{-\alpha_i z_i}$. Under the optimal allocation, every searched cell ends with $p_i'\alpha_i\propto\lambda$: the search leaves the searched cells equally attractive.
+
+\begin{proposition}
+Optimal search with exponential detection is consistent over time: the optimal allocation of $Z_1+Z_2$ in one stage equals the optimal allocation of $Z_1$ followed by the optimal allocation of $Z_2$ computed from the posterior.
+\end{proposition}
+
+This property, studied by Stone, means a searcher can proceed in increments, updating as they go, without losing optimality. It supports allocating review effort afresh each day, as long as the records already searched have not changed. Nightly rechecks have a simpler reason: the records do change, so a violation can appear after yesterday's search.
+
+\subsection{Discrete search with costs}
+
+Many checks are discrete: run the FDA lookup, run the audit. Suppose looking in cell $i$ costs $c_i$ and finds the object with probability $q_i$ if it is there, independently of earlier looks, and looks may be repeated. (Running the same database lookup twice on the same data is not a second look in this sense.) Which cell should be searched next to minimize the expected cost of finding the object?
+
+\begin{theorem}[Blackwell]
+The optimal policy searches next the cell with the largest index
+\[
+\frac{p_i\,q_i}{c_i},
+\]
+where $p_i$ is the current posterior probability, and updates after each unsuccessful look.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Consider two consecutive looks, first in cell $i$ then in cell $j$, versus the reverse order. The probability that the object is found by the first look and the costs incurred differ between the orders. A direct calculation shows that doing $i$ first is better if and only if $p_iq_i/c_i\ge p_jq_j/c_j$. Any policy that violates the index order somewhere can be improved by swapping an adjacent pair, so the index policy is optimal.
+\end{proof}
+
+For Proofmark, cells are categories of possible violation and looks are checks. The index $p_iq_i/c_i$ is the probability of finding a violation per dollar, the quantity used to order checks in Appendix~\ref{ch:search}.
+
+\subsection{From finding to confirming absence}
+
+A stamp usually wants to confirm that no violation exists rather than to find one. Let $V$ be the event that a violation exists, with prior $\pi$, and suppose there is at most one, spread over cells with conditional probabilities $p_i$. Suppose also that a look never reports a violation that is not there. After unsuccessful looks with detection probabilities $q_i$ in cells receiving $n_i$ looks, the posterior probability of a violation is
+\[
+\P(V\mid\text{no detection})=\frac{\pi\sum_i p_i(1-q_i)^{n_i}}{\pi\sum_i p_i(1-q_i)^{n_i}+(1-\pi)}.
+\]
+The stamp is valid when this falls below the threshold, for example $10^{-2}$ for a 99 percent stamp. The same index rule minimizes the expected cost of reaching the threshold, to first order, because each look reduces the numerator most per dollar when it has the largest $p_iq_i/c_i$, with $p_i$ updated after each look as before.
+
+\subsection{Stopping}
+
+Search should stop when the expected benefit of another look is less than its cost. If a wrong stamp costs $L$ and a look in cell $i$ reduces the probability of an undetected violation by $\Delta_i$, the look is worth $L\Delta_i$. Stop when $L\,\Delta_i<c_i$ for every cell $i$. This links the threshold of a stamp to the stakes: high stakes stamps justify more search and carry higher confidence.
+
+\runin{Notes.}Koopman's wartime work was published in \emph{Operations Research} in 1956 and 1957 in a series titled ``The Theory of Search''. Stone's \emph{Theory of Optimal Search} (1975, second edition 1989) is the standard reference and includes the consistency results. Blackwell's index result is credited to him in later papers on search and is treated in Ross's \emph{Introduction to Stochastic Dynamic Programming}.

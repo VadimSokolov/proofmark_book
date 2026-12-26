@@ -1,0 +1,142 @@
+# book.yaml: the facts about the book, kept in one place.
+# bookrepo.py generates RESULTS.md, CITATION.cff, the README block and the summary blocks from this file and results.yaml.
+# The books website reads it too. Guide: references/repository.md of the book-writing skill.
+
+slug: proofmark_book                     # lowercase letters, digits and underscores; also the name of the book's page on the site
+title: "Proofmark"
+subtitle: "Lean Verification, AI Stamps and the Business of Trust"
+authors:
+  - given: "Nick"
+    family: "Polson"
+    orcid: ""
+    affiliation: "Booth School of Business, University of Chicago"
+  - given: "Vadim"
+    family: "Sokolov"
+    orcid: "0000-0002-6618-2965"
+    affiliation: "Department of Systems Engineering and Operations Research, George Mason University"
+credit_names: "Polson and Sokolov"                 # how a citation names the authors, e.g. "Polson and Sokolov"; empty: built from the family names
+year: 2026
+edition: "1"
+version: "1.0.0"                 # the release tag is v<version>
+date_released: "2026-12-25"                # YYYY-MM-DD, set at release
+publisher: "Independently published"                    # "Independently published" (the imprint KDP shows for a free KDP ISBN)
+# no isbn: the ISBN of the paperback belongs to the print edition alone
+doi: "10.5281/zenodo.25646105" # this edition's DOI; zenodo.py reserve writes it before the final build
+license_text: CC-BY-4.0          # text, figures and PDF
+license_code: MIT
+repository: https://github.com/VadimSokolov/proofmark_book   # the public repository; its name is the slug
+site_page: ""                    # the page of the book on vsokolov.org, filled in when the page exists
+language: en
+print_url: "https://www.amazon.com/dp/B0HXMJXPLD"                    # where to buy the printed book (optional)
+html_url: ""                     # Quarto books only: where the HTML edition (the book as a website) is served, https://vsokolov.org/<repository>/
+cover_image: "pdf/cover.jpg"                  # front cover image (PNG or JPEG, about 1600 px tall) in the repository, e.g. pdf/cover.png
+pdf: pdf/proofmark_book.pdf              # the released PDF; bookrepo.py pdf copies the build here
+keywords:                        # 5 to 12 search terms
+  - formal verification
+  - Lean theorem prover
+  - proof assistant
+  - trustworthy artificial intelligence
+  - verified compliance
+  - business rules
+  - contract analysis
+  - pharmacy benefit managers
+  - clinical trial protocols
+  - Bayesian evidence
+  - audit and assurance
+  - economics of trust
+short_description: "How rules written in Lean, with a ledger of evidence beside them, could let anyone who has the records check contracts, clinical trials, company reports and the work of AI. The authors prove that a common guarantee on drug prices says nothing about the spread that the middleman keeps."
+description: |
+  Artificial intelligence has had some of its greatest successes in code and in mathematics, where a machine can check the answer by tests and formal proofs. This book asks how such checks could be built for ordinary business. Its proposal is a stamp that says what was checked, against which records, and what was not. The rules behind a stamp are written in Lean, a proof assistant whose small kernel checks every step of a proof, and beside them stands a ledger of evidence for the facts that no proof can settle.
+
+  The book starts with Mark Cuban's advice to paste a health plan contract into an AI model, and shows, for an invented employer, how such a reading can become exact figures, proved loopholes and stronger clauses. The authors prove that a common price guarantee says nothing about the spread kept by the pharmacy benefit manager, and that a replacement clause fixes that spread at a set fee per claim. A chapter on clinical trials has small theorems checked by Lean: two pages of an invented protocol contradict each other, a rule for raising the dose never does so before at least three people have been watched to the end, a company procedure for reporting harm that sets two time limits always keeps the two legal ones, and a simple recoding of the data swaps the treatment groups. Other chapters treat supplier contracts, senior living, leases and deposits, hospitals, corporate reports, shipping and a children's picture book.
+
+  The appendices hold a gallery of examples, fifteen contract clauses worked as negotiations, a short course in Lean, the mathematics of evidence, search and errors, and a guide to public Lean repositories. The company in the book has not been founded, its customers are invented and no stamp has been issued.
+source:
+  format: latex
+  dir: source
+  main: proofmark_book.tex
+  aux: source/proofmark_book.aux        # written by the build
+  toc: source/proofmark_book.toc
+  pdf: source/proofmark_book.pdf        # the built PDF; bookrepo.py pdf copies it to pdf above
+  meta: source/bookmeta.tex   # generated: \BookDOI, \BookVersion ... for the copyright page (\BookISBN only in the print build); \input it in the preamble
+macros: source/proofmark_style.sty                       # the file that defines the book's macros, e.g. source/proofmark_book.tex
+code_dir: ""             # the Lean code stands in the text of the book; its MIT license is source/LICENSE-MIT.txt
+environments: {leanresult: Theorem}                 # printed names that \newtheorem does not declare, e.g. {thm: Theorem}
+related_papers: []               # the authors' own papers that results come from; KEY is used in results.yaml origin
+#  - key: smith2026x
+#    citation: "Smith and Jones (2026), Title of the paper, arXiv:2601.00001"
+#    url: https://arxiv.org/abs/2601.00001
+chapters:
+  - key: "0"
+    title: "Prologue: Where Is the Money?"
+    stem: 00_prologue_where_is_the_money
+  - key: "1"
+    title: "Twelve Businesses, Twelve Stamps"
+    stem: 01_twelve_businesses_twelve_stamps
+  - key: "2"
+    title: "Verification, AI and Why Now"
+    stem: 02_verification_ai_and_why_now
+  - key: "3"
+    title: "The Idea: A Stamp You Can Check"
+    stem: 03_the_idea_a_stamp_you_can_check
+  - key: "4"
+    title: "Economics, Law and Argument in Lean"
+    stem: 04_economics_law_and_argument_in_lean
+  - key: "5"
+    title: "Where Stamps Fit: Industries and Worked Examples"
+    stem: 05_where_stamps_fit_industries_and_worked_examples
+  - key: "6"
+    title: "Clinical Trials, from Protocol to Results"
+    stem: 06_clinical_trials_from_protocol_to_results
+  - key: "7"
+    title: "AI Stamps for Business"
+    stem: 07_ai_stamps_for_business
+  - key: "8"
+    title: "Stamps for Books, Pictures and Products"
+    stem: 08_stamps_for_books_pictures_and_products
+  - key: "9"
+    title: "Every Transaction, Every Object"
+    stem: 09_every_transaction_every_object
+  - key: "10"
+    title: "The Website and the Technology"
+    stem: 10_the_website_and_the_technology
+  - key: "11"
+    title: "Company A: An Imagined Pilot and First Year"
+    stem: 11_company_a_an_imagined_pilot_and_first_year
+  - key: "12"
+    title: "Market and Competition"
+    stem: 12_market_and_competition
+  - key: "13"
+    title: "The Business Plan"
+    stem: 13_the_business_plan
+  - key: "14"
+    title: "Risks and Hard Questions"
+    stem: 14_risks_and_hard_questions
+  - key: "15"
+    title: "The Next Decade"
+    stem: 15_the_next_decade
+  - key: "A"
+    title: "A Gallery of Examples"
+    stem: A_a_gallery_of_examples
+  - key: "B"
+    title: "Lean: A Short Course"
+    stem: B_lean_a_short_course
+  - key: "C"
+    title: "Evidence, Search and Errors"
+    stem: C_evidence_search_and_errors
+  - key: "D"
+    title: "The Economics of Stamps"
+    stem: D_the_economics_of_stamps
+  - key: "E"
+    title: "User's Guide and Reference"
+    stem: E_users_guide_and_reference
+  - key: "F"
+    title: "Lean Repositories and Sources to Encode"
+    stem: F_lean_repositories_and_sources_to_encode
+  - key: "G"
+    title: "Templates, Interviews and Exercises"
+    stem: G_templates_interviews_and_exercises
+style:
+  forbid: ["—", "–"]             # characters that may not appear in published text
+  no_hyphenated_words: true
+  allow_hyphenated: [lean-zip, formal-papers, lean-us-law, formal-mathfin, cedar-spec, con-leche]   # names of repositories

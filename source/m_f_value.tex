@@ -1,0 +1,63 @@
+\chapter{The Economics of Stamps}\label{app:economics}
+
+Why anyone would pay for a stamp, what a cheap proof changes in a contract, and the arithmetic behind the market figures of Chapter~\ref{ch:tam}.
+
+\section{The economics of a stamp}\label{app:value}
+
+Why would anyone pay for a stamp? This section answers with three models from economics: the value of information to a decision maker, Akerlof's market for lemons, and Spence's signaling. Together they say when stamps create value, who captures it, and how to price them.
+
+\subsection{The value of information}
+
+A buyer must choose an action $a$, say accept or reject a supplier, whose payoff $u(a,\theta)$ depends on an unknown state $\theta$, say whether the supplier complies with the rules. Without further information the buyer chooses to maximize expected payoff under the prior,
+\[
+V_0=\max_a\E[u(a,\theta)].
+\]
+With a signal $S$, such as a stamp, the buyer chooses after seeing it,
+\[
+V_S=\E_S\Big[\max_a\E[u(a,\theta)\mid S]\Big].
+\]
+The value of the information is $V_S-V_0$, which is always nonnegative because choosing after seeing $S$ can do no worse than ignoring it.
+
+\begin{example}
+A buyer gains $10$ from a compliant supplier and loses $40$ from a noncompliant one, relative to rejecting, which pays $0$. The prior probability of compliance is $0.85$. Without a stamp, accepting yields $0.85\times 10-0.15\times 40=2.5>0$, so the buyer accepts and $V_0=2.5$. A perfect stamp reveals $\theta$: the buyer accepts compliant suppliers and rejects others, so $V_S=0.85\times10=8.5$. The stamp is worth $6$ per decision, the expected loss avoided.
+\end{example}
+
+With an imperfect stamp of sensitivity $s$ (probability a noncompliant supplier fails the stamp) and specificity $r$ (probability a compliant supplier passes), the calculation uses the posterior after a pass or fail. For a stamp that is better than chance ($s+r>1$), the value never falls as either rises, and the value of the ledger's confidence level can be computed in the same way, which links the stamp's threshold to the buyer's stakes.
+
+\subsection{Lemons}
+
+George Akerlof's 1970 paper showed that when sellers know quality and buyers do not, markets can unravel. Suppose quality $\theta$ is uniform on $[0,1]$, a seller values a unit at $\theta$ and a buyer at $\frac32\theta$. If buyers cannot observe quality, at price $p$ only sellers with $\theta\le p$ sell, so average quality offered is $p/2$, which buyers value at $\frac34p<p$. No positive price clears the market, although every trade would create value.
+
+Now suppose quality can be verified at cost $c$ per unit. Sellers with high quality pay for verification and sell at the buyer's valuation $\frac32\theta$ when $\frac32\theta-c>\theta$, that is, when $\theta>2c$. The market reopens for all qualities above $2c$, and the gains from trade recovered are
+\[
+\int_{2c}^{1}\Big(\tfrac12\theta-c\Big)\,d\theta=\tfrac14(1-2c)^2.
+\]
+Lowering the cost of verification enlarges the market. This is the formal version of the Coase and Stigler argument in Chapter~\ref{ch:decade}: stamps that cut $c$ by an order of magnitude bring in sellers who were previously excluded, notably small and new suppliers without long reputations.
+
+\subsection{Signaling}
+
+Michael Spence's signaling model asks when a costly action can credibly separate types. Suppose high quality firms comply with rules at lower cost than low quality firms, and a stamp can only be obtained by complying. Let the cost of obtaining a stamp be $c_H$ for high types and $c_L>c_H$ for low types, and let the market pay a premium $w$ to stamped firms. A separating equilibrium, in which exactly the high types stamp, exists when
+\[
+c_H\le w\le c_L.
+\]
+Proofmark's stamps are unusual signals because the cost of obtaining one is not the fee but the cost of actually complying. A noncompliant firm that supplies true records cannot buy a stamp at any price, since the kernel will not accept a proof that the rule holds on data that break it. A firm that supplies false records can, so $c_L$ is the smaller of the cost of complying and the expected cost of falsifying records or getting a wrong rule signed off, which the ledger, the audits and the named signoff are there to raise. The separating condition holds whenever the premium is at least $c_H$ and at most $c_L$. Unlike a seal from an audit mill, the signal cannot be faked without falsifying the records themselves or getting a wrong rule signed off.
+
+\subsection{Who captures the value}
+
+The value of a stamp is split among the stamped firm, its counterparties and Proofmark. A simple bargaining view: the stamp creates surplus $\Delta$ per transaction (the value of information to the buyer plus any reduction in the seller's cost of proving compliance by other means). Proofmark's fee $f$ must leave the firm better off, $f<\Delta_{\text{firm}}$, where $\Delta_{\text{firm}}$ is the firm's part of $\Delta$ before the fee, and competition among verification providers pushes $f$ toward the cost of producing the stamp. Proofmark's margin therefore depends on what is hard to replicate: the signed off rule libraries, the data connections and the registry's network effects.
+
+\subsection{Network effects of the registry}
+
+Let $n$ be the number of firms that carry stamps and $m$ the number of counterparties who check them. The value to a firm of stamping rises with $m$, and the value to a counterparty of checking rises with $n$. In a simple linear model, firm $i$ stamps if $\beta m-f_i\ge0$ and counterparty $j$ checks if $\gamma n-g_j\ge0$, with costs $f_i,g_j$ drawn from distributions $F,G$. With $N_F$ possible firms and $M_G$ possible counterparties, equilibria satisfy
+\[
+n=N_F\,F(\beta m),\qquad m=M_G\,G(\gamma n),
+\]
+which can have both a low equilibrium near zero and a high one, depending on the distributions. Getting from the first to the second requires seeding one side. Proofmark would seed the firm side through a channel such as Company A, which reaches many firms at once, and the counterparty side by making single lookups free and placing stamps where counterparties already look: on purchase orders, receipts and book covers.
+
+\subsection{Insurance}
+
+An insurer prices a policy at expected loss plus loading. If a stamp lowers the probability of a covered loss from $\pi_0$ to $\pi_1$ for losses of size $L$, the insurer saves $(\pi_0-\pi_1)L$ in expected losses. If it is to keep the same loading in dollars, that saving is the most it can spend on the stamp, the discount and their administration together. Because stamps on live business data are rechecked nightly and their history is public, the insurer can also see that the rule kept holding on the records supplied, which a one time inspection cannot show.
+
+\subsection{Pricing rule of thumb}
+
+Combining these: price a stamp at a modest fraction of the smaller of the buyer's value of information and the firm's cost of proving compliance another way, and never above what it is expected to save, in losses and in effort. For a Chicago deposit stamp, the expected loss prevented is roughly the probability of a violation times twice the deposit plus legal costs. At a 2 percent violation rate on a \$1,500 deposit with \$3,000 in costs, that is $0.02\times\$6{,}000=\$120$ per move out if every violation leads to a penalty, which is an upper figure. The 800 unit manager of Section~\ref{ch:roi} has two settlements a year at \$6,000 each, or \$15 per unit per year. On that history a price of \$30 per unit is more than the loss prevented, even with about \$6 of saved effort added. Unless insurance savings make up the difference, the rule above says that the price must fall.

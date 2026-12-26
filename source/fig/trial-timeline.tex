@@ -1,0 +1,10 @@
+% trial-timeline: drawing only; the caption and label stay in the chapter. 0 = January 2027, 12 = January 2028, 24 = January 2029
+\begin{tikzpicture}[x=0.297cm,y=0.62cm,lb/.style={font=\pmfb,text=pmink,text height=1.55ex,text depth=0.4ex},dt/.style={lb,fill=white,inner xsep=1.5pt,inner ysep=1pt},rw/.style={lb,anchor=east,inner sep=0pt}]
+\foreach \x/\t in {0/2027,12/2028,24/2029} {\draw[pmline,line width=0.75pt] (\x,0.62) -- (\x,-7.45); \node[pm/head,anchor=base west,inner sep=0pt] at (\x,0.86) {\t};}
+\foreach \n/\t in {0/Protocol checked against itself,1/Protocol and random list lodged,2/{Participants enrolled, treated},3/{Amendment, site by site},4/Records checked every night,5/Analysis plan lodged,6/Groups opened,7/Results posted} \node[rw] at (-0.8,-\n) {\t};
+\filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (3.3,-1.7) rectangle (17.97,-2.3); \node[lb] at (10.6,-2) {April 2027 to June 2028};
+\filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (8.5,-2.7) rectangle (11.5,-3.3); \node[dt,anchor=west] at (12.2,-3) {September to December 2027};
+\filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (3.3,-3.7) rectangle (19.9,-4.3); \node[lb] at (11.6,-4) {until the groups are opened};
+\foreach \n/\x/\t in {0/1.6/February 2027,1/2.1/3 March 2027,5/19.45/14 August 2028,6/19.9/28 August 2028} {\fill[dsorange] (\x,-\n) circle (2.7pt); \node[dt,anchor=west] at (\x+0.45,-\n) {\t};}
+\fill[dsorange] (26.4,-7) circle (2.7pt); \node[dt,anchor=east] at (25.95,-7) {12 March 2029};
+\end{tikzpicture}

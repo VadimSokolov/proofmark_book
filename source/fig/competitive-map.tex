@@ -1,0 +1,16 @@
+% competitive-map: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[x=1.2cm,y=0.86cm,dt/.style={circle,fill=pmgrey,inner sep=1.9pt},lab/.style={font=\pmfb,text=pmink,align=left,anchor=west,inner sep=0pt}]
+\fill[dslight] (5.5,4) rectangle (11,8);
+\draw[pmline,line width=0.75pt] (5.5,0) -- (5.5,8) (0,4) -- (11,4);
+\draw[pm/tip,pmgrey,line width=0.75pt] (0,0) -- (11,0);
+\draw[pm/tip,pmgrey,line width=0.75pt] (0,0) -- (0,8.1);
+\node[font=\pmfb,text=pmgrey,anchor=north west,inner sep=0pt] at (0,-0.2) {Horizontal tool};
+\node[font=\pmfb,text=pmgrey,anchor=north east,inner sep=0pt] at (11,-0.2) {Vertical rules and data};
+\node[font=\pmfb,text=pmgrey,anchor=south west,inner sep=0pt,rotate=90] at (-0.15,0) {Human review};
+\node[font=\pmfb,text=pmgrey,anchor=south east,inner sep=0pt,rotate=90] at (-0.15,8) {Machine checked proofs};
+\foreach \x/\y/\t in {1.6/7.0/Harmonic,2.2/6.3/Axiom,1.3/5.6/Math Inc.,2.0/2.2/{Vanta, Drata},3.0/1.2/GRC suites} {\node[dt] at (\x,\y) {}; \node[lab] at (\x+0.2,\y) {\t};}
+\node[dt] at (5.0,5.0) {}; \node[lab,anchor=east,align=right] at (4.8,5.0) {Lexifina,\\ lean-us-law};
+\node[dt] at (8.8,1.4) {}; \node[lab,anchor=south,align=center] at (8.8,1.68) {Consultants,\\ title examiners};
+\begin{scope}[shift={(9.0,6.6)},x=0.42cm,y=0.42cm]\pmmarkpath{dsblue}{pmcheck}\end{scope}
+\node[font=\pmfa\fontseries{sb}\selectfont,text=dsblue] at (9.0,5.72) {Proofmark};
+\end{tikzpicture}

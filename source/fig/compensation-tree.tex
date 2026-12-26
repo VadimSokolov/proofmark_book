@@ -1,0 +1,18 @@
+% compensation-tree: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[q/.style={pm/node,text width=4.0cm},a/.style={pm/plain,draw=dsblue,text width=2.0cm,font=\pmfa\fontseries{sb}\selectfont},no/.style={pm/plain,text width=2.0cm}]
+\node[q] (d) at (5.2,0) {Arrival delay of 3 hours or more?};
+\node[q] (e) at (5.2,-1.75) {Extraordinary circumstances shown?};
+\node[q] (k) at (5.2,-3.5) {Distance band};
+\node[no] (n1) at (10.4,0) {No payment};
+\node[no] (n2) at (10.4,-1.75) {No payment};
+\node[a] (b1) at (1.2,-5.4) {250 euros};
+\node[a] (b2) at (5.2,-5.4) {400 euros};
+\node[a] (b3) at (9.2,-5.4) {600 euros};
+\draw[pm/link] (d) -- node[pm/label]{no} (n1);
+\draw[pm/link] (d) -- node[pm/label]{yes} (e);
+\draw[pm/link] (e) -- node[pm/label]{yes} (n2);
+\draw[pm/link] (e) -- node[pm/label]{no} (k);
+\draw[pm/link] (k) -- node[pm/label]{to 1,500 km} (b1);
+\draw[pm/link] (k) -- node[pm/label]{to 3,500 km} (b2);
+\draw[pm/link] (k) -- node[pm/label]{beyond} (b3);
+\end{tikzpicture}

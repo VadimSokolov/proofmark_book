@@ -1,0 +1,15 @@
+% vendor-margin: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[x=0.0071cm,y=1cm,val/.style={font=\pmfb\fontseries{sb}\selectfont,inner sep=0pt},seg/.style={font=\pmfb,text=pmink,anchor=south west,inner sep=0pt}]
+\foreach \v/\t in {0/0,500/500,1000/{1,000},1500/{1,500}} {\draw[pmline,line width=0.75pt] (\v,0.35) -- (\v,-1.75); \node[font=\pmfc,text=pmgrey,below] at (\v,-1.75) {\t};}
+\node[font=\pmfc,text=pmgrey,below] at (750,-2.1) {Vendor margin, \$ thousands \pmillus};
+\node[font=\pmfb,anchor=east] at (-20,0.3) {Current contract};
+\node[font=\pmfb,anchor=east] at (-20,-1.2) {Pass through};
+\fill[pmmarked] (0,0) rectangle (279,0.6);
+\fill[pmmarkedB] (279,0) rectangle (1179,0.6);
+\fill[pmmarkedC] (1179,0) rectangle (1319,0.6);
+\draw[dsorange,line width=0.75pt] (279,0) rectangle (1319,0.6);
+\draw[white,line width=0.8pt] (279,0) -- (279,0.6) (1179,0) -- (1179,0.6);
+\node[val,text=white] at (139.5,0.3) {279}; \node[val,text=pmink] at (729,0.3) {900}; \node[val,text=pmink] at (1249,0.3) {140};
+\node[seg] at (0,0.7) {Spread}; \node[seg] at (283,0.7) {Rebates kept}; \node[seg] at (1183,0.7) {Reclassified drugs};
+\filldraw[draw=pmpassline,fill=pmpass,line width=1pt] (0,-1.5) rectangle (225,-0.9); \node[val,text=pmpasstext] at (112.5,-1.2) {225}; \node[seg] at (12,-0.8) {Fixed fee};
+\end{tikzpicture}

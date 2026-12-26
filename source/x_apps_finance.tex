@@ -1,0 +1,103 @@
+\section{Lending, insurance and pay}\label{sec:apps_finance}
+
+Lending, insurance and pay are rule systems with money attached to every line. Most of the rules are already precise: a regulation sets a tolerance, a policy sets a formula, a plan document sets a schedule. What is missing is a check on every account, every claim and every employee, every time. The nine applications below are drawn from consumer lending, insurance and compensation. Thresholds quoted from regulations should be confirmed against the current text before a stamp relies on them.
+
+\subsection{Disclosed APR within tolerance}\label{ex:apf:0}
+
+\runin{The rule.}When a lender discloses an annual percentage rate on a closed end loan, US Regulation Z treats the disclosure as accurate if it is within one eighth of one percentage point of the rate computed from the actual payment schedule, or one quarter of a point for irregular transactions; mortgages have further tolerances. The rule turns a familiar consumer number into a checkable claim: recompute the rate from the cash flows and compare.
+
+\leanref{95}
+
+\runin{Counterexample.}``Loan 22817, regular payment schedule: disclosed 7.49 percent; computed with the origination fee included, 7.71 percent.'' The usual cause is a fee left out of the finance charge. Computing the rate needs an iterative solver, which runs outside the kernel; Lean then checks that the computed rate satisfies the defining equation to the stated precision.
+
+\runin{Stamp.}``All 14,302 installment loans originated in 2027 disclose an APR within the Regulation Z tolerance of the rate computed from their payment schedules.''
+
+\runin{Who pays.}Credit unions, auto lenders and fintech lenders; their examiners; buyers of loan portfolios who inherit the disclosure risk.
+
+\subsection{Mortgage escrow cushion}\label{ex:apf:1}
+
+\runin{The rule.}A mortgage servicer that collects for taxes and insurance runs an annual escrow analysis. Under the escrow rules of the Real Estate Settlement Procedures Act (RESPA) the cushion it may hold is capped at one sixth of the estimated annual disbursements, and a surplus of \$50 or more must be refunded to a borrower who is current. Each analysis is a projection of twelve months of balances, which is arithmetic a proof can check.
+
+\leanref{96}
+
+\runin{Counterexample.}``Account 50114: annual disbursements \$7,260; lowest projected balance \$1,980; cap \$1,210. Surplus to refund: \$770.'' Multiplied across a servicing book, a small overcollection becomes a large balance held without right.
+
+\runin{Stamp.}``Escrow analyses for 2027: 98,410 accounts; cushion within one sixth of annual disbursements on every account; surpluses refunded as required.''
+
+\subsection{Credit card payment allocation}\label{ex:apf:2}
+
+\runin{The rule.}A card account often carries balances at several rates: purchases, a balance transfer at a promotional rate, a cash advance. Under the US CARD Act, any amount paid above the minimum must in general go first to the balance with the highest rate, with exceptions such as deferred interest plans near their end. The allocation can be checked on every payment.
+
+\leanref{97}
+
+\runin{Counterexample.}``Statement of 3 May: payment of \$900 against a minimum of \$120. The excess of \$780 was split across buckets in proportion to balance, leaving \$412 of the 27.99 percent cash advance balance unpaid while the 0 percent transfer balance fell.'' A rule engine coded years ago is a common source.
+
+\runin{Stamp.}``Payment allocation on all 2.1 million payments in the quarter followed the highest rate first rule for amounts above the minimum.''
+
+\subsection{Property claim with coinsurance}\label{ex:apf:3}
+
+\runin{The rule.}Commercial property policies often carry a coinsurance clause. If the insured carried less than the stated share of the property's value, typically 80 or 90 percent, the claim is reduced in proportion. The formula is short, and disputes about it are common.
+
+\leanref{98}
+
+\runin{Counterexample.}``Claim 3319: loss \$400,000; value \$2,000,000; coinsurance 80 percent; carried \$1,200,000. The adjuster used an actual cash value of \$1,500,000, took the factor as 1 and paid \$395,000 after the \$5,000 deductible; the policy defines value as replacement cost, which gives a factor of 0.75 and a payment of \$295,000.'' Coinsurance disputes often turn on the definition of value, which the stamp requires to be named.
+
+\runin{Stamp.}``Payout recomputed under the policy's definitions: value at replacement cost \$2,000,000, factor 0.75, payout \$295,000 after deductible.''
+
+\subsection{Parametric insurance payout}\label{ex:apf:4}
+
+\runin{The rule.}Parametric insurance pays when a measured index crosses a threshold, with no loss adjustment: wind speed at a named station, rainfall over a season, an earthquake's magnitude within a radius. The contract is already almost a program, which makes it the most natural insurance product for a proof.
+
+\leanref{99}
+
+\runin{Counterexample.}``Policy 17: rainfall index for the season 212 millimeters against a trigger of 220; no payout. The station's readings for two days were filled from a backup station, which the contract allows only after 48 hours of outage; the outage lasted 30.'' The proof is simple; the dispute is about data, which is why the stamp names its source for every day.
+
+\runin{Stamp.}``Season index computed from the named station under the contract's fallback rules: 231 millimeters; tier two triggered; payout \$140,000 due within ten days.''
+
+\runin{Who pays.}Insurers and reinsurers writing index cover, development agencies funding farm insurance, and catastrophe bond investors.
+
+\subsection{Reinsurance layer}\label{ex:apf:5}
+
+\runin{The rule.}An excess of loss treaty pays the part of each loss above an attachment point, up to a limit. Layers are stacked, so a large loss is split across several reinsurers, each with its own terms. A proof can show the shares add up and that no layer is billed twice.
+
+\leanref{100}
+
+\runin{Counterexample.}``Hurricane event 2027/04: ceded loss to layer two computed on the gross loss; the treaty defines ultimate net loss after recoveries from the ceding company's facultative cover. Overstatement \$3.2 million.'' The ceding company is the insurer; facultative cover is reinsurance it buys separately for a single risk.
+
+\runin{Stamp.}``Event 2027/04 allocated across four layers; the layers' shares and the ceding company's retention sum to the ultimate net loss; no layer exceeds its limit; reinstatement premiums computed as the treaty states.''
+
+\subsection{Equity vesting}\label{ex:apf:6}
+
+\runin{The rule.}Stock options and restricted units vest on a schedule: commonly a one year cliff, then monthly vesting over three more years, with acceleration on a change of control. Cap tables drift from plan documents, and mistakes surface at the worst time, during a financing or a sale.
+
+\leanref{101}
+
+\runin{Counterexample.}``Employee 0442: cap table shows 31,250 vested at month 30; the plan's monthly schedule gives 31,230 after rounding down each month (1,041 shares a month on a grant of 50,000), as the grant letter requires.'' A rounding convention that differs between the plan and the spreadsheet is the classic cause.
+
+\runin{Stamp.}``Cap table as of 31 March reconciles to 214 grant letters and the plan's vesting rules; no grant vested early; three accelerations documented.''
+
+\runin{Who pays.}Startups preparing for a financing round, their counsel, and acquirers in due diligence.
+
+\subsection{Retirement plan match}\label{ex:apf:7}
+
+\runin{The rule.}Many employers match a share of each employee's contributions, for example 100 percent of the first 3 percent of pay and 50 percent of the next 2 percent. Plans define pay differently (with or without bonuses), compute the match per pay period or annually, and some add a true up. Each choice is a rule.
+
+\leanref{102}
+
+\runin{Counterexample.}``Employee 7781 contributed 10 percent in the first half of the year and nothing after. Pay \$50,000, level through the year. Per period match: \$1,000. Match on annual pay under the plan document: \$2,000. Owed: \$1,000.'' Plans that promise a true up and payroll systems that do not compute one are a frequent audit finding.
+
+\runin{Stamp.}``Employer match for 2027 recomputed for 3,412 participants under the plan's definition of compensation, with annual true up; shortfalls of \$61,300 identified and corrected.''
+
+\subsection{Bonus pool}\label{ex:apf:8}
+
+\runin{The rule.}A bonus plan sets a pool from company results and divides it by formula: a share of operating profit above a hurdle, split by salary and individual rating, with a cap. Employees rarely see the arithmetic, which is where trust in the plan is lost.
+
+\leanref{103}
+
+\runin{Counterexample.}``Pool computed on operating profit before a one time gain, as the plan states? No: the gain of \$4 million was included, which at the plan's 10 percent share raised the pool by \$400,000.'' Errors can run either way; a stamp protects the company as much as the staff.
+
+\runin{Stamp.}``2027 bonus pool \$2.84 million under the plan's formula and cap; allocations to 612 employees sum to the pool.''
+
+\subsection{What these share}
+
+Each of these rules has a published formula, a regulator or a plan document behind it, and a small error repeated across thousands of accounts. The proofs are short. The work is in the definitions: what counts as the finance charge, as value, as compensation, as profit. A stamp that names the definition it used shows both sides where a dispute would lie.

@@ -1,0 +1,179 @@
+\chapter{Twelve Businesses, Twelve Stamps}\label{ch:atwork}
+
+\begin{keybox}[In brief]
+Before any theory, twelve invented businesses and what a stamp could do for each: a pharmacy contract, invoices, containers, a kitchen, a building loan, an airline, a health plan, a retailer's AI agent, an earnings release, a mango, carbon credits and an apartment portfolio. The rule, the check and a picture for each, in two pages or less. Five network diagrams then show where each kind of problem sits between businesses. Every company and event in this chapter is invented, and so is every figure except the limits and amounts set by the laws and codes it mentions; nothing here is a record of a real customer.
+\end{keybox}
+
+The twelve stories follow the same loop. A rule already exists, written in a contract, a regulation or a policy. An AI reads it. The rule is written in Lean and checked by an expert. Proofmark runs it against the records, every record, and reports what fails. What holds is stamped; what fails is fixed, claimed or renegotiated; and the check runs again tomorrow.
+
+\begin{figure}[h]
+\centering
+\input{fig/stamp-loop}
+\caption{The loop behind every story in this chapter.}
+\end{figure}
+
+\section{The twelve stories}
+
+\subsection{An employer's pharmacy contract}
+
+The Prologue told this story: 5,000 employees, \$12 million a year on prescription drugs, 90,000 claims, and a discount guarantee that was met and never limited the spread. The vendor keeps \$1,319,000 a year. A pass through clause at \$2.50 a claim is proved to cap its pricing margin at \$225,000, with rebates passed through and drug classes fixed by separate terms. The figure compares the two.
+
+\begin{figure}[h]
+\centering
+\input{fig/vendor-margin}
+\caption{What the vendor keeps now, and under the counteroffer. The cap on the pricing margin is proved; rebates and drug classes need their own clauses and checks.}
+\end{figure}
+
+\runin{Result.}The employer negotiates from proof, not suspicion, and saves about \$1.09 million a year.
+
+\subsection{A distributor's invoices}
+
+A regional distributor buys from 140 suppliers under negotiated contracts with tiered prices, volume rebates and freight terms. Accounts payable matches invoices to purchase orders, but nobody checks every line against the contract. Proofmark encodes the price schedules and tiers from 140 contracts and runs them over a year of invoices: 48,000 lines.
+
+Two percent of lines fail. The causes are ordinary: prices above the contract after a list price change, volume tiers not applied when they were reached, fuel surcharges billed on the wrong base, and duplicate lines. None is large. Together they come to \$612,000.
+
+\begin{figure}[h]
+\centering
+\input{fig/overbilling}
+\caption{Where \$612,000 of overbilling came from in one year of invoices.}
+\end{figure}
+
+\runin{Result.}The distributor recovers the money, adds a nightly check, and puts the stamp in its supplier scorecards. Suppliers with a clean stamp get paid faster, which turns out to be the strongest incentive of all.
+
+\subsection{An importer's container fees}
+
+A furniture importer brings in 4,100 containers a year. Each one is allowed a number of free days at the port and outside it; after that, daily charges run, called demurrage at the port and detention outside it. The carriers send invoices weeks later. Proofmark recomputes every charge from the gate events and the free time in the importer's contracts.
+
+\begin{figure}[h]
+\centering
+\input{fig/detention}
+\caption{One container's detention: billed for 8 days, owed for 5.}
+\end{figure}
+
+On this container the carrier billed eight days past free time. The importer's driver tried to return it on day 12, but the depot was closed for three days, which the contract excludes. Across the year, \$238,000 of charges fall outside the contract, and 61 invoices were issued after the 30 day window that US rules allow.
+
+\runin{Result.}Disputes are filed with the evidence attached, and most are credited without argument.
+
+\subsection{A restaurant group's cold food}
+
+A group of 38 restaurants keeps cold food at or below 41 degrees Fahrenheit, as the food code requires. Wireless sensors already log every cooler every five minutes, and managers sign a paper log twice a day. Proofmark checks the sensor data against the rule: no reading above 41 degrees for longer than the group's policy allows, and every excursion followed by a recorded action.
+
+\begin{figure}[h]
+\centering
+\input{fig/cooler}
+\caption{A walk in cooler on one day: three hours above the limit.}\label{fig:cooler}
+\end{figure}
+
+Figure~\ref{fig:cooler} shows one cooler on one day. The paper log for that day said 38 degrees at both checks, which was true at the moment each was taken. The sensors showed a three hour excursion in the afternoon with no corrective action recorded.
+
+\runin{Result.}Excursions trigger an alert within fifteen minutes; inspection findings fall from fourteen a year to two; the stamp goes on the group's website.
+
+\subsection{A construction lender's draw}
+
+A lender funds a \$42 million apartment building in monthly draws. Each draw is a pay application: 214 lines, each with a percentage complete, certified by the architect. The lender's inspector visits monthly and samples. Proofmark checks every line of every application against the last one and the contract.
+
+\begin{figure}[h]
+\centering
+\input{fig/draw-progress}
+\caption{Electrical moved backward from 85 to 70 percent between draws.}
+\end{figure}
+
+A line should not become less complete without an explanation. The electrical line fell by 15 points while framing, plumbing and drywall jumped, shifting about \$340,000 toward lines the contractor had already partly billed. It is not necessarily fraud; it is the kind of rebalancing a lender must see before it funds.
+
+\runin{Result.}The draw is held for two days, corrected and funded. Every later application arrives with the stamp attached.
+
+\subsection{An airline's compensation claims}
+
+A European airline receives 18,000 delay compensation claims a quarter. Under the EU's air passenger rights regulation, the arrival delay, the distance band and whether extraordinary circumstances apply decide the amount; Appendix~\ref{sec:apps_consumer} gives the rule with its exceptions. The airline's claims team used departure delay as a shortcut, which is wrong.
+
+\begin{figure}[h]
+\centering
+\input{fig/compensation-tree}
+\caption{The compensation rule, simplified, as a decision tree. Lean checks every claim against the full rule.}
+\end{figure}
+
+\runin{Result.}1,254 claims rejected for extraordinary circumstances each now cite the event; 300 claims wrongly refused are paid before the passengers complain to a regulator. Appeals fall by half.
+
+\subsection{A health plan's AI reviewer}
+
+A health plan uses a model to review prior authorization requests. The model may approve on its own; a denial must be reviewed by a licensed physician before it is sent. Proofmark sits between the model and the letter; its check is a decision stamp (Section~\ref{sec:healthmodels}).
+
+\begin{figure}[h]
+\centering
+\input{fig/decision-gate}
+\caption{The decision stamp: checked and time stamped before the decision takes effect.}
+\end{figure}
+
+In the first month the gate holds 212 denials that had no physician review recorded, including several drafted at night, when no physician was on duty.
+
+\runin{Result.}No denial leaves without a recorded physician review; whether the review was careful is a question the gate does not answer. Eighteen months later, when a denial is appealed, the plan shows the model version, the policy in force and the reviewer, fixed at the time.
+
+\subsection{A retailer's refund agent}
+
+An online retailer lets an AI agent grant refunds up to \$200 without approval, under a written policy: within 30 days, item not marked final sale, one refund per order. Every refund is checked against the policy before money moves; this check is an action stamp (Chapter~\ref{ch:aistamps}).
+
+\begin{figure}[h]
+\centering
+\input{fig/refunds}
+\caption{Refunds that broke the policy, before and after the check.}
+\end{figure}
+
+\runin{Result.}About three percent of refunds had broken the policy, mostly repeat refunds on one order. With the check in place the agent keeps its speed and the leakage of about \$520,000 a year stops.
+
+\subsection{A company's earnings release}
+
+A listed company drafts its quarterly release with AI help. Before publication, Proofmark ties every figure that the release, the slides and the commentary take from the accounts to the financial statements, and checks that each adjusted measure reconciles to its starting point under GAAP, the US accounting standards. In Figure~\ref{fig:bridge} one step, a \$9 million litigation charge, was in the headline figure but missing from the table.
+
+\begin{figure}[h]
+\centering
+\input{fig/earnings-bridge}
+\caption{The bridge from net income to the adjusted figure, with the missing \$9 million litigation step.}\label{fig:bridge}
+\end{figure}
+
+\runin{Result.}The missing litigation charge is added to the reconciliation table before release. The stamp on the release says 412 figures tie, three adjusted measures reconcile in full, and two AI tools were used, each with a recorded human review.
+
+\subsection{A mango's journey}
+
+An importer sells mangoes from Peru to grocery chains. Each lot carries a certificate: orchard, harvest date, organic certificate, every handler and a temperature reading every fifteen minutes, all linked and signed.
+
+\begin{figure}[h]
+\centering
+\input{fig/mango-path}
+\caption{A lot's certified path from orchard to shelf.}
+\end{figure}
+
+One container showed a two hour gap in temperature readings during transfer at Paita. The importer held the lot for inspection; the fruit was fine, and the carrier's sensor had failed. A month later a different container arrived spoiled, and its certificate showed four hours at 21 degrees Celsius on the dock, which settled the insurance claim of \$86,000 in a week.
+
+\runin{Result.}Shoppers scan a sticker and see the journey. The importer wins shelf space from a chain that now requires certificates.
+
+\subsection{A company's carbon offsets}
+
+A manufacturer claims carbon neutrality for a product line, backed by 48,000 tonnes of retired credits. Before the claim goes in its annual report, Proofmark checks that each credit's serial number was retired once, by the company, for this claim, and looks for the same number in other registries and national lists.
+
+\begin{figure}[h]
+\centering
+\input{fig/double-count}
+\caption{The same 200 credits counted twice: once by the company, once by the country. The heavier line marks the second count.}
+\end{figure}
+
+One block of 200 credits, retired by the company, also appears in the host country's count toward its national target.
+
+\runin{Result.}The company replaces the 200 credits before publishing, and its claim carries a stamp that no serial is counted in any other registry or national list that was checked. When a journalist later asks, the answer takes one link. The stamp does not say that the product is carbon neutral, or that the law allows the claim.
+
+\subsection{A landlord's security deposits}
+
+A property manager runs 2,600 apartments in Chicago. Under the city's landlord and tenant ordinance, a deposit must be returned within 45 days of move out, less itemized deductions, or the tenant can recover twice the deposit. Proofmark checks every move out.
+
+\begin{figure}[h]
+\centering
+\input{fig/deposit-days}
+\caption{Average days to return a deposit, by building. Building C, run by a new manager, averaged 58 days. The check looks at every move out, because an average can hide a late return.}
+\end{figure}
+
+\runin{Result.}Building C had sixteen late returns in a quarter, an exposure of about \$96,000 at twice the deposit. The deadline is now tracked from the day of move out, and the portfolio's stamp is shown to prospective tenants.
+
+\input{x_networks}
+
+\section{What the stories share}
+
+The stories are invented, so they are not evidence; they show the pattern to look for. All twelve end well, and real cases would not all do so: Section~\ref{ch:roi} works one in which the stamp costs more than it saves, and Section~\ref{ch:cases} tells of one that is refused. In each story the rule existed before Proofmark arrived, and the records did too. What was missing was a complete check: every invoice, every claim, every container, every night. Most of the findings imagined here are small errors repeated many times, of the kind a first run would catch. The rest of this book explains how the checks work, why a proof is stronger than an audit sample, and how to build a business on that difference.

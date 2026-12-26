@@ -1,0 +1,209 @@
+\section{Fifteen clauses at the negotiating table}\label{sec:negotiate}
+
+The Prologue showed one contract. The same four moves (quantify, prove the loophole, prove the counteroffer, enforce) can be applied to the fifteen clauses below, which are drawn from many kinds of commercial agreement. The clauses were written as Lean definitions and, for some of them, the loophole was proved; no counteroffer was. The code is not printed, so each example gives the argument in words. Each example ends with a line headed ``At the table'': the sentence a buyer or seller can say once the theorem is in hand. Figures are illustrative. The theorems for the most favored customer clause, the shortfall fee, the rebate tiers, the early payment discount and the liability cap were compiled with Lean 4.25.0.
+
+\subsection{Most favored customer}\label{ex:neg:0}
+
+\runin{The rule.}The supplier promises that no comparable customer pays a lower unit price for the same item in the same quarter.
+
+\leanref{58}
+
+\runin{Counterexample.}``Item 4471, quarter 3: you paid 18.40; customer C-208 bought a smaller volume at 17.95.'' The proof of the loophole is about the word comparable. If the contract lets the supplier define the comparison set, a theorem shows that an empty set satisfies the clause at every price.
+
+\runin{Stamp.}``Most favored customer clause held on all 1,912 item quarters, against a comparison set defined in the contract and disclosed to the auditor.''
+
+\runin{At the table.}``As drafted, you choose the comparison set, and with an empty set the clause is true of any price. We want the comparison set defined by volume band in the contract, and a quarterly stamp from an auditor who can see it.''
+
+\subsection{Price escalator with an index cap}\label{ex:neg:1}
+
+\runin{The rule.}Each year the price may rise by the change in a published index, but by no more than 4 percent.
+
+\leanref{59}
+
+
+
+\leanref{60}
+
+\runin{Counterexample.}``Year 3: index rose 2.1 percent, price rose 4.0 percent.'' The common drafting error is ``the greater of the index or 4 percent'', which turns a cap into a floor. Lean makes the difference between \texttt{min} and \texttt{max} impossible to miss, and under the ``greater of'' version the permitted price rises by at least 4 percent every year, whatever the index does.
+
+\runin{Stamp.}``All 36 annual price changes since 2024 were at or below the lesser of index growth and 4 percent.''
+
+\runin{At the table.}``Your draft says greater of. Over ten years at 2 percent inflation that is a 48 percent rise where the index gives 22. We will sign lesser of.''
+
+\subsection{Automatic renewal and the notice window}\label{ex:neg:2}
+
+\runin{The rule.}The contract renews for a year unless either party gives notice at least 90 days before the term ends. The vendor must send a reminder between 150 and 120 days before.
+
+\leanref{61}
+
+\runin{Counterexample.}``Contract 17: no reminder on file; renewal took effect; annual value \$84,000.'' Across a portfolio of contracts the checker lists every notice deadline in the next two quarters, which is the output most finance teams want first.
+
+\runin{Stamp.}``For all 212 active vendor contracts, the next notice date is recorded and no renewal has taken effect without a valid reminder.''
+
+\runin{At the table.}``Eleven of your renewals last year had no reminder. We want the clause to say that a renewal without a reminder can be cancelled at any time.''
+
+\subsection{Minimum volume and the shortfall fee}\label{ex:neg:3}
+
+\runin{The rule.}The buyer commits to 10,000 units a year. If it buys less, it pays 30 percent of the price for each unit of shortfall.
+
+\leanref{62}
+
+\runin{Counterexample.}``Supplier's delivered units fell short by 1,400 in quarter 2 for reasons on its side, yet the buyer was charged the shortfall fee.'' The loophole: the clause does not say whose failure counts. A theorem shows the fee is owed under the draft even when the supplier ships nothing.
+
+\runin{Stamp.}``Shortfall fee for 2026 computed on units ordered, including orders the supplier left unfilled: \$0.''
+
+\runin{At the table.}``As written, we owe you a fee if you fail to deliver. Define shortfall as commitment less units ordered, not units received.''
+
+\subsection{Service level credits}\label{ex:neg:4}
+
+\runin{The rule.}The service must be available 99.9 percent of each month. Below that, the customer receives a credit of 10 percent of the monthly fee; below 99 percent, 25 percent.
+
+\leanref{63}
+
+\runin{Counterexample.}``March: 312 minutes of outage classed as scheduled maintenance, announced 40 minutes in advance.'' The loophole is the exclusion list. If maintenance needs no minimum notice, every outage can be announced as a scheduled one, and the credit is then zero for any pattern of downtime.
+
+\runin{Stamp.}``Availability for each of the last 12 months computed from the provider's own incident log, with scheduled maintenance counted only when announced 72 hours ahead: credits due \$4,150.''
+
+\runin{At the table.}``Your credit schedule need never pay out under your own definition of maintenance. Add a notice period and a monthly cap on maintenance minutes.''
+
+\subsection{Rebate tiers and the cliff}\label{ex:neg:5}
+
+\runin{The rule.}A rebate of 2 percent is paid once annual purchases reach \$1 million and 4 percent once they reach \$2 million. The contract must say whether each rate applies to all purchases or only to those above its threshold.
+
+\leanref{64}
+
+
+
+\leanref{65}
+
+\runin{Counterexample.}``Purchases of \$1,985,000: rebate under the all purchases reading is \$39,700; fifteen thousand dollars more in orders would have made it \$80,000.'' The two readings differ by \$60,000 at \$2 million, and the checker reports how close each account is to the next tier before the year closes.
+
+\runin{Stamp.}``Rebates for 2026 computed under the all purchases reading agreed in Amendment 2; amount due \$80,400; supplier's statement short by \$60,000.''
+
+\runin{At the table.}``Your statement uses the marginal reading. The amendment says all purchases. Here is the difference, by invoice.''
+
+\subsection{Freight and fuel surcharge}\label{ex:neg:6}
+
+\runin{The rule.}The fuel surcharge is a percentage of the line haul charge, read from a table indexed by the weekly published diesel price. It applies to line haul only, not to accessorial charges.
+
+\leanref{66}
+
+A wider check audits the whole invoice: the base rate (the line haul charge) and the fuel surcharge against their tables, and each accessorial charge against the bill of lading.
+
+\leanref{67}
+
+\runin{Counterexample.}``Shipment 88213: surcharge computed on line haul plus liftgate fee; diesel price taken from the invoice week, not the ship week. Overcharge \$31.20.'' Small, and repeated on 9 percent of some 14,000 shipments a year.
+
+\runin{Stamp.}``Fuel surcharge on all 14,206 shipments matches the contract table for the week of shipment and the line haul base.''
+
+\runin{At the table.}``Two systematic errors, both in your favor, on 9 percent of shipments. We want a credit for the past 24 months and a monthly stamp from now on.''
+
+\subsection{Payment terms and the early payment discount}\label{ex:neg:7}
+
+\runin{The rule.}Terms are 2 percent discount if paid within 10 days, otherwise net 30. The discount may be taken only when payment is received inside the window.
+
+\leanref{68}
+
+The check runs on each payment, and also flags a discount that was earned and not taken.
+
+\leanref{69}
+
+\runin{Counterexample.}``Invoice 5561 paid on day 14 with the discount taken; short payment \$1,240.'' From the supplier's side the same checker finds customers who take the discount late. From the buyer's side it values the terms: the implied annual rate is about 37 percent, which tells a treasurer whether to pay early.
+
+\runin{Stamp.}``Every early payment discount taken in the quarter was taken within the 10 day window.''
+
+\runin{At the table.}``We will move to payment in 10 days on every invoice. You will have the cash 20 days sooner; for that commitment we want 2.5 percent.''
+
+\subsection{Liability cap}\label{ex:neg:8}
+
+\runin{The rule.}The vendor's total liability is capped at the fees paid in the 12 months before the claim, except for breaches of confidentiality and data protection, which are capped at five times that amount.
+
+\leanref{70}
+
+\runin{Counterexample.}A theorem supplies the counterexample. During a free pilot, or the first month of a contract billed in arrears, fees paid are zero and so is every cap, including the cap for a data breach.
+
+\runin{Stamp.}``Liability clause checked against the fee schedule: the cap is at least \$500,000 at every date in the term.''
+
+\runin{At the table.}``Your cap is zero for the first 45 days. Add a floor: the greater of fees paid and \$500,000.''
+
+\subsection{Exclusivity with carve outs}\label{ex:neg:9}
+
+\runin{The rule.}The buyer purchases all its requirements in a product category from the supplier, except items the supplier cannot deliver within 5 business days and items on an agreed exceptions list.
+
+\leanref{71}
+
+\runin{Counterexample.}``Purchase order 7719: gloves bought from a second vendor; supplier had quoted 2 days.'' The checker can also protect the buyer: here it shows that 96 percent of off contract purchases fell under a carve out, which answers a supplier's claim of breach with evidence.
+
+\runin{Stamp.}``Of 412 purchases outside the contract in 2026, 396 fell under a documented carve out; 16 are listed for review.''
+
+\runin{At the table.}``You allege leakage of 20 percent. Of 412 purchases outside the contract, 396 fall under a carve out, and here are the other 16.''
+
+\subsection{Audit rights}\label{ex:neg:10}
+
+\runin{The rule.}A guarantee is only as good as the data needed to check it. For each guarantee in a contract, the buyer must have a right to every field the guarantee mentions.
+
+\leanref{72}
+
+\runin{Counterexample.}``Guarantee: rebates passed through in full. Needs: manufacturer rebate received, by claim. Audit clause grants: aggregate rebate paid to plan.'' The guarantee cannot be checked with the data the contract provides. This is the point Mark Cuban made about the Denver contract in the Prologue, stated as a property any contract can be tested for before signing.
+
+\runin{Stamp.}``All 9 guarantees in this agreement are checkable from data the buyer has a contractual right to receive.''
+
+\runin{At the table.}``Three of your guarantees depend on numbers we are not allowed to see. Either grant the fields or withdraw the guarantees and reprice.''
+
+\subsection{Lease operating expenses}\label{ex:neg:11}
+
+\runin{The rule.}A commercial tenant pays a share of the building's operating expenses equal to its area divided by the building's total rentable area. Controllable expenses may rise by no more than 5 percent a year, and capital items are excluded.
+
+\leanref{73}
+
+\runin{Counterexample.}``2026 reconciliation: roof replacement of \$210,000 included in operating expenses; tenant share \$18,900.'' A second finding to look for is the denominator: the landlord divides by leased area and not by total area, so tenants pay for vacant space.
+
+\runin{Stamp.}``Operating expense reconciliation for 2026: no capital items, controllable growth 3.8 percent, share computed on total rentable area.''
+
+\runin{At the table.}``Your reconciliation fails two clauses of the lease. The corrected charge is \$23,400 lower. We will pay the corrected amount.''
+
+\subsection{Health plan administration fees}\label{ex:neg:12}
+
+\runin{The rule.}A self funded employer pays its administrator a fixed fee per member per month. Any other amount the administrator keeps, such as a share of savings on out of network claims, must be listed and capped.
+
+\leanref{74}
+
+\runin{Counterexample.}``Stated fee \$42 per member per month. Retained including shared savings: \$71.'' The contract's headline fee was honored exactly. The second number is the one that matters, and it is the same lesson as the spread in the Prologue: a guarantee on one term says nothing about the others.
+
+\runin{Stamp.}``Total administrator compensation for 2026, all sources: \$58.10 per member per month, under the \$60 cap.''
+
+\runin{At the table.}``We are not negotiating the \$42. We are negotiating the \$71. Give us an all in cap.''
+
+\subsection{Software seats and the true up}\label{ex:neg:13}
+
+\runin{The rule.}The customer licenses 500 seats. At each anniversary it pays for the peak number of active users above 500 in the past year. A user who has not signed in for more than 90 days is not active.
+
+\leanref{75}
+
+\runin{Counterexample.}``Vendor's true up counts 640 provisioned accounts. Active by the contract's definition at peak: 531.'' The difference is 109 seats at \$1,200.
+
+\runin{Stamp.}``Peak active users in the contract year, by the 90 day definition in clause 4.2: 531. True up due: 31 seats.''
+
+\runin{At the table.}``Your invoice counts accounts. The contract counts active users. Here is the daily series from your own sign in log.''
+
+\subsection{Comparing two bids on the same data}\label{ex:neg:14}
+
+\runin{The rule.}When two vendors quote under different pricing structures, compare them by running last year's actual transactions through each.
+
+\leanref{76}
+
+\runin{Counterexample.}``Bid B is cheaper on last year's volume by \$212,000 but more expensive by \$90,000 if specialty volume grows 15 percent.'' A bid that dominates across every scenario the buyer cares about is an easy decision. A bid that wins on one and loses on another shows where the next round of negotiation should push.
+
+\runin{Stamp.}``After Bid B's revised prices, Bid B costs no more than Bid A on 2026 actual transactions and on each of five stated growth scenarios.''
+
+\runin{At the table.}``On our real data your bid loses in four of five scenarios, and the gap is your specialty pricing. Match that line and the contract is yours.''
+
+\subsection{What the fifteen have in common}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{A guarantee constrains only what it mentions.} Spread, shared savings, the comparison set and the maintenance window were all outside the guarantee that looked protective.
+\pmkeep\item \textbf{Definitions carry the money.} Comparable, shortfall, active, capital and scheduled each decided the outcome. Lean forces every one to be written down.
+\item \textbf{Empty and zero cases are where clauses fail.} An empty comparison set made a guarantee worthless, zero fees paid made a cap zero, and zero delivered units made the buyer owe a fee.
+\item \textbf{The counteroffer should be a theorem too.} It is not enough to find the hole. The replacement clause should come with a proof that it closes it.
+\pmkeep\item \textbf{Data rights come first.} If the contract does not grant the fields, nothing can be checked, so the audit clause is negotiated before the price.
+\end{itemize}

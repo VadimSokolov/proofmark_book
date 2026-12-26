@@ -1,0 +1,50 @@
+\section{Stamps for research, reports and testimony}\label{sec:researchstamps}
+
+Journals, working papers, consulting reports, actuarial opinions, valuation reports and expert testimony all state results and derive conclusions. Readers rely on them, and few readers check. The FormalEcon results of Section~\ref{ch:formalecon} suggest a stamp for a document whose value lies in its reasoning.
+
+\subsection{What a reasoning stamp says}
+
+A reasoning stamp covers the stated results of a document, one at a time, and gives each one of four outcomes.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{3.49cm}>{\raggedright\arraybackslash}p{9.81cm}}
+\toprule
+\hd{Outcome} & \hd{Meaning} \\
+\midrule
+Proved as written & The result follows from the document's stated assumptions. \\
+Proved with conditions & The result follows once listed conditions are added. The conditions are quoted. \\
+Refuted as written & A counterexample exists under the recorded reading. A corrected statement is supplied where one was found. \\
+Open & The claim was not formalized (it is empirical, a matter of judgment, or beyond current tools), or it was stated in Lean and neither proved nor refuted. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The stamp makes no claim about data, about whether the assumptions describe the world, or about importance. For a proved result it says that the formal statement follows from the formal assumptions, and under what conditions. That the formal statement says what the author meant is a signoff.
+
+\subsection{Five uses}
+
+\subsubsection*{A working paper before submission}\label{ex:rs:0}
+Suppose an author runs the checker over a theory paper. Of 14 propositions, 11 are proved as written, 2 need an added condition (a set must be compact; a function must be strictly increasing, not just increasing), and 1 is refuted by a boundary case. The author fixes the paper. The stamp on the submitted version reads ``14 of 14 stated results proved; assumption record attached.'' A referee can spend the report on whether the model is interesting.
+
+\subsubsection*{A valuation report}\label{ex:rs:1}
+A valuation applies a discount rate to projected cash flows. The stamp checks that the arithmetic recomputes, that the terminal value formula is applied with growth below the discount rate, that the same rate is used wherever the report says it is, and that the sensitivity table matches the model.
+
+\leanref{161}
+
+An invented finding: ``Sensitivity table row 3 was computed with a growth rate of 2.5 percent; the text says 2 percent. Difference in value \$4.1 million.''
+
+\subsubsection*{An actuarial opinion}\label{ex:rs:2}
+Reserves are projected from a triangle of paid claims. The stamp checks that the development factors are computed from the triangle shown, that the selected factors lie within the range the opinion says it used, and that the totals follow.
+
+\subsubsection*{Expert testimony on damages}\label{ex:rs:3}
+An expert's damages figure is the result of a chain: an assumed ``but for'' price (the price if the wrong had not occurred), a volume, a period, an interest rate. The stamp shows that the figure follows from the stated inputs, lists every input as an assumption with its source, and marks the ones the opposing expert disputes. A judge sees at once which inputs are in dispute, and that the arithmetic has been checked. In US federal courts, Rule 702 of the Federal Rules of Evidence already asks separately about an expert's facts and methods. A stamp does not decide whether the testimony is admissible.
+
+\subsubsection*{A consulting recommendation}\label{ex:rs:4}
+A report recommends closing one of three warehouses. The stamp checks that the cost model reproduces from the appendix tables, that the recommended option is in fact the lowest cost under the stated assumptions, and reports whether the ranking survives a stated list of nearby assumptions; a further step would find the smallest change that reverses it. That last number, the margin of the conclusion, is what a board wants to know.
+
+\leanref{162}
+
+\subsection{Who pays}
+
+Authors would pay to find their own errors before a referee or an opposing expert does. Journals and working paper series would pay to reduce the load on referees. Law firms would pay to test an expert's report before it is served, and to test the other side's. Boards and investment committees would pay to know that a recommendation follows from its own appendix. The price in each case should be small next to the cost of an error found later, and the product is the same engine that checks a contract.

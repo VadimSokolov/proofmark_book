@@ -1,0 +1,152 @@
+\chapter*{Prologue: Where Is the Money?}\label{ch:prologue}
+\addcontentsline{toc}{chapter}{Prologue: Where Is the Money?}
+\markboth{Prologue: Where Is the Money?}{}
+
+\section*{Mark Cuban's prompt}
+
+In 2026 Mark Cuban, the entrepreneur behind the Cost Plus Drugs pharmacy, began giving employers the same piece of advice in interview after interview. Take your health insurance contract and your pharmacy benefit manager contract, he said, put them into Claude, and ask it to summarize them and tell you where you are being ripped off. ``They are always shocked,'' he wrote of the people who try it. To a room of hospital chief executives and finance chiefs, Becker's reported, he pointed out that health benefits are a company's second largest ongoing expense after payroll, and he urged them to have AI read the contracts.
+
+The advice lands because of how American health benefits work. Most workers with employer coverage are in self insured plans: the employer, not the insurer, pays the medical and drug bills, and hires an insurer to administer claims and a pharmacy benefit manager, or PBM, to run the drug benefit. The contracts that govern those arrangements are long. Stocktwits reported that Cuban cited a city of Dallas PBM contract of more than 1,300 pages. No chief financial officer reads 1,300 pages. A language model does, in minutes.
+
+Cuban showed what such a reading finds. The city of Denver publishes its PBM contract, and he posted Claude's summary of it. Among the findings, as he reported them: the PBM could charge the city more for a drug than it paid the pharmacy and keep the difference, a practice called spread pricing; manufacturer rebates above a fixed guaranteed amount belonged to the PBM, and the city had no right to learn the true figure; the PBM alone decided which drugs counted as specialty drugs, where most of the money is; and the city's audit rights were limited to a few hundred claims out of hundreds of thousands. The summary he posted added an important caveat: almost none of it is illegal (it flagged one possible exception, the federal ban on gag clauses). It is a contract the city signed.
+
+\section*{Why reading is only the first step}
+
+Cuban's prompt is the right first move, and this book begins with it because it shows in one sentence what has changed. A contract that was unreadable in practice is now readable by anyone. The complexity that protected one side of the table no longer protects it.
+
+But an AI reading is an opinion, and an employer walking into a negotiation needs more than an opinion. Four things are missing.
+
+\begin{enumerate}
+\item A number. ``They can keep the spread'' is a finding. ``They kept \$279,000 of spread last year, on these 90,000 claims'' is leverage.
+\pmkeep\item Certainty. Language models misread clauses, miss cross references and occasionally invent terms. The PBM's lawyers will find the one mistake in the summary and use it to dismiss the rest.
+\item A counteroffer. Knowing a clause is bad does not tell you what to replace it with, or whether the replacement has its own loophole.
+\pmkeep\item Enforcement. A better contract is worth little if nobody checks, claim by claim, that it is followed.
+\end{enumerate}
+
+Lean helps with all four. The model reads; a benefits lawyer confirms that the definitions match the contract; the kernel, the small program at the core of Lean, checks the proofs of what follows from them. That division of labor is the subject of this book, and the health plan contract is its best first illustration.
+
+\section*{The contract as definitions}
+
+Start by writing down what a drug claim is and what the contract's key terms mean. The AI drafts this from the contract text; a benefits lawyer confirms it clause by clause.
+
+\leanref{1}
+
+Only the definitions that carry the argument are printed, in the sections that follow, and the story can be followed without the others. Each claim has four amounts: \texttt{awp} is the average wholesale price, the list price most contracts use as a benchmark; \texttt{billed} is what the plan was charged; \texttt{pharmacyPaid} is what the PBM paid the pharmacy; and \texttt{rebate} is what the manufacturer paid the PBM for that claim. The spread on a claim is \texttt{billed} less \texttt{pharmacyPaid}. Nothing here is advanced. The definitions make precise the words the contract uses loosely. In the code that follows, \texttt{RxClaim} is the record of one claim: an identifier, the channel (retail, mail or specialty) and these four amounts as exact fractions, written $\mathbb{Q}$; \texttt{cs} is a list of claims; and \texttt{totalSpread} adds up the spreads of a list.
+
+\section*{The number}
+
+Now run the definitions over last year's claims. Consider an illustrative employer with 5,000 employees and \$12 million in annual drug spend across 90,000 claims. The figures in Table~\ref{tab:margin} are invented for the example; the method is what matters.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrr}
+\toprule
+\hd{Source of PBM margin} & \hd{Calculation} & \hd{Amount} \\
+\midrule
+Spread pricing & 90,000 claims at \$3.10 average & \$279,000 \\
+Retained rebates & \$2.4M earned less \$1.5M guaranteed & \$900,000 \\
+Specialty reclassification & 400 claims at \$350 & \$140,000 \\
+\midrule
+Total & & \$1,319,000 \\
+Share of drug spend & & 11.0\% \\
+\bottomrule
+\end{tabular*}
+\caption{Where the money is: an illustrative employer.}\label{tab:margin}
+\end{table}
+
+The second row of the table is what manufacturers paid the PBM above the amount it had guaranteed to pass on. The third row is margin that the spread does not show: on those 400 claims the PBM classed the drug as specialty, and its own pharmacy was paid the higher price, \$350 more a claim. In a real case every figure in the table would be a sum over the claims file, computed with exact arithmetic and checked by the kernel, and every dollar would trace to a claim identifier. That is not a sample of 300. It is all 90,000. The employer no longer says ``we think you are overcharging us.'' It says ``here is \$1,319,000, here is the list, check it yourself.''
+
+\section*{The loophole, as a theorem}
+
+Most PBM contracts reassure the employer with a guarantee: for example, that brand drugs will be billed at no more than average wholesale price less 18 percent, measured in aggregate over the year.
+
+\pmcodespace{13}
+\begin{lstlisting}
+inductive Channel | retail | mail | specialty
+
+structure RxClaim where
+  id           : String
+  channel      : Channel
+  awp          : (*$\mathbb{Q}$*)
+  billed       : (*$\mathbb{Q}$*)
+  pharmacyPaid : (*$\mathbb{Q}$*)
+  rebate       : (*$\mathbb{Q}$*)
+
+def guaranteeMet (d : (*$\mathbb{Q}$*)) (cs : List RxClaim) : Prop :=
+  (cs.map (fun c => c.billed)).sum (*$\le$*)
+    (1 - d) * (cs.map (fun c => c.awp)).sum
+\end{lstlisting}
+
+
+\begin{leanresult}As a definition the guarantee is a single comparison: over the year's brand claims, with the discount \texttt{d} at 0.18, the total billed is at most 82 percent of the total list price. Written this way, it makes something obvious that 1,300 pages of prose obscure. It mentions what the plan is billed and the list price. It never mentions what the pharmacy was paid.\leanname{guarantee_blind_to_spread}\label{res:guarantee_blind_to_spread}
+
+\pmcodespace{7}
+\begin{lstlisting}
+theorem guarantee_blind_to_spread (d : (*$\mathbb{Q}$*)) (cs cs' : List RxClaim)
+    (hb : cs.map (fun c => c.billed) = cs'.map (fun c => c.billed))
+    (ha : cs.map (fun c => c.awp) = cs'.map (fun c => c.awp)) :
+    guaranteeMet d cs (*$\leftrightarrow$*) guaranteeMet d cs' := by
+  simp [guaranteeMet, hb, ha]
+\end{lstlisting}
+\codeline{Statement and proof as compiled. With the definitions in the snippet before it, this is all of the code.}
+\end{leanresult}
+
+In words: change the amounts paid to pharmacies however you like, and the guarantee is still met. The PBM can honor the guarantee to the letter while keeping any spread the market will bear. That is not an accusation. It is a property of the guarantee as written, proved, and it turns a vague unease into a precise demand.
+
+The same treatment exposes the other standard devices. A guarantee measured over all drugs together lets a surplus on generic drugs offset a shortfall on brands. A guarantee that depends on whether a drug is ``brand'', ``generic'' or ``specialty'' can be satisfied by reclassifying drugs, if the contract lets the PBM define the classes. Each can be stated as a short theorem about the contract's definitions, and each becomes a line in the negotiation.
+
+\section*{The counteroffer}
+
+\begin{leanresult}A negotiator needs a replacement clause, and needs to know the replacement holds. The employer's counteroffer is pass through pricing: the plan pays what the pharmacy was paid, plus a fixed administrative fee per claim, with all rebates passed to the plan.\leanname{passThrough_caps_margin}\label{res:passThrough_caps_margin}
+
+\pmcodespace{9}
+\begin{lstlisting}
+def passThrough (fee : (*$\mathbb{Q}$*)) (c : RxClaim) : Prop :=
+  c.billed = c.pharmacyPaid + fee
+
+-- proved by induction on cs; the proof is not printed
+theorem passThrough_caps_margin (fee : (*$\mathbb{Q}$*)) (cs : List RxClaim)
+    (h : (*$\forall$*) c (*$\in$*) cs, passThrough fee c) :
+    totalSpread cs = fee * cs.length
+\end{lstlisting}
+\snippetfrom{4}
+\end{leanresult}
+
+The theorem says that under the new clause the PBM's pricing margin is exactly the fee times the number of claims, whatever the drugs cost. We compiled both theorems in this Prologue with Lean 4.25.0. The copyright page says how a reader can repeat the check for the first; for the second, whose proof is not printed, a reader has our word.
+
+With a fee of \$2.50, that clause alone replaces the illustrative employer's \$279,000 of spread with \$225,000 in administrative fees. With separate terms that pass through every rebate and fix the drug classes, the PBM would earn \$225,000 in place of \$1,319,000, a saving of \$1,094,000 a year. More important, the employer knows that under this clause the pricing margin cannot exceed the fee, because that property is proved rather than promised. Whether the reported pharmacy cost is true still has to be checked.
+
+\section*{Better negotiation}
+
+Lean improves a negotiation in five ways, and they apply far beyond health plans.
+
+\begin{description}[leftmargin=3.9cm,style=nextline]
+\item[Exact figures] Every disputed amount is computed on all the records, not a sample, and either side can recompute it. Arguments about whose spreadsheet is right disappear.
+\item[Proved loopholes] Weaknesses in the other side's draft are stated as theorems about its own definitions. Once both sides accept the definitions, the conclusion cannot be waved away.
+\item[Proved counteroffers] Your replacement clauses come with their properties established: under this definition the fee is the entire pricing margin; under another, written for rebates, none is left out of the formula. Whether every rebate was reported is a question for the audit.
+\item[Bids on equal terms] When several vendors bid, formalize each proposed contract and reprice last year's claims under each. You learn which is cheapest, by how much, and under which assumptions about next year's drug mix the ranking would change.
+\item[Enforcement afterward] Once signed, the contract's rules run every night on new claims. A breach surfaces the next morning with the claim attached, and each quarter's compliance earns a stamp both sides can show their boards.
+\end{description}
+
+There is a sixth, quieter effect. The side that offers a contract whose properties can be proved signals that it has nothing to hide. A transparent PBM that hands a prospect its contract in Lean, with a proof that its pricing margin is its fee, has made an offer its opaque competitors cannot match without changing their business. Verification rewards the honest seller as much as it protects the buyer.
+
+\section*{What the model cannot see}
+
+One obstacle remains, and it shows why proofs need a partner. The employer's claims file may not contain what the pharmacy was paid, or what rebate the manufacturer paid; contracts often withhold exactly those fields. Lean cannot prove a figure it has no data for.
+
+Two things help. First, evidence: public benchmarks such as the National Average Drug Acquisition Cost, which comes from a federal survey of what retail pharmacies pay for their drugs, give a starting point for estimating, for most drugs, what the PBM paid the pharmacy, and the Bayes ledger that Proofmark proposes would record such estimates with their uncertainty, labeled as evidence and not as proof. Second, the missing fields become the first item in the negotiation. The theorem above shows that the guarantee says nothing about what the pharmacy was paid, so a met guarantee tells the employer nothing about the spread. That is a strong argument for demanding the figure.
+
+\section*{From one contract to a business}
+
+The employer in this example could do all of the above with Claude, Lean and a careful benefits lawyer. Most will not, for the same reason most never read the contract. They need it done for them, checked by people who know the field, repeated every night, and delivered in a form that their board and employees can read and that the vendor across the table, which holds the same claims, can verify.
+
+That is what a Proofmark stamp is. For the health plan it would read: ``Every drug claim this quarter billed at pharmacy cost plus \$2.50; all reported manufacturer rebates passed through; 22,418 claims checked; replay the proof.'' The employer could show it to its board as evidence that it checks what the plan pays for drugs. The PBM could show it to its next prospect. Section~\ref{sec:firstweek} takes the contract with the guarantee through a first week on the proposed website, day by day.
+
+The rest of this book generalizes the example. Health plan contracts are one kind of written rule that costs money when nobody checks. Leases, supplier contracts, licensing codes, training requirements, AI agent policies and the claims inside a book are others. In each, AI makes the rules readable, Lean makes the reading checkable, a ledger weighs what proof cannot reach, and a stamp lets everyone else rely on the result.
+
+Cuban's prompt asks where they are ripping you off. The next question is the one this book is about: can you prove it, fix it, and keep it fixed?
+
+\begin{keybox}[A caution]
+Contract terms vary, the accounts of particular public contracts are as reported by those who analyzed them, and nothing here is legal advice. Plan sponsors should involve benefits counsel in any contract review.
+\end{keybox}

@@ -1,0 +1,14 @@
+% life-cycle: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[box/.style={pm/node,text width=2.45cm,minimum height=1.12cm},s/.style={font=\pmfc}]
+\node[box] (nA) at (1.4,0) {Source text\\[-1pt]{\pmfc\color{pmgrey}statute, contract}};
+\node[box] (nB) at (5.05,0) {Lean rule\\[-1pt]{\pmfc\color{pmgrey}written with Claude}};
+\node[box] (nC) at (8.7,0) {Expert signoff\\[-1pt]{\pmfc\color{pmgrey}on meaning}};
+\node[box] (nD) at (12.35,0) {Kernel check\\[-1pt]{\pmfc\color{pmgrey}on customer data}};
+\node[box] (nE) at (12.35,-2.1) {Bayes ledger\\[-1pt]{\pmfc\color{pmgrey}for evidence}};
+\node[pm/key,text width=2.45cm,minimum height=1.12cm] (nF) at (8.7,-2.1) {Stamp issued\\[-1pt]{\pmfc\fontseries{m}\selectfont with expiry}};
+\node[box] (nG) at (5.05,-2.1) {Public registry\\[-1pt]{\pmfc\color{pmgrey}lookup}};
+\node[box] (nH) at (1.4,-2.1) {Nightly recheck\\[-1pt]{\pmfc\color{pmgrey}on new data}};
+\draw[pm/flow] (nA) -- (nB); \draw[pm/flow] (nB) -- (nC); \draw[pm/flow] (nC) -- (nD); \draw[pm/flow] (nD) -- (nE);
+\draw[pm/flow] (nE) -- (nF); \draw[pm/flow] (nF) -- (nG); \draw[pm/flow] (nG) -- (nH); \draw[pm/flow,dashed] (nH) -- (nA);
+\draw[pm/flow,rounded corners=2pt] ([xshift=17pt]nH.north) |- (7,-1.05) -| ([xshift=-17pt]nD.south);      % the nightly recheck repeats the checks; only a changed source goes back to the text (dashed)
+\end{tikzpicture}

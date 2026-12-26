@@ -1,0 +1,11 @@
+% trial-dose: drawing only; the caption and label stay in the chapter. 0 = start of 1 May, 14 = 15 May, 31 = 1 June, 45 = 15 June
+\begin{tikzpicture}[x=0.236cm,y=0.82cm,lb/.style={font=\pmfb,text=pmink,text height=1.55ex,text depth=0.4ex}]
+\foreach \x/\t in {0/1 May,14/15 May,31/1 June,45/15 June} {\draw[pmline,line width=0.75pt] (\x,0.5) -- (\x,-3.4); \node[font=\pmfb,text=pmgrey,anchor=base] at (\x,0.7) {\t};}
+\foreach \p/\n in {0019/0,0020/1,0021/2} \node[lb,anchor=east,inner sep=0pt] at (-0.9,-\n) {Participant \p};
+\foreach \n/\a in {0/0,1/3} {\filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (\a,-\n+0.29) rectangle (\a+28,-\n-0.29); \node[lb] at (\a+20,-\n) {watched for 28 days};}
+\filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (15,-1.71) rectangle (33.5,-2.29); \node[lb] at (24.2,-2) {day 19 of 28};
+\filldraw[draw=pmgrey,fill=white,line width=0.75pt] (33.5,-1.71) rectangle (43,-2.29); \node[lb] at (38.3,-2) {still to come};
+\node[lb,anchor=east,inner sep=0pt] at (-0.9,-3) {Next dose given};
+\draw[dsorange,line width=1.6pt] (33.5,0.5) -- (33.5,-3); \fill[dsorange] (33.5,-3) circle (2.6pt);
+\node[lb,font=\pmfb\fontseries{sb}\selectfont,text=pmorange,anchor=west,inner sep=0pt] at (34.4,-3) {3 June};
+\end{tikzpicture}

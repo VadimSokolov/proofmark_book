@@ -1,0 +1,12 @@
+% parcel: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[b/.style={text width=2.36cm,inner xsep=1pt,minimum height=1.12cm},tm/.style={font=\pmfc,text=pmgrey,anchor=north,inner sep=0pt},tr/.style={pm/head,anchor=south west,inner sep=0pt}]
+\foreach \n/\x/\t in {p1/1.23/{Label\\ with a code},p2/4.09/{Picked up},p3/6.96/{Sorted},p4/9.83/{Out for\\ delivery},p5/12.66/{Delivered}} \node[pm/plain,b] (\n) at (\x,0) {\t};
+\foreach \n/\x/\t in {k1/1.23/{Fingerprint\\ of the file},k2/4.09/{Received},k3/6.96/{Rule confirmed\\ by a person},k4/9.83/{Checked}} \node[pm/node,b] (\n) at (\x,-2.75) {\t};
+\node[pm/key,b] (k5) at (12.66,-2.75) {Stamped:\\ status valid};
+\foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5} \draw[pm/link] (\a) -- (\b);
+\foreach \a/\b in {k1/k2,k2/k3,k3/k4,k4/k5} \draw[pm/flow] (\a) -- (\b);
+\foreach \n/\t in {p2/Mon 09:10,p3/Mon 21:40,p4/Tue 08:05,p5/Tue 14:32,k2/Mon 09:10,k3/Mon 16:25,k4/Mon 16:31,k5/Mon 16:31} \node[tm] at ([yshift=-0.13cm]\n.south) {\t};
+\node[tr,text=pmgrey] at ([yshift=0.2cm]p1.north west) {A parcel};
+\node[tr,text=dsblue] at ([yshift=0.2cm]k1.north west) {A piece of knowledge};
+\node[font=\pmfb,text=pmink,anchor=north west,inner sep=0pt] at ([yshift=-0.72cm]k1.south west) {Later: rechecked, renewed or withdrawn. Each step adds a line with its time.};
+\end{tikzpicture}

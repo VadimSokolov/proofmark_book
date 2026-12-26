@@ -1,0 +1,110 @@
+\chapter{AI Stamps for Business}\label{ch:aistamps}
+
+\begin{keybox}[In brief]
+Let the model be clever and the kernel be strict. Every AI action or output that matters goes through a Lean check of the business's own policy and, if it passes, carries a stamp, whatever model produced it. The stamp shows that the rule was met on the declared inputs. It does not show that the inputs were true or the judgment good.
+\end{keybox}
+
+Businesses are handing work to AI systems faster than they are learning to trust them. AI agents draft contracts, answer customers, approve refunds, reconcile invoices, place orders and summarize medical records. Each output is a claim, and each action is a decision, that someone downstream must rely on. Buyers, auditors and regulators ask the same question: how do we know this one was right? Proofmark's proposed answer is the AI stamp. This chapter describes a design in the present tense; no such service from Proofmark is on sale, and Section~\ref{ch:timeline} puts AI agent stamps late in the plan.
+
+\section{The problem with trusting AI}
+
+Language models are probabilistic. Ask the same question twice and you may get two different answers. They can state false things fluently, cite sources that do not exist, and take actions that are syntactically valid but semantically unsafe. Most current safeguards, often called guardrails, are of two kinds: classifiers that estimate whether an output is harmful, which are themselves probabilistic, and validators that check only its format. A 2026 paper on agentic financial systems (Rashie and Rashi, arXiv 2604.01483) argued that such guardrails are fundamentally inadequate for enforcing complex regulatory constraints involving many variables, and proposed instead to treat every proposed agent action as a conjecture that must be proved in Lean before it is executed.
+
+That idea, that an AI action should carry a proof that it obeys the rules, is the core of an AI stamp.
+
+\section{What an AI stamp certifies}
+
+An AI stamp never certifies that a model is good, accurate or safe in general. Those are not things a proof can establish. It certifies something narrow and checkable: that a specific output or action satisfies a specific rule, given declared inputs, on a specific date. The model is treated as an untrusted oracle: a source outside the proof whose answers are useful but may be wrong. Its output passes through a trust boundary into a deterministic Lean layer, which checks it against the rules the business has set.
+
+A 2026 framework for proof carrying certificates around large language model pipelines (Koomullil, arXiv 2605.16407) describes the architecture precisely. It verifies the deterministic computations surrounding a model rather than the model itself, defines certificate validity as a Lean kernel type check plus an audit showing that only Lean's three standard axioms and declared ones are used (Appendix~\ref{ch:trust}), and sorts the declared ones by tier: mathematical placeholders, cryptographic assumptions, and machine or human oracles. Its per call deliverable is a record it calls a universal assurance card. Proofmark's AI stamp is the same kind of object, built for business rules rather than research benchmarks, with one stricter rule: it allows no axioms beyond Lean's three, and what rests on an oracle goes into the ledger instead.
+
+\subsection{Six kinds of AI stamp}
+
+\runin{1. Action stamps.}An AI agent proposes an action: place an order, issue a refund, approve a claim, send a payment. Before the action executes, Proofmark checks it against the company's policies in Lean. If the proof succeeds, the action proceeds and carries a stamp. If it fails, the action is blocked. Take a purchasing policy with four conditions: the vendor is approved, the order fits the budget left, an order above \$10,000 has a second approver, and any second approver is someone other than the agent itself. A computation can decide each of them, so the checker can also name the condition that was violated.
+
+\pmcodespace{7}
+\begin{lstlisting}
+def policyOk (a : PurchaseAction) : Prop :=
+  a.vendor (*$\in$*) a.approvedVendors (*$\wedge$*)
+  a.qty * a.unitCost (*$\le$*) a.budgetLeft (*$\wedge$*)
+  (a.qty * a.unitCost > 10000 (*$\to$*) a.secondApprover.isSome) (*$\wedge$*)
+  a.secondApprover (*$\neq$*) some a.agent
+\end{lstlisting}
+\snippetfrom{34}
+
+The fourth condition is what auditors call separation of duties. Rules like these are the policies a controller already writes in a procurement manual. The Lean version makes them binding on machines.
+
+\runin{2. Calculation stamps.}An AI system writes a report containing numbers: a quarterly summary, a financial statement, an invoice reconciliation, a dosage table. A calculation stamp certifies that every number that can be recomputed from declared inputs was recomputed in Lean and matches. Totals tie, percentages are of the right base, units are consistent. Language models can get arithmetic wrong in the middle of fluent prose; a calculation stamp removes that risk for every figure it covers and marks the figures it does not cover.
+
+\runin{3. Grounding stamps.}An AI answer makes factual claims and cites sources. A grounding stamp certifies, for each claim, that the cited source exists, that the quoted passage appears in it verbatim, and, where the claim is a simple restatement, that the claim follows from the passage under declared rules. Where a claim goes beyond its source, the stamp says so. The 2026 certificates framework calls its version conflict aware grounding: each claim is classified as supported, contradicted, both or neither, and only supported claims pass the emission gate. Grounding stamps are hybrids. The quotation check is a proof about the retrieved text. That the source exists rests on a lookup, and that a paraphrase is faithful rests on a judgment; both are evidence, recorded in a ledger.
+
+\runin{4. Document policy stamps.}An AI drafts a contract, a policy or a disclosure. A document policy stamp certifies that required clauses are present, prohibited clauses are absent, defined terms are used consistently, every cross reference points to a section that exists, and numbers in the order form match numbers in the body.
+
+\runin{5. Data handling stamps.}An AI pipeline processes customer data. A data handling stamp certifies that the logs show no specified field leaving a declared boundary, that the logs show records deleted on schedule, or that the mechanism that released a statistic satisfies a differential privacy budget, a set limit on how much a published number can reveal about any one person. The last uses the same mathematics as Amazon's SampCert, a verified differential privacy sampler written in Lean.
+
+\runin{6. Change stamps.}A business updates its model, prompt or agent. A change stamp certifies that a declared set of properties, the regression suite of rules the business cares about, still holds on a declared test set after the change. It is the AI equivalent of a passing build, with the difference that each property is a Lean proposition, not an informal test.
+
+When the decision is a clinical or coverage decision, the action stamp becomes the decision stamp of Section~\ref{sec:healthmodels}: the same gate, with the model version, the rule in force and the time fixed before the decision takes effect.
+
+\section{The trust boundary}
+
+Every AI stamp has the same architecture (Figure~\ref{fig:boundary}).
+
+\begin{figure}[h]
+\centering
+\input{fig/trust-boundary}
+\caption{The trust boundary of an AI stamp.}\label{fig:boundary}
+\end{figure}
+
+To the left of the boundary is the model, which may be any system from any vendor. Its output is parsed into a typed Lean record. If parsing fails, the output is rejected; a model cannot pass a stamp by producing something the rules cannot read. The record of an action has two kinds of field. The proposal itself, such as the vendor, the item, the quantity and the price, comes from the model. The facts it is judged against, such as which agent is asking, the budget left, the approved vendors and who has given the second approval, must be read from the business's own systems. An agent that could fill those in could approve itself. To the right, Lean checks the record against the rules. Facts the rules depend on but cannot prove, such as whether a paraphrase is faithful to the document it cites, are entered in a ledger with their likelihood ratios. The result is a stamp or a counterexample, and the action proceeds or is blocked. If the rule holds but the evidence in the ledger falls short of the threshold, the result is amber (Section~\ref{sec:parcel}), and the policy should say in advance whether the action then waits for a person.
+
+The model does not need to be trusted. What must be trusted is the kernel, the signoff on the policy, the parser, the declared inputs, and the gate that lets through only the exact action that passed. That is what makes AI stamps model agnostic. A business can switch from one model vendor to another without changing its policies, and a regulator can check a stamp without examining the model.
+
+\section{Putting AI stamps to work}
+
+\subsection{How a business integrates AI stamps}
+
+Integration is an API call, a request from one program to another, placed between the agent and the world. The business's software takes the agent's proposal, adds the facts from the business's own systems, and sends both to Proofmark with the name of the policy. If the check passes, the action is carried out.
+
+\leanref{35}
+
+The policy name includes a version, so the business always knows which rule set approved an action. The stamp identifier is stored with the transaction, so an auditor can later look up the stamp, read the rule, see the record's fingerprint and replay the proof. When a check fails, the counterexample goes back to the agent, which can revise its proposal. Because the feedback is exact, the agent knows which condition it must meet. If what is missing is an approval, the action waits for a person.
+
+The same pattern works for documents: check the draft against the document policy, and check the final version again, because a stamp belongs to the exact file that was checked and does not carry over to an edited one. And for reports: check the numbers against the calculation policy before the report is sent.
+
+\subsection{Writing the policies}
+
+The hard part of AI stamps, as of all stamps, is writing the rules. Most companies already have the policies in some form: a procurement manual, a delegation of authority matrix, a refund policy, a records retention schedule, a clause library. The policy service in Proofmark's design would turn these into Lean rules using the workflow of Section~\ref{sec:fidelity}: AI drafts, adversarial review, tests, and signoff by the person who owns the policy. The 2026 paper on agentic financial systems cited at the start of this chapter used Harmonic's Aristotle to translate institutional policies into Lean. Proofmark is engine agnostic: it can use Claude, Aristotle or AxiomProver for drafting, and the kernel for checking.
+
+Once written, a policy is a versioned asset. When the controller raises the second approval threshold from \$10,000 to \$25,000, the policy gets a new version, the change is signed off, and every stamp issued afterward cites the new version. Every stamp issued before still cites the old one.
+
+\subsection{Four scenarios}
+
+These four scenarios are illustrative.
+
+\runin{A purchasing agent at a supplier.}Company A, the invented supplier of Chapter~\ref{ch:companya}, deploys an AI agent to reorder stock for its distribution centers. Every purchase order passes an action stamp: approved vendor, within budget, contract price, second approval above threshold, no order for a recalled item. The stamp identifier appears on the purchase order the vendor receives, so the vendor can see which version of the policy the order passed and, if Company A allows it, read the rule.
+
+\runin{A claims triage agent at an insurer.}An insurer's AI triages property claims. A stamp certifies that, on the recorded facts, every claim routed to automatic payment satisfies the coverage conditions and limits of the insurance policy, and every denial cites a specific term of that policy whose stated conditions are met. Denials without a stamp go to a human.
+
+\runin{A contract drafting assistant at a law firm.}A firm's AI produces first drafts of supply agreements from a term sheet. A document policy stamp certifies that the draft includes every clause the firm's playbook requires for that deal type, that defined terms are consistent and that the order form numbers match the body. Associates review drafts that have already passed the mechanical checks.
+
+\runin{A finance close assistant.}A controller's AI prepares month end reconciliations and a narrative summary. A calculation stamp certifies that every figure in the summary recomputes from the general ledger extract and that the reconciliations tie. The auditor receives the stamps with the workpapers.
+
+\subsection{Pricing AI stamps}
+
+AI stamps are priced by volume, like cloud services. Illustrative tiers: a free developer tier with a few thousand checks a month; a business tier priced per thousand checks with policy hosting included; and an enterprise tier with private deployment inside the customer's cloud, custom policy authoring and service levels. Policy authoring itself is priced as a project at first and as a subscription for maintenance afterward.
+
+The market is new and hard to size, but its shape is clear. Companies deploying agents that act on their behalf will probably need to show auditors, regulators, insurers and counterparties that the agents stayed within policy. The value of a stamp in that setting is not the cost of the check; it is the cost of the one unauthorized payment, wrong denial or missing clause it prevents.
+
+\section{What AI stamps cannot do}
+
+\begin{itemize}
+\item They cannot certify judgment. Whether a refund was fair, a diagnosis right or a summary insightful is beyond any proof.
+\pmkeep\item They cannot certify rules nobody wrote down. If the policy manual is silent, the stamp is silent.
+\item They cannot make a bad policy good. A stamp proves compliance with the rules given; choosing the rules is the business's responsibility.
+\item They cannot detect every false input. If the agent is given false data, the stamp certifies a correct computation on false data. The ledger can lower confidence in suspicious inputs, but it cannot make them true.
+\item They cannot tell that a policy was mistranslated. If the Lean rule misreads the manual, the kernel enforces the misreading. That is what the signoff is for.
+\pmkeep\item They cannot cover what never reaches the check. An agent with another way to pay or to order can act without a stamp, and an agent told that a large order needs approval may propose two small ones, unless a rule adds up related orders.
+\end{itemize}
+
+These limits are the same as for every stamp in this book, and stating them plainly is part of what makes the stamp trustworthy.

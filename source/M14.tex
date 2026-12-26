@@ -1,0 +1,206 @@
+\chapter{The Business Plan}\label{ch:business}
+
+\begin{keybox}[In brief]
+Pilots first, then subscriptions, then the registry and insurers. Price on the cost of the problem, and sell the stamps that find money before the stamps that build trust. A team of five and an angel round start it. Four worked cases show what a stamp returns, and one of them does not pay. Call the people who own a costly rule, show them a counterexample from their own data, run a paid pilot with a written test, and grow through channels. Five years by year and 2027 by quarter follow, with decision gates that say when to change~course.
+\end{keybox}
+
+Proofmark has no revenue and no customers. Every price, forecast and hire in this chapter is a planning figure.
+
+Business buyers ask one question before any other: what will this save us? In the illustrative cases of Section~\ref{ch:roi} the answer runs from about \$1 million a year, for an employer's pharmacy contract, to less than the price of the stamp, for the landlord of 800 units.
+
+\section{Revenue, pricing and unit economics}
+
+\subsection{Seven revenue streams}
+
+\begin{enumerate}
+\item Paid pilots. Ninety day projects such as the Company A pilot, priced at \$100,000 to \$250,000. They fund the first rule libraries and prove value.
+\pmkeep\item Recheck subscriptions. The core business: each stamp on live business data is rechecked nightly against new data, other stamps on their own schedule, with new rule versions offered as they appear, billed monthly per site, per unit or per organization.
+\item Transaction stamps. Per stamp fees for one time events such as a title chain check, a lien payoff, a lease review or a deposit return, typically \$25 to \$250.
+\item Registry API. Insurers, lenders, regulators and buyers pay to query stamps at volume. Lookups by individuals stay free.
+\item Insurer partnerships. Insurers pay for stamps on the properties and facilities they insure, or refer customers and share data on stamp holders' losses.
+\item Private rule packs. Companies pay to have their own contracts and policies encoded and maintained, alongside the open public law libraries.
+\pmkeep\item Channel revenue. Partners such as Company A resell stamps and share the fee.
+
+\end{enumerate}
+
+The order of importance over time is pilots first, then subscriptions, then the registry API, then insurers. Each stamp issued makes the registry more valuable.
+
+\pmroom{342pt}
+\subsection{Pricing}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.0cm}>{\raggedright}p{3.5cm}X}
+\toprule
+\hd{Product} & \hd{Unit} & \hd{Illustrative price} \\
+\midrule
+Senior living bundle & Per community per month & \$800 direct; \$500 through channel \\
+Procurement stamps & Per organization per year & \$20,000, or 15 to 25\% of first year recoveries \\
+Landlord stamps & Per unit per month & \$2.50 \\
+Title and lien stamps & Per transaction & \$25 to \$250 \\
+Hospital readiness & Per hospital per year & \$50,000 to \$100,000 \\
+Prior authorization & Per plan per year & Custom \\
+Course credentials & Per credential & \$1 to \$5 \\
+Registry API & Per thousand lookups & \$50 to \$200 \\
+Pilot & Fixed fee & \$100,000 to \$250,000 \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative price list.}
+\end{table}
+
+Prices should be anchored on the cost of the problem, not on the cost of computing. A Chicago landlord who violates the deposit rule can owe twice the deposit plus legal fees. A senior living community that fails a survey can, we assume, lose admissions for weeks. A hospital spends millions a year on compliance administration. Against those costs many stamps are cheap.
+
+\pmroom{180pt}
+\subsection{Unit economics}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrr}
+\toprule
+\hd{Measure, base case} & \hd{2028} & \hd{2030} \\
+\midrule
+Average revenue per customer per year & \$140,000 & \$91,000 \\
+Gross margin & 65\% & 78\% \\
+Customer acquisition cost & \$60,000 & \$35,000 \\
+Annual churn & 10\% & 8\% \\
+Lifetime value (gross margin, 1/churn) & \$910,000 & \$887,000 \\
+Lifetime value to acquisition cost & 15 & 25 \\
+\bottomrule
+\end{tabular*}
+\caption{Illustrative unit economics.}
+\end{table}
+
+Average revenue falls as smaller customers join. The 2030 average includes the Company A channel, 44 percent of base case revenue. Without it the average would be about \$51,000 and, at the same acquisition cost, the ratio in the last row of the table about 14.
+
+The economics are favorable because a rule library, once built, serves every customer under the same law. The Chicago deposit rule costs the same to maintain whether 10 landlords use it or 10,000. Computing costs should be small, although the time to check a million records through the kernel has not been measured. The main variable costs are data connections and expert signoffs, both of which fall with scale.
+
+\section{Team and funding}
+
+\subsection{Team}
+
+The first year needs five people: four employees, the two founders included, and a counsel who starts as an advisor.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.4cm}X>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\hd{Role} & \hd{Responsibilities} & \hd{When} \\
+\midrule
+Chief executive & Customers, rules, arranging signoffs, fundraising, healthcare knowledge & At founding \\
+Head of product & Website, registry, one click verification, developer tools & At founding \\
+Lean engineer & Libraries, checker, Comparator integration & February 2027 \\
+Data engineer & Connectors to procurement, HR, rent roll and recorder systems & March 2027 \\
+Counsel (advisor, then part time) & Illinois health and property law; signoff network & January 2027 \\
+Advisors & A Lean community member, a senior living operator, an insurer & Spring 2027 \\
+\bottomrule
+\end{tabularx}
+\caption{The first team.}
+\end{table}
+
+By the end of 2028 the team grows to about twelve besides the two founders: three Lean engineers, two data engineers, a product designer, two customer engineers, a sales lead, a healthcare compliance lead, a property law lead and an operations manager.
+
+\subsection{Funding}
+
+This section describes a plan. It is not an offer to sell securities or an invitation to invest, and the dates and milestones are illustrative. We expect that Proofmark can be built with less capital than the proof engine companies, because it uses their tools rather than competing with them.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.93cm}>{\raggedright}p{2.9cm}X}
+\toprule
+\hd{Round} & \hd{Timing} & \hd{Milestones that unlock it} \\
+\midrule
+Angel round & Q1 2027 & Pilot signed; first library public \\
+Seed & Q3 to Q4 2027 & Pilot succeeded; property module live; four paying customers \\
+Series A & 2029 & \$5M or more in recurring revenue; channel agreement; first insurer partnership \\
+Series B & 2030 to 2031 & National registry; multistate modules; first regulator pilot \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative funding plan.}
+\end{table}
+
+\runin{Use of seed funds.}About 60 percent to engineering (libraries, checker, connectors), 20 percent to expert signoffs and legal review, 15 percent to sales and partnerships, and 5 percent to operations. Pilot revenue should cover a meaningful share of 2027 costs.
+
+\runin{A caution about channel partners.}An investment from a channel partner should be considered carefully, because it can deter that partner's competitors from becoming customers.
+
+\section{What a stamp returns}\label{ch:roi}
+
+This section answers the buyer's question. It gives a simple method and four worked calculations. The figures are illustrative; customers should substitute their own.
+
+\subsection{The method}\label{ex:gx6:10}
+
+The annual return on a stamp has four parts.
+
+\begin{description}[leftmargin=3.2cm,style=nextline]
+\item[Recovered money] Errors found that return cash: overcharges, missed discounts, unclaimed rebates.
+\item[Avoided losses] Penalties, refunds, legal costs and lost business that would have followed violations the stamp prevents, weighted by their probability.
+\item[Saved effort] Hours of manual checking no longer needed, at loaded cost.
+\item[Trust value] Revenue or price gained because customers, insurers or partners rely on the stamp. Harder to measure, and best left out of a first business~case.
+\end{description}
+
+Return equals the sum of the first three, minus the subscription and the internal time to run it. A business case that works without the fourth part is a safe one.
+
+\subsection{Example: invoice accuracy at a mid sized distributor}\label{ex:gx6:11}
+
+\begin{itemize}
+\item Annual purchases under contract: \$40 million.
+\pmkeep\item Pricing error rate found on the first run: 0.8 percent of spend, half of it overcharges.
+\item Recovered in year one: $0.4\%\times\$40\text{M}=\$160{,}000$.
+\item Saved effort: one analyst's half time sample audit, about \$45,000.
+\item Subscription and internal time: about \$45,000.
+\pmkeep\item Net return: about \$160,000, more than three times cost.
+\end{itemize}
+
+\subsection{Example: deposits at an 800 unit property manager}\label{ex:gx6:12}
+
+\begin{itemize}
+\item Move outs per year: about 300.
+\pmkeep\item Historical deposit disputes leading to settlements: 2 per year at \$6,000 each including~fees.
+\item If stamps and the process changes they prompt prevent most of them, avoided losses of about \$10,000.
+\item Saved effort: fewer hours answering disputes, about \$5,000.
+\item Subscription at \$2.50 per unit per month: \$24,000.
+\pmkeep\item Net return: about \$9,000 a year negative on these figures alone. A manager like this one would have to buy for insurance savings and reputation as well, or the price would have to fall below about \$1.56 per unit per month. The calculation tells Proofmark where its pricing must go.
+\end{itemize}
+
+
+
+
+
+\subsection{Example: survey readiness in a senior living community}\label{ex:gx6:14}
+
+\begin{itemize}
+\item Cost of a survey with significant deficiencies, including plans of correction, consultant time and lost admissions: say \$50,000 per occurrence.
+\pmkeep\item Probability of such a survey in a given year: say 20 percent without stamps, 10 percent~with.
+\item Avoided loss: $0.10\times\$50{,}000=\$5{,}000$.
+\item Saved effort: preparation time before surveys, about \$8,000.
+\item Subscription through the Company A channel at \$500 a month: \$6,000.
+\pmkeep\item Net return: about \$7,000 per community, modest for one community and substantial for a chain of fifty.
+\end{itemize}
+
+
+
+
+
+\subsection{Example: an employer's pharmacy benefit contract}\label{ex:gx6:16}
+
+\begin{itemize}
+\item Annual drug spend: \$12 million, as in the Prologue.
+\pmkeep\item Vendor margin found on last year's claims: \$1,319,000 from spread, retained rebates and reclassification.
+\item Margin under a negotiated pass through contract at \$2.50 a claim, on 90,000 claims: \$225,000.
+\item Saving, if the vendor accepts that contract and passes all rebates through: \$1,094,000 a year.
+\item Formalization, benefits counsel and a quarterly stamp: about \$75,000.
+\pmkeep\item Net return: about \$1 million, more than thirteen times cost. This is the largest return in the chapter, which is why the book opens with it.
+\end{itemize}
+
+\subsection{What the examples teach}
+
+Stamps that find money pay for themselves quickly and are the right first sale. Stamps that prevent rare losses pay when the losses avoided and the hours saved at each site or unit are worth more than the price charged for it; more sites multiply the result, whether gain or loss. Stamps that build trust are the long term business, but they should be sold on the first two kinds of return. A buyer who sees a credible business case without counting trust will be pleasantly surprised by it later.
+
+The four returns leave out the fee of a paid pilot, \$100,000 to \$250,000 in the price list. Even the lowest fee would take more than half of the distributor's first year return, and it is several times what the landlord or a single community saves in a year. A pilot at that price suits a large customer or a channel partner.
+
+\begin{keybox}[A one line business case]
+Buy a stamp that is meant to find money only if you expect it to find, in its first quarter, more than it costs for that quarter.
+\end{keybox}

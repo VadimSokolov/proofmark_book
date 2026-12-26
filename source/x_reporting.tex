@@ -1,0 +1,87 @@
+\section{Corporate reporting}\label{sec:reporting}
+
+Warren Buffett has said for decades that his edge came from reading annual reports carefully. In December 2026 a piece in the Financial Times' Alphaville column took that as its starting point and argued that the method is getting harder to follow: more value sits in private markets, in intangible assets that never reach the balance sheet, and in financing kept off it. In May 2026 the SEC proposed to let public companies file one interim report a year, for the first half, in place of three quarterly reports, with quarterly reporting remaining the default. If adopted, fewer filed numbers will carry more weight.
+
+At the same time, the numbers are increasingly drafted by machines. Finance teams now use AI to match reconciliations, propose journal entries, flag unusual contract terms and write the commentary that explains variances. On 3 December 2026 the SEC's Chief Accountant set out how existing rules apply. The statement creates no new obligations, but its message is plain: using AI does not reduce management's responsibility, and ``a human must always stand behind the numbers.'' It discusses risks particular to AI, including opaque output and invented content, multi step agent workflows, model drift, poor input data and overreliance on the output, and it reports that some stakeholders regard an inventory of AI systems as good practice. A summary of the statement by the law firm Debevoise \& Plimpton advises companies to capture inputs, outputs, model versions and evidence of human review as they happen, because an AI output may not reproduce if the tool is run again. On 17 December the PCAOB, which oversees the auditors of public companies, published staff guidance on auditing companies that use AI. Its section on professional skepticism warns of automation bias, the habit of trusting machine output too readily.
+
+Read together, these describe a gap that the decision stamp of Section~\ref{sec:healthmodels} is meant to fill. A report is a large set of claims. Some are judgments: whether goodwill is impaired, how much revenue to recognize on a long contract, what reserve to hold. Many others are not judgments at all. They are arithmetic and consistency: the segments add up to the total, the adjusted figure in the press release reconciles to the reported one, the covenant ratio is computed as the credit agreement defines it, the number in the commentary is the number in the table. Those can be proved.
+
+\pmroom{400pt}
+\subsection{What a report claims that can be proved}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{4.17cm}>{\raggedright\arraybackslash}p{9.14cm}}
+\toprule
+\hd{Claim} & \hd{What a proof checks} \\
+\midrule
+Statements tie & Totals and subtotals add; the balance sheet balances; the cash flow statement reconciles opening to closing cash. \\
+Segments tie & Segment figures, less eliminations, equal the consolidated figure. \\
+Non GAAP measures reconcile & Each adjusted figure starts from its measure under GAAP, the US accounting standards, and every adjustment appears in the reconciliation table. US rules already require such a reconciliation. \\
+Text matches tables & Every GAAP figure quoted in the commentary, the press release and the presentation appears, with the same value and period, in the financial statements. \\
+Periods agree & Two halves add to the year for flow items; restated comparatives are labeled as restated. \\
+Covenants hold & Ratios are computed from the credit agreement's own definitions, not from the company's preferred version of them. \\
+Pay tables compute & Executive pay totals and the pay versus performance figures recompute from their components. \\
+Tags match & The machine readable tags filed with the report carry the same values as the human readable text. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The reconciliation in Lean}
+
+\begin{leanresult}
+\pmcodespace{15}
+\begin{lstlisting}
+structure Adjustment where
+  label  : String
+  amount : (*$\mathbb{Q}$*)
+
+def reconciles (gaap : (*$\mathbb{Q}$*)) (adj : List Adjustment)
+    (nonGaap : (*$\mathbb{Q}$*)) : Prop :=
+  gaap + (adj.map ((*$\cdot$*).amount)).sum = nonGaap
+
+-- the same adjusted figure fails if a line is left out
+theorem missing_line_fails :
+    (*$\neg$*) reconciles 96 [(*$\langle$*)"restructuring", 18(*$\rangle$*),
+      (*$\langle$*)"stock pay", 22(*$\rangle$*)] 145 := by
+  unfold reconciles; decide +kernel
+\end{lstlisting}
+\codeline{Definitions, statement and proof as compiled, printed in full.}
+
+The rule \texttt{reconciles}\leanname{missing_line_fails}\label{res:missing_line_fails} says that the reported figure plus the adjustments in the table equals the adjusted figure. The figures are an invented company in millions of dollars. Its three segments total 1,565; less 41 of sales between segments, consolidated revenue is 1,524. Net income of 96 becomes an adjusted figure of 145 after three listed adjustments (18 for restructuring, 22 for stock pay and 9 for litigation), and the proof fails, as it should, if the litigation charge is quietly dropped from the table while the headline stays at 145. Debt of 1,150 against covenant earnings of 330 gives leverage of 3.48, inside a cap of 3.5 by a margin a lender will want to watch. The authors compiled the printed theorem, \texttt{missing\_line\_fails}, and three others on the same figures with Lean 4.25.0. A reader can repeat the check of the printed one from the snippet above, after typing one line first, \mbox{\texttt{notation "}$\mathbb{Q}$\texttt{" => Rat}}. The other three are not printed.\end{leanresult}
+
+\subsection{A finding}
+
+``Earnings release, third quarter: adjusted net income of \$145 million. Reconciliation table: adjustments of \$40 million on reported net income of \$96 million, which gives \$136 million. The \$9 million difference is a litigation charge excluded from the headline figure and not listed in the table.'' Nothing here needs judgment. It is the kind of gap that a person under deadline misses and that an AI drafting tool can introduce, and it is exactly what an analyst's own AI will find within minutes of the release.
+
+\subsection{The report stamp}
+
+A stamp on a release or a filing would read:
+
+\begin{keybox}[Report stamp]
+Third quarter 2027 results. 412 figures in the release, presentation and commentary tie to the financial statements. Segments tie to consolidated totals. Three non GAAP measures reconcile in full to GAAP. Leverage covenant 3.48 against 3.50, computed under the credit agreement's definitions. AI tools used in preparation: two, listed with versions; human review recorded for each. Not covered: accounting estimates and judgments, which are management's and which the auditor reviews. Replay the proof.
+\end{keybox}
+
+The stamp does not compete with the audit. It covers the mechanical layer the audit samples, completely, on every document a company publishes, including the press release and the investor presentation, which are not audited at all. It also speaks to the SEC statement's point about documentation. The stamp records which tool produced which figure, which model version it was, what it was given and who reviewed it, and it does so at the time, not afterwards.
+
+\subsection{If companies report less often}
+
+Should the semiannual option be adopted, investors will see filed interim numbers less often. A stamp offers something in between. A company that reports twice a year can publish monthly stamps on facts it is willing to commit to: that a covenant holds, that liquidity stays above a stated floor, that no customer accounts for more than a stated share of revenue. Each is narrow, and each rests on the ledger figures supplied; a covenant ratio still needs earnings for the period. The unraveling argument of Appendix~\ref{app:econcontracts} predicts what follows: once some companies publish such stamps, silence from the others may be read as bad news.
+
+\subsection{Written for people, checkable by machines}
+
+Investors already read reports through AI. A survey by the software company Workiva, reported in December 2026, found that most institutional investors use AI to summarize reports and to evaluate financial performance. The ICAEW, the professional body of chartered accountants in England and Wales, responded that reporting should remain designed principally for people while being capable of machine consumption. A stamp meets both aims. The report stays written for its readers; the proof sits beside it, so that the investor's AI checks a certificate instead of guessing at a table.
+
+\subsection{Who buys}
+
+\begin{itemize}[itemsep=2pt]
+\item Chief financial officers, who sign certifications about the accuracy of what they file and now use AI to prepare it.
+\pmkeep\item Audit committees, which the SEC statement expects to oversee AI risk without becoming engineers.
+\item Auditors, who may be able to use a proved tie out and spend their hours on judgment.
+\item Lenders, who want covenant compliance computed by their own definitions, every~month.
+\pmkeep\item Investor relations teams, who know that analysts' tools will test every number the moment it appears.
+\end{itemize}
+
+\begin{keybox}[The limit]
+A proof shows that figures are consistent with each other and with stated definitions. It cannot show that the underlying ledger is complete, that revenue was earned or that an estimate is reasonable. Fraud that is internally consistent passes every tie out. The stamp narrows where an auditor must look; it does not replace one.
+\end{keybox}

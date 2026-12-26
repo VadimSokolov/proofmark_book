@@ -1,0 +1,12 @@
+% draw-progress: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5.3cm,ybar=2.5pt,bar width=14pt,/pgf/bar shift auto/.default={0pt},pm bars,ybar=2.5pt,enlarge x limits=0.1,ymax=118,
+  symbolic x coords={Sitework,Foundations,Framing,Electrical,Plumbing,Drywall},xtick=data,
+  legend style={at={(1,1.02)},anchor=south east,legend columns=2,/tikz/every even column/.append style={column sep=8pt}},legend image code/.code={\fill[#1] (0cm,-0.09cm) rectangle (0.26cm,0.13cm);}]
+\addplot[fill=pmsilver,draw=none] coordinates {(Sitework,100) (Foundations,100) (Framing,80) (Electrical,85) (Plumbing,60) (Drywall,10)};
+\addplot[fill=pmserD,draw=none] coordinates {(Sitework,100) (Foundations,100) (Framing,95) (Electrical,70) (Plumbing,72) (Drywall,25)};
+\legend{Application 10,Application 11}
+\draw[dsorange,line width=2pt,-{Stealth[length=7pt,width=7pt]}] ([xshift=8.25pt]axis cs:Electrical,103) -- ([xshift=8.25pt]axis cs:Electrical,83);
+\end{axis}
+\node[anchor=south west,font=\pmfc,text=pmgrey,inner sep=0pt] at (0.1,3.95) {Percent complete \pmillus};
+\end{tikzpicture}

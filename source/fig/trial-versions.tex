@@ -1,0 +1,10 @@
+% trial-versions: drawing only; the caption and label stay in the chapter. day 0 = 1 September, 30 = 1 October, 61 = 1 November, 91 = 1 December
+\begin{tikzpicture}[x=0.132cm,y=0.78cm,lb/.style={font=\pmfb,text=pmink,text height=1.55ex,text depth=0.4ex}]
+\foreach \x/\t in {0/1 Sep,30/1 Oct,61/1 Nov,91/1 Dec} {\draw[pmline,line width=0.75pt] (\x,0.5) -- (\x,-3.42); \node[font=\pmfb,text=pmgrey,anchor=base] at (\x,0.7) {\t};}
+\foreach \s/\n/\c in {04/0/14,11/1/31,17/2/49} {\node[lb,anchor=east,inner sep=0pt] at (-1.8,-\n) {Site \s};
+  \filldraw[draw=pmgrey,fill=pmserA,line width=0.75pt] (\c,-\n+0.29) rectangle (91,-\n-0.29); \filldraw[draw=pmgrey,fill=white,line width=0.75pt] (0,-\n+0.29) rectangle (\c,-\n-0.29);
+  \node[lb,anchor=west,inner sep=0pt] at (1.2,-\n) {version 2}; \node[lb] at (72,-\n) {version 3};}
+\node[lb,anchor=east,inner sep=0pt] at (-1.8,-3) {Site 29};
+\filldraw[draw=pmgrey,fill=white,line width=0.75pt] (0,-2.71) rectangle (91,-3.29); \node[lb,anchor=west,inner sep=0pt] at (1.2,-3) {version 2};
+\draw[dsorange,line width=1.6pt] (43,0.5) -- (43,-3.6); \node[font=\pmfb\fontseries{sb}\selectfont,text=pmorange,anchor=north,inner sep=0pt] at (43,-3.78) {14 October};
+\end{tikzpicture}

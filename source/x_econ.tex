@@ -1,0 +1,96 @@
+\section{The economics of verified contracts}\label{app:econcontracts}
+
+The Prologue and the negotiation examples of Appendix~\ref{ch:gallery_business} rest on a small number of results from economic theory. This section states them, with enough mathematics to see why a cheap proof changes what contracts can say. Two of the papers discussed here, Holmstr\"om's and Kamenica and Gentzkow's, were among those checked in Lean by the FormalEcon project, which found that 7 of the 9 results in Holmstr\"om's paper did not hold exactly as printed (Section~\ref{ch:formalecon}).
+
+\subsection{Moral hazard and what a contract can depend on}
+
+A principal hires an agent. The agent chooses an action $a$ that the principal cannot see, at private cost $c(a)$. The principal sees only an outcome $x$ with density $f(x \mid a)$ and pays a wage $w(x)$. The principal's problem is
+\[
+\max_{w(\cdot),\,a}\ \int \bigl(x - w(x)\bigr) f(x \mid a)\,dx
+\]
+subject to the agent being willing to take part,
+\[
+\int u\bigl(w(x)\bigr) f(x \mid a)\,dx - c(a) \ \ge\ \bar u ,
+\]
+and to the agent preferring $a$ to any other action. If the agent is risk averse and the last condition can be replaced by its first order condition, which is not always so, writing $\lambda$ and $\mu$ for the multipliers gives Holmstr\"om's characterization of the best contract:
+\[
+\frac{1}{u'\bigl(w(x)\bigr)} \;=\; \lambda + \mu\,\frac{f_a(x \mid a)}{f(x \mid a)} .
+\]
+The wage rises with the likelihood ratio $f_a/f$: the agent is paid more when the outcome is the kind that is more likely under high effort. Pay is a form of statistical inference about the hidden action.
+
+An employer and a pharmacy benefit manager fit this closely. The employer cannot see how hard the manager bargains with pharmacies and manufacturers. It sees total cost, and writes a contract on what it sees.
+
+\subsection{The informativeness principle}
+
+Suppose a second signal $y$ becomes available. Holmstr\"om's second result says when it should enter the contract. Write the joint density as $f(x,y \mid a)$. If
+\[
+f(x,y \mid a) \;=\; g(x,y)\,h(x \mid a),
+\]
+then $x$ is a sufficient statistic for $a$ and $y$ adds nothing. Otherwise, with a risk averse agent and under the paper's regularity conditions, a contract that uses $y$ does strictly better than one that ignores it. Any signal that adds information about the hidden action, beyond what $x$ already gives, is worth contracting on.
+
+This is the economic case for the audit rights clause on page~\pageref{ex:neg:10}, and for demanding the field that the Prologue's claims file may lack, the amount paid to the pharmacy, claim by claim. That amount is informative about the manager's hidden action, beyond what total cost shows. Under the theorem's assumptions, a contract that does not use it leaves value on the table, regardless of anyone's good or bad faith. Verification makes more signals contractible: a field that could not be checked could not be used, however informative it was.
+
+\subsection{Costly state verification}
+
+Townsend, and later Gale and Hellwig, asked what contracts look like when the truth can be learned only at a cost $\kappa$. A borrower reports income $\hat x$. The lender may audit, paying $\kappa$. If both sides are risk neutral and the decision to audit cannot be random, the best contract has a simple form: a fixed repayment $R$ when the report is at least $R$, and an audit with full recovery when it is below. That is ordinary debt, and the audit is bankruptcy. Debt is the cheapest way to keep reports honest when checking is expensive.
+
+Now let $\kappa$ fall. The lender's expected cost of the audit region is
+\[
+\kappa \cdot F(R),
+\]
+where $F$ is the distribution of income. As $\kappa \to 0$ the reason for debt's blunt shape disappears. The contract can depend on the true state everywhere: revenue shares, usage based prices, outcome based fees and pass through pricing all become feasible. Much of what looks like convention in commercial contracts, flat fees, aggregate guarantees, annual true ups, can be read as a response to costly verification. A machine checked proof on every transaction could bring $\kappa$ close to zero for the part of the state that lives in data.
+
+\subsection{Lemons, signals and stamps}
+
+Appendix~\ref{app:value} works through Akerlof's market for lemons and Spence's signaling model. Two conclusions are needed here. When buyers cannot tell good from bad they pay only for the average, and the good sellers leave. And a signal repairs the market only if it costs the good type less than the bad. A stamp is a signal with an unusual cost structure. For a seller who already meets the rule, the added cost is the price of running the checker. For one who does not, and whose records are true, no price buys the stamp under a rightly stated rule: the proof does not exist. Falsifying the records, or getting a wrong rule signed off, remains possible, at the risk of being caught, so the separation is only as strong as the checks on the data and the signoff on the rule. This suggests why stamps should spread fastest where quality differences are large and invisible, such as compliance records, supplier standing and claims handling.
+
+There is also an unraveling argument in the other direction, due to Grossman and Milgrom. If disclosure is verifiable and free, the best type discloses, then the best of the remainder, and so on, until silence is read as the worst case. Once some suppliers in a market carry a stamp for a rule, a supplier without one may be assumed to have failed it, if buyers know the stamp exists and it is cheap to get.
+
+\subsection{Persuasion and the design of reports}
+
+Kamenica and Gentzkow study a sender who chooses what information a receiver will see, before the facts are known. The state is $\omega$ with prior $\mu_0$. The sender commits to a signal, the receiver updates to a posterior $\mu$ and acts, and the sender's payoff as a function of the posterior is $v(\mu)$. Their result is that the sender's best achievable payoff is
+\[
+V(\mu_0) \;=\; \operatorname{cav} v\,(\mu_0),
+\]
+the smallest concave function above $v$, evaluated at the prior. The sender gains from designing the report whenever $\operatorname{cav}v(\mu_0)>v(\mu_0)$, and the only constraint is that posteriors average back to the prior.
+
+A vendor's reporting clause is a signal in this sense. A quarterly report that shows aggregate savings against list price, and nothing by claim, is a chosen information structure, and a vendor can choose it to keep the buyer's posterior where the vendor prefers it. The buyer's remedy is to take the design of the signal away from the sender: specify the fields, and have the summary computed by a checker the buyer controls. A stamp is a report whose information structure is fixed by a public rule.
+
+\subsection{Bargaining with verified facts}
+
+In the Nash bargaining solution two parties split a surplus $S$ so as to maximize ${(u_1 - d_1)}{(u_2 - d_2)}$, where $d_i$ are the payoffs if talks fail. With transferable payoffs each side receives its disagreement payoff plus half of what remains:
+\[
+u_i \;=\; d_i + \tfrac12\bigl(S - d_1 - d_2\bigr).
+\]
+Two things move the outcome: the size of $S$ as each side perceives it, and the disagreement~points.
+
+Verification acts on both. First, it removes disagreement about $S$. When the buyer of the Prologue can show that the vendor's margin is \$1,319,000, the conversation is about dividing a known amount. Myerson and Satterthwaite showed that when each side's value is private and it is not certain that a deal would pay, no voluntary bargaining procedure without an outside subsidy reaches every efficient deal; verified facts shrink the private part. Second, it improves the buyer's outside option. Running a rival's bid through last year's transactions (the last clause of Appendix~\ref{sec:negotiate}, page~\pageref{ex:neg:14}) turns a vague alternative into a number, and that number is $d_1$.
+
+A simple calculation shows the size of the effect. Suppose the buyer believes the surplus available from repricing is uniformly distributed between 0 and \$2 million and will accept any concession of at least a quarter of its expected value, \$250,000. The vendor, who knows the true figure is \$1.3 million, offers \$250,000 and keeps the rest. With the verified figure the same quarter rule yields \$325,000, and the buyer who knows the vendor's cost of losing the account can ask for far more. In the Prologue the counteroffer would save the employer \$1,094,000 a year.
+
+\subsection{Coase and the boundary of the contract}
+
+Coase observed that firms exist because using the market has costs: finding a partner, agreeing terms, and checking that the terms were kept. Williamson added that where a deal needs investments that are worth little outside it, and the future is uncertain, parties bring the activity inside the firm or bind each other for the long term, with their own ways to adapt the deal and settle differences. As far as the difficulty lies in checking performance, both arguments run in reverse when checking becomes cheap. Activities that were kept in house because a supplier could not be monitored can be bought. Contracts can be shorter in term and finer in their conditions, because each condition can be checked nightly.
+
+The prediction for the next decade is specific. Clauses will migrate from aggregates to transactions, from annual to continuous, and from trust in a counterparty's report to proofs over shared data. The economic theory for this was written between 1937 and 2011. What was missing was a way to set the cost of verification near zero, and for facts already in the data that is what a proof assistant with an AI in front of it can provide.
+
+\pmroom{400pt}
+\subsection{A summary table}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{3.66cm}>{\raggedright}p{4.61cm}>{\raggedright\arraybackslash}p{4.75cm}}
+\toprule
+\hd{Result} & \hd{What it says} & \hd{What a stamp changes} \\
+\midrule
+Holmstr\"om, moral hazard & Pay follows the likelihood ratio of the outcome. & More outcomes can be measured exactly, so pay can follow them. \\
+Informativeness principle & Any signal that adds information belongs in the contract. & Signals that could not be checked become usable. \\
+Townsend; Gale and Hellwig & Costly audits make debt like, flat contracts best. & Near zero audit cost allows state contingent terms. \\
+Akerlof; Spence & Hidden quality destroys markets; costly signals repair them. & On true records, a proof is a signal the bad type cannot buy. \\
+Grossman; Milgrom & Verifiable disclosure unravels to full disclosure. & Silence about a stampable rule may be read as failure. \\
+Kamenica and Gentzkow & The party who designs the report steers the decision. & The rule, not the sender, fixes the report. \\
+Nash; Myerson and Satterthwaite & Private information can block efficient deals. & Verified facts shrink the private part. \\
+Coase; Williamson & The costs of using the market, checking among them, set the boundary of the firm. & Cheaper checking moves work to the market. \\
+\bottomrule
+\end{tabular}
+\end{center}

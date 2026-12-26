@@ -1,0 +1,88 @@
+\chapter{Risks and Hard Questions}\label{ch:risks}
+
+\begin{keybox}[In brief]
+The central risk is a rule that is proved but misreads its source. Graded signoff, adversarial testing, validation and open libraries manage it. The hard questions buyers and investors ask are answered plainly.
+\end{keybox}
+
+A wrong stamp is a broken promise. Proofmark's central claim, that a proof stamp rests on a proof anyone given the data can check, makes some failures more damaging than they would be for an ordinary software company.
+
+\section{The risk register}
+
+The odds and the impact in this table are our judgments, not estimates from data.
+
+\begin{longtable}{>{\raggedright}p{3.17cm}>{\raggedright}p{1.49cm}>{\raggedright}p{1.19cm}>{\raggedright\arraybackslash}p{6.89cm}}
+\toprule
+\hd{Risk} & \hd{Odds} & \hd{Impact} & \hd{Mitigation} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+Statement fidelity: a rule is proven but misreads the law & Medium & High & Graded expert signoff; adversarial prompts; validation against court cases and survey findings; open libraries for public review; grade printed on every stamp. \\*
+False or incomplete data: the rule holds on the records but not in fact & Medium & High & Document checks and audit samples, recorded in the evidence ledger of a hybrid stamp; column mappings confirmed before a run; every stamp names the records checked and lists what it does not cover. \\
+Legal liability for a wrong stamp & Low & High & Stamps certify a named rule on named data, not legal compliance in general; clear terms; errors and omissions insurance; counsel review of the stamp language. \\
+Unauthorized practice of law & Low & Medium & Proofmark checks rules, it does not advise clients; licensed lawyers sign off rules taken from law; stamp pages say what was not checked. \\
+Data breach & Low & High & Checker can run in the customer's own environment, and always does for health data; no private records in the registry, only their fingerprints; business associate agreements for health data; annual security audit. \\
+Dependence on one channel partner, in the plan the invented Company A & High from 2028 & High & Nonexclusive contract; property module sold directly; a second channel partner. \\
+Customers do not pay for stamps & Medium & High & Lead with counterexamples and recovered money, not the stamp; offer procurement stamps at a share of first year recoveries. \\
+Larger companies enter & Medium & Medium & Move fast in Illinois; build signoff network and registry; partner with proof engines and Lexifina rather than compete. \\
+Autoformalization becomes cheap & High & Medium & Value lies in signoffs, data connections and the registry, not Lean files; use cheaper autoformalization to expand faster. \\
+Lean or kernel bug & Very low & High & Replay in a clean environment with Comparator; check again with an independently written checker such as nanoda; follow Lean FRO advisories. \\
+Rules change faster than modules & Medium & Medium & Dated parameters; watch lists for statute and regulation changes; stamps expire. \\
+AGPL license obligations (a license that requires a modified network service to publish its source) & Medium & Low & Keep AGPL code in the open layer; legal review of every dependency. \\
+Regulators ignore stamps & High & Low & The plan does not count on regulator acceptance before 2030, when a first regulator pilot is a milestone; until then treat it as upside. \\*
+Founder bandwidth & High & High & Hire the Lean engineer early; decision gates; advisors. \\
+\end{longtable}
+
+\subsection{Three risks in more detail}
+
+\subsubsection{1. Statement fidelity}
+A proof of the wrong statement carries false authority. Besides the expert's graded signoff, three defenses work together. First, adversarial prompting: Claude is asked to find records that satisfy the Lean rule but violate the statute's plain meaning. Second, validation against real outcomes: court cases, survey findings, hand audits. Third, publication: open libraries invite every landlord lawyer in Chicago to find the mistake, and a public correction is far cheaper than a lawsuit.
+
+\subsubsection{2. Customers do not value the stamp itself}
+It is possible that early customers will value the counterexamples (the errors found) far more than the stamps (the public certificate). That is fine. The counterexamples pay for the business while the stamp builds its reputation. The registry becomes valuable only when enough stamps exist and enough outsiders check them, which may take two or three years. Proofmark should sell recovered money first and trust second.
+
+\subsubsection{3. Founder bandwidth}
+In the first year the chief executive is also rule author, salesperson and fundraiser, while the head of product builds the website, the registry and the one click verification flow. The real answer is to hire a strong Lean engineer by February 2027 and to keep the first year's scope narrow: a few customers, the planned modules, one region. The temptation to say yes to every interesting vertical, such as finance or AI agents, should be resisted until 2030.
+
+\subsection{What would make Proofmark stop}
+
+The gates of Section~\ref{ch:timeline} say when to change course. An honest plan also names the conditions for stopping. If by the end of 2027 the pilot found no errors of value, no landlord or operator would pay for stamps, and signoffs took weeks rather than days, the idea as framed would have failed. In that case the rule libraries and the expertise would still have value, perhaps as a services business or as part of a larger company, and the open libraries would remain a public good.
+
+\section{Questions the founders will be asked}\label{ch:faq}
+
+Every investor, customer and lawyer will ask some version of the questions below. Short answers help.
+
+\subsection*{About the idea}
+
+\runin{Is this just compliance software with a new name?}No. Compliance software tracks tasks, stores evidence and can run some checks automatically, but it gives an outsider no proof to replay. A Proofmark proof stamp carries a machine checked proof that a named rule holds on named data, and anyone with access to the records can replay it. The closest analogy is the difference between a spreadsheet someone says is correct and a calculation anyone can rerun.
+
+\runin{Why not just paste the contract into Claude?}Do that first; the Prologue starts there. A language model's reading tells you where to look. It does not give you a figure computed on every record, a named expert who has confirmed the reading, a replacement clause with proved properties, or a nightly check that the new terms are followed. Proofmark uses the model to draft the reading, an expert to confirm it, and Lean for the rest.
+
+\runin{Is this blockchain again?}It keeps the half of blockchain that worked, a record that cannot be quietly changed, and adds the half that was missing, a proof that each entry satisfies a stated rule. It needs no token, no mining and no public network. Chapter~\ref{sec:provenance} gives the comparison.
+
+\runin{If a model made the decision, who checked the model?}Nobody can check a model's judgment with a proof. What can be checked is everything around it: that the version was approved for the use, that the inputs were current, that the rule in force was applied, that a person reviewed what the rule says a person must review, and that all of this was fixed before the decision took effect. That is the decision stamp of Section~\ref{sec:healthmodels}.
+
+\runin{Why Lean and not an ordinary rules engine?}An ordinary rules engine runs rules; by itself it does not prove that the rules are consistent, that two rules never conflict, or that a procedure always produces a valid answer. Lean can state all of these and, where they are true, check a proof, and independent programs can check it again. Lean is also where the community, the libraries and the AI tools are. A rules engine stamp asks you to trust Proofmark's code; a Lean stamp replaces trust in that code with trust in a small kernel, and leaves two things in plain view to judge: the expert's signoff on the rule and the evidence for the data.
+
+\runin{Can Lean really handle the ambiguity of law?}Not by itself. Much law is deliberately vague, and Proofmark does not pretend otherwise. It keeps to rules that are precise (deadlines, amounts, required documents), and a named expert signs and grades every one, so that any interpretation or excluded case is printed on the stamp. Rules that need legal judgment get grade D and no stamp. The narrowness is a feature.
+
+\runin{What happens when a rule changes?}Every parameter is stored with its effective date. When a statute changes, the new version is encoded, signed off and dated. Stamps issued under the old rule remain valid for their dates. The customer is told and chooses when to upgrade. Until then its stamps go on citing the old version, so anyone can see that the new rule was not checked. The old version stays available for records dated before the change. Watch lists for each source alert the team to pending changes.
+
+\subsection*{About the market}
+
+\runin{Who pays first, and why?}A large supplier like Company A, because invoice and product checks recover money and give its own customers a reason to stay. Landlords next, because deposit penalties are large and specific, although the landlord in the example of Section~\ref{ch:roi} saves less than the stamp costs. The first sale is always about money found or risk avoided, not about the stamp.
+
+\subsection*{About the risks}
+
+\runin{What if a stamp is wrong?}A stamp certifies a specific rule on specific data. If the rule was encoded wrongly, the stamp says which grade the rule had and who signed it off, the error is corrected publicly, stamps that rest on a serious error are revoked with the reason shown, and their owners are told. Who pays for the damage is not settled in this book (Section~\ref{sec:signer}); errors and omissions insurance is planned to cover part of it. Because the public libraries are open, outsiders can look for errors too. If the rule was right and the records were false, the proof cannot show it; the stamp names, by fingerprint, the records that were checked.
+
+\runin{Is this the practice of law?}It is designed not to be. Proofmark checks whether records satisfy rules whose meaning has been confirmed by a named expert, who is a licensed lawyer when the source is a statute or regulation. It does not advise customers on what the law requires of them or represent them. Counsel should confirm this, and review the stamp language and terms of service, in each state before launch.
+
+\subsection*{About the founders}
+
+\runin{Do the founders need to know Lean?}They need to read Lean well and write simple rules with Claude's help, which we expect to take weeks, not years. The first hire is an experienced Lean engineer who handles the harder proofs and the checker. The founders' comparative advantage is in customers, rules, the product and knowledge of the field.
+
+\runin{Why Chicago?}Dense rules, good public records, a large senior living and hospital sector, and a university tradition that has thought hard about how rules, contracts and markets~work.
+

@@ -1,0 +1,76 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{}
+
+Artificial intelligence has had some of its greatest successes in two fields, computer code and mathematics. We do not think that this is an accident. Both have a way to check an answer that does not depend on anybody's opinion: code has its tests, and mathematics now has Lean, a program that checks a proof step by step. A model can try, be told exactly where it failed, and try again, thousands of times if need be, and whoever receives the result does not have to take the model's word for it.
+
+Most other fields have little like it. A lease, a supplier contract, a hospital rule or the protocol of a clinical trial is still checked mostly by somebody who reads it, slowly and often too late. To bring the same success to these fields, somebody has to build the checks first. That is the idea of this book.
+
+We are not the first to say that AI does best where its answers can be checked. Jason Wei and Andrej Karpathy, among others, set it out in 2025. What interests us is what follows for the fields that have no such check yet. Donald Knuth's warning at the front of this book is part of the answer. A proof and a test find different mistakes. A proof shows that what we claim about a rule holds in every case that the claim covers. It cannot show that the rule says what somebody meant. Examples can bring such a mistake to light, though they cannot rule it out, so a person who knows the subject has to read the rule and sign it. The rules in this book need all three.
+
+The book itself began with a question we could not stop asking. If a computer can check a proof of Fermat's Last Theorem line by line, why can it not check whether a landlord returned a security deposit on time, or whether a health plan's pharmacy contract lets the vendor keep money the employer never agreed to pay?
+
+The question is less naive than it sounds. In the last two years Lean, a programming language and proof assistant, has gone from a tool used mainly by mathematicians and verification researchers to one widely used by AI laboratories. AI systems now write Lean proofs of olympiad problems, research papers and entire libraries of software. In December 2026 one laboratory released machine checked formalizations of about 24,800 mathematics and computer science papers. Meanwhile, ordinary people on X began posting Lean versions of statutes, tax codes, smart contracts, the Illinois hospital licensing code and, in one attempt, an argument between husband and wife.
+
+What we did not find, as of December 2026, was a business that connects the two worlds for everyday rules. Section~\ref{sec:others} describes the companies that come closest. The rules that run a senior living community, a supplier contract, a lease or a course syllabus are written down. They are precise enough to cost money when broken. They are checked today by people reading binders, usually months too late. They are the kind of thing a proof checker is good at.
+
+This book is about that connection, and about the plan for a company built on it, under the working name Proofmark. The company has not been founded.
+
+The easiest way to picture the product is a parcel. While a package is on its way, you can look up its code and see where it is, when it was last scanned and what has happened to it. Proofmark would do the same for a piece of knowledge: a proof, a contract rule, a report, a decision. The code says exactly which item it is, the history says what was checked and when, and the status says whether the check still stands. Section~\ref{sec:parcel} says where the comparison stops.
+
+In the language of this book, Proofmark would issue verification stamps: public certificates that a named rule holds on named data on a named date, backed by a Lean proof that anyone with the records can replay and, where facts are uncertain, a Bayes ledger, which lists the evidence with the weight of each piece and which anyone can recompute. The plan is worked through for an invented Company A, a large supplier to senior living and healthcare communities. The first rule libraries would cover procurement, Chicago property law, Illinois healthcare and education. The plan also proposes a stamp for AI: a certificate that an AI system's output, or an AI agent's action, stayed inside the rules its owner set. And because this is a book, it proposes stamps for books: a way for an author to certify that the numbers add up, the citations exist, the code runs and the proofs check. The same method extends to a children's picture book, to every image in it, and to the records of any physical product.
+
+The plan is only a plan. At the time of writing there is at most a prototype of the company's website. There is no registry in service, no customer and nothing on sale, and no stamp has been issued, for this book or for anything else. Company A, its pilot and every other customer, case and stamp in these pages are invented. Where the text describes screens, prices and procedures in the present tense, it describes a design. The Lean projects, laws and companies that we cite by name are real, and so are the market figures that come with a source, the studies and inspections of Chapter~\ref{ch:trials} and the small theorems that we compiled.
+
+\section*{How the book is organized}
+
+The Prologue starts where many executives now start: Mark Cuban's advice to paste a health insurance contract into Claude and ask where the money is going. It shows what Lean adds to that reading: exact figures, proved loopholes, proved counteroffers and a better negotiation.
+
+Part I opens with business, not code: twelve invented companies, from a restaurant group to an airline and a health plan, each with the rule it already had, what a stamp would find and a picture of the result. It then tells how checking became mechanical and how AI learned to write Lean, and defines the idea of the book, a stamp you can check.
+
+Part II puts written rules into Lean. It starts with what happened when economic theory was checked by machine, then turns to law and argument, to six markets, to healthcare decisions that models may soon draft, to corporate reports, and to ten worked examples. It ends with one field followed from beginning to end, the clinical trial: what goes wrong, what has been tried, what a check could add and what stays with people.
+
+Part III puts the stamp to work: on the actions of AI agents, on books, on a children's book from manuscript to stamp, and on a mango, a bottle of wine and a shipping container. It then describes the design of the website and the technology, a pilot at Company A and seven stories from an imagined first year.
+
+Part IV is the business: the market and the competition, the plan, the first hundred customers, the risks and the questions investors ask. It ends with the next decade.
+
+The appendices hold the examples to look up and the technical material. The first is a gallery of more than a hundred short examples, from overtime pay, freight and leases to carbon credits, royalties and expert testimony; it opens with its best pages for a buyer, fifteen contract clauses worked as negotiations. The others include a user's guide for the people who would use Proofmark every day, and a list of the public Lean code for law, tax, finance and education. Short snippets of Lean stand beside the text that explains them. The longer code behind them is not published; the copyright page says what that means for a reader who wants to check our theorems.
+
+\section*{How to read this book}
+
+Few readers will want every chapter in order. Everyone should read the Prologue and Chapter~\ref{ch:idea}, which defines the stamp. After that, find yourself in the table or on the map below it.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\hd{If you are} & \hd{Read first} & \hd{Then} \\
+\midrule
+A manager who buys, sells, pays or runs operations & Chapter~\ref{ch:atwork}, twelve stories; Chapter~\ref{ch:companya}, what a pilot would cost and how it would be judged & Appendix~\ref{ch:gallery_business}, the fifteen clauses; Section~\ref{ch:roi}, what a stamp returns, and when it does not pay \\
+\addlinespace
+A lawyer, clinician or compliance officer & Chapter~\ref{ch:lawecon}, what can be encoded and what cannot; Section~\ref{sec:signer}, what a signature commits you to; Chapter~\ref{ch:decisions}, healthcare and corporate reports; Chapter~\ref{ch:trials}, clinical trials & Appendix~\ref{ch:trust} (page~\pageref{ch:trust}), what the kernel checks and what could still go wrong; Appendix~\ref{app:templates} (page~\pageref{app:templates}), the signoff form \\
+\addlinespace
+An author, teacher or publisher & Chapter~\ref{ch:books}, stamps for books; Section~\ref{ch:children}, a children's book from manuscript to stamp & Appendix~\ref{ch:gallery_property} (page~\pageref{ch:gallery_property}), courses; Appendix~\ref{ch:gallery_media} (page~\pageref{ch:gallery_media}), books and images \\
+\addlinespace
+A mathematician, statistician or student & Chapter~\ref{ch:verify}, a short history of checking; Section~\ref{ch:formalecon}, economic theory in Lean & Appendix~\ref{ch:lean} (page~\pageref{ch:lean}), Lean in an afternoon; Appendix~\ref{app:evidence}, evidence, search and remaining errors \\
+\addlinespace
+A builder, founder or investor & Section~\ref{ch:whynow}, why now; Chapter~\ref{ch:aistamps}, AI stamps & Part IV, the business; Appendix~\ref{ch:patterns} (page~\pageref{ch:patterns}), twenty patterns for writing rules; Appendix~\ref{app:repos}, the public Lean code; Appendix~\ref{app:api} (page~\pageref{app:api}), the stamp as a record \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{center}
+\input{fig/reading-map}
+\end{center}
+
+
+Nobody needs to know Lean already. The main text keeps mathematics to a few short formulas; readers who want more will find it in the appendices.
+
+\section*{Acknowledgments}
+
+We thank Sarah Polson and Greg Le Meur for many discussions of these ideas, and the Lean community, whose openness made every chapter possible. Errors that remain are ours, and, in the spirit of the book, we would be grateful to have them found.
+
+\vspace{1em}
+\hfill Nick Polson and Vadim Sokolov\\
+\mbox{}\hfill Chicago, December 2026\par

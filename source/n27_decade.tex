@@ -1,0 +1,73 @@
+\chapter{The Next Decade}\label{ch:decade}
+
+\begin{keybox}[In brief]
+If verification becomes cheap, regulators publish rules as code, inspections become continuous, contracts are negotiated in the open, insurers price on proof, every AI action and many objects carry a receipt, and readers expect papers and books to carry a stamp. The last section ties these changes to the cost of verification and says what could go~wrong.
+\end{keybox}
+
+The book so far has described one proposed company. What might the world look like in ten years if stamps of this kind become common? The answers in this chapter are our forecasts.
+
+\section{Rules, inspections and contracts}
+
+\subsection{Regulators write in Lean}
+
+Today regulators write rules in prose and companies translate them into software, each company separately, each with its own errors. The obvious improvement is for the regulator to publish the rule in both forms: the legal text and a reference implementation in Lean, signed off by the regulator's own lawyers. Companies would then check against the official version, and disputes about meaning would become disputes about whether the official Lean matches the official text, which the regulator can settle once for everyone, subject to review by the courts.
+
+There are precedents. New Zealand's Better Rules program and the French family benefits fund's 2026 partnership to develop Catala show that governments are interested. The 2026 wave of Lean law repositories shows that the translation is feasible, though not that each translation is faithful. We expect the first Lean reference implementations to appear for narrow, numerical rules such as benefit eligibility formulas and tax brackets, and to spread from there. When they do, Proofmark's role changes from translator to checker: its own signed off rules matter less, and its connections to customer data and its registry matter more.
+
+\subsection{Inspections become continuous}
+
+A state inspection of a senior living community today is a periodic event, announced or unannounced, in which inspectors sample records and observe practice. Between inspections, the regulator knows little about the state of compliance. Nightly stamps would change that. A regulator with access to a facility's stamps would know, every morning, which precise rules held on yesterday's records. Inspectors could then spend their visits on what stamps cannot check: care, judgment, and the dignity of residents.
+
+This will not happen quickly, and it should not happen without safeguards. Regulators will want to know how stamps are validated, who signs off the rules and how errors are handled. The reliability reports of Appendix~\ref{ch:errors} are designed for exactly that conversation.
+
+\subsection{Contracts are negotiated in the open}
+
+The Prologue showed, for an illustrative employer, how Lean can find the money in a pharmacy contract and support a clause whose properties are proved. Multiply that by every large contract. When either side can formalize a draft in an afternoon, compute its consequences on real data and prove what a clause does and does not allow, complexity stops being a weapon. Negotiations shorten, because the facts are shared. Standard clauses with proved properties spread, the way standard form contracts once did. Vendors compete on terms that buyers can verify, and the vendor with nothing to hide gains.
+
+\subsection{Insurers price on proof}
+
+Insurers already reward verifiable risk reduction: sprinklers, alarms, telematics in cars. Stamps could offer the same for rule compliance. A landlord whose deposit stamps have been green for three years should be a better liability risk than one with no record. A supplier whose recall stamps are continuous should be a better product liability risk. If their loss data confirm this, insurers will ask for stamps, then discount for them, then require them. When that happens, stamps stop being a product a compliance manager chooses and become a cost of doing business, and the registry becomes infrastructure.
+
+\section{Receipts for actions and objects}
+
+\subsection{Every AI action carries a receipt}
+
+The largest change will come from AI agents. Within a decade, a large share of routine business transactions, from purchase orders to refunds to scheduling to claims, will be initiated by software agents. Each will need authorization, and each authorization will need to be auditable. The natural form is a receipt: a stamp attached to each action, certifying that it was within policy, citing the policy version, and replayable by anyone with access.
+
+Once actions carry receipts, new things become possible. Two companies' agents can negotiate and transact with each other knowing that each side's actions are checked against declared policies. Auditors can check the receipts of all transactions and keep sampling for what a receipt cannot show: whether the goods arrived and the records are true. Regulators can require that certain classes of agent action carry receipts. The trust boundary of Chapter~\ref{ch:aistamps} becomes a standard part of every agent architecture, the way encryption became a standard part of almost every website.
+
+\subsection{A certificate on everything}
+
+The first version of this idea arrived with blockchain, and it was half right. It promised a world in which every transaction and every object carried a record nobody could tamper with. What it could not promise was that the record obeyed any rule beyond those of the network and its smart contracts. Within ten years we expect the two halves to have joined, and the result to be ordinary.
+
+A shopper will scan a mango and see the orchard, the date it was picked, the temperature recorded on each day of its journey and the words ``verified from signed records'' (Chapter~\ref{sec:provenance}). A collector will buy a bottle of wine with its vineyard, its vintage, its cellar and each of its owners attached, and will pay less for a bottle without them. A pharmacist will dispense only packages whose recorded path from the maker has been checked. None of these people will know what Lean is, any more than a shopper today knows how a card payment is authorized.
+
+The same will hold for decisions. When a model drafts a coverage decision, a dose or a discharge, a stamp will be fixed before the decision takes effect, naming the model, the rule and the time (Section~\ref{sec:healthmodels}). Asking to see that stamp will be as routine as asking for a receipt, and an organization that cannot produce one will be in the position of a shop that cannot produce its books.
+
+Two consequences follow. Reconciliation, the work of matching one party's records to another's, should shrink, because records checked against the same rule and the same fingerprints leave less to disagree about. And the default will reverse: an object or a decision without a certificate will invite the question of what is being hidden. That is the unraveling result of Appendix~\ref{app:econcontracts}, and it is why adoption, once started in a market, may well finish, provided buyers know the stamp exists and it is cheap to get.
+
+\subsection{Books, papers and reputations}
+
+In research, the shift is already under way. When formalizations of tens of thousands of research papers can be released at once, the question for a new paper starts to change from whether it can be checked to whether it has been. Journals will ask for formalizations of main results where feasible, and readers will learn to look for the stamp. Outside mathematics, data and code stamps will become routine for empirical papers and textbooks, and citation stamps for every serious nonfiction book, if only because AI makes careless books so cheap to produce.
+
+The deeper change is to reputation. Today a reader judges a book by its author, publisher and reviews. In ten years, readers will also ask what the book can show: which numbers recompute, which citations resolve, which claims carry evidence. Careful authors will be rewarded for care that was previously invisible.
+
+\section{The cost of verification, and what could go wrong}
+
+\subsection{Coase, Stigler and the cost of verification}
+
+A book written in Chicago should end with Chicago economics. Ronald Coase taught that the institutions of an economy, firms, contracts, courts, are shaped by transaction costs: the costs of finding partners, negotiating terms and enforcing agreements. George Stigler taught that information is costly to acquire and that much of economic behavior, from advertising to search, is a response to that cost. A large share of transaction costs and information costs is the cost of verification: checking that the other party did what they said, that the product is what it claims, that the rule was followed.
+
+When the cost of verification falls, the arguments of Coase and Stigler suggest that institutions change. Contracts can be more precise because compliance is cheap to check. Markets can include smaller and newer participants because their claims can be verified without a long reputation. Regulation can be lighter because it can be continuous. Disputes settle faster because fewer of the facts are in dispute. Proofmark is a bet that machine checked proof and Bayes ledgers can cut the cost of verifying ordinary business rules by an order of magnitude, and that the economy will reorganize around the lower cost, as it has after earlier falls in the cost of information.
+
+\subsection{What could go wrong}
+
+Stamps could become a box ticking exercise, displayed without being understood. Regulators could accept stamps without scrutinizing the rules behind them. A widely used rule could encode a misreading that spreads to thousands of stamps before anyone notices. Concentration is a risk too: if one company runs the registry everyone checks, its failures become everyone's failures. The safeguards in this book, open libraries, published reliability reports, independent checkers, replay by anyone with access to the records, and honest statements of what is not covered, are designed to keep these risks small. They will need defending as the stakes rise.
+
+\subsection{A last word}
+
+The preface named two fields in which AI has done some of its best work, code and mathematics, and gave a reason: an answer there can be checked. Every rule that is written so that a machine can check it, and tried on cases that people understand, adds a little to the ground where that is true.
+
+Leibniz imagined two philosophers settling a dispute by sitting down and saying, let us calculate. We are not there, and for questions of value and judgment we never should be. But for the many disputes and doubts that turn on whether a written rule was followed, we are closer than he could have imagined. The rule can be written in a language a machine can check. The data can be fingerprinted. The uncertain facts can be weighed in a ledger anyone can read. And the result can be a stamp that anyone can open.
+
+That is what Proofmark is for. Let us check.

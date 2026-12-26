@@ -1,0 +1,110 @@
+\section{Trust: the kernel, axioms and sorry}\label{ch:trust}
+
+A Proofmark stamp asks its reader to trust the Lean kernel for the logic, the expert signoff for the meaning of the rule, and the ledger for the data. This section explains the first of these: what it means, what could go wrong, and how each risk is reduced. It is the one to give a skeptical regulator, insurer or general counsel.
+
+\subsection{The trusted computing base}
+
+Every verification system has a trusted computing base: the parts that must be correct for a verified result to be correct. In Lean the trusted base is small.
+
+\begin{enumerate}
+\item The kernel, a type checker of a few thousand lines that checks every definition and proof term.
+\pmkeep\item The axioms in force, which the kernel accepts without proof.
+\item The compiler that built the kernel, and the hardware and operating system that run it.
+\pmkeep\item The statement: the definitions and proposition being proved, which a human must read.
+\end{enumerate}
+
+Everything else is outside the trusted base. The elaborator turns the syntax you type into the low level terms the kernel checks. It is large and can have bugs. The kernel checks its output, so an ordinary elaborator or tactic bug does not get a wrong proof of a given statement past the kernel. Two gaps remain. The elaborator also translates the statement, so a reader must check that the statement means what it appears to mean. And code run while a file is being built can add a theorem without sending it to the kernel, which \texttt{\#print axioms} does not report; that is why the finished file must be replayed by a separate checker. Tactics, automation, AI systems and the compiler that runs Lean programs are likewise outside the kernel's guarantee for proofs. This is the de Bruijn criterion from Chapter~\ref{ch:verify} in practice.
+
+\subsection{What the kernel checks}
+
+When you write a theorem, Lean eventually produces a proof term, an expression in the underlying type theory whose type is the proposition. The kernel checks that the term is well formed and has exactly that type. It does this by applying a fixed set of typing rules, the same rules every time, without searching for a proof. If the term passes, the proposition is proved relative to the axioms. If it fails, nothing is added to the environment.
+
+Because the kernel does no proof search, checking is usually much faster than finding the proof. The time still depends on how much the kernel has to evaluate, so checking a rule over a long list of invoices must be measured, not assumed. The hard work, finding the proof, happens before the kernel sees anything.
+
+\subsection{Axioms}
+
+An axiom is a statement accepted without proof. Lean's core logic uses three standard~axioms.
+
+\begin{description}[leftmargin=2.95cm,style=nextline]
+\item[propext] Propositional extensionality: two propositions that imply each other are~equal.
+\item[Quot.sound] Quotients behave as expected: elements related by the chosen relation become equal in the quotient.
+\item[Classical.choice] The axiom of choice, which together with the other two gives classical logic, including the law of the excluded middle.
+\end{description}
+
+These three are accepted by essentially all of mathematics and are considered safe. The danger is a fourth axiom added by a user, deliberately or by mistake. In Lean anyone can write
+
+\pmcodespace{1}
+\begin{lstlisting}[language={}]
+axiom all_deposits_returned : AllOnTime tenancies
+\end{lstlisting}
+
+and then ``prove'' that every deposit was returned on time by citing the axiom. Lean will accept the file. That is why every stamp is audited.
+
+\pmcodespace[95pt]{1}
+\subsection{Auditing with print axioms}
+
+The command \texttt{\#print axioms} lists every axiom a theorem depends on, following every definition and lemma it uses, all the way down.
+\nopagebreak
+\begin{lstlisting}
+#print axioms hard_fact
+\end{lstlisting}
+
+For a sound stamp the output lists at most \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. If it lists \texttt{sorryAx}, some proof in the chain contains \texttt{sorry}. The command above would show it, because \texttt{hard\_fact} is the unfinished theorem of Appendix~\ref{ch:lean}. If it lists anything else, someone has added an assumption or used native code evaluation, and the stamp is refused. A clean list is necessary but not sufficient, because a theorem added without a kernel check does not show up in it, so the replay described below is also required. The 2026 framework for proof carrying certificates described in Chapter~\ref{ch:aistamps} uses a looser rule: a certificate is valid if it type checks in the kernel and its transitive axiom audit returns only the three standard axioms and any others it declares by name. Proofmark allows no declared extras and adds the replay.
+
+\subsection{The native code escape hatch}
+
+Lean has one more subtle route around the kernel. For speed, the tactic \texttt{native\_decide} evaluates a decision procedure by compiling it to machine code and running it, then trusts the answer. This relies on the compiler, which is outside the kernel, and it shows up in the axiom audit: as \texttt{Lean.ofReduceBool} (with \texttt{Lean.trustCompiler}) in Lean 4.25, and since Lean 4.29 as a separate axiom for each use, with \texttt{\_native} in its name. For mathematical research this is sometimes an acceptable trade. For stamps, Proofmark's policy is that \texttt{native\_decide} is not allowed in any proof that supports a stamp; checks must go through the kernel, using verified checking functions. That is slower than native code, and the time on a large dataset has to be measured.
+
+\subsection{Independent checkers}
+
+A single kernel, however small, is a single point of failure. The strongest defense is to check proofs with a second, independently written checker. If two checkers written by different people in different ways agree, the chance that both have the same bug and that a false proof exploits it is very small.
+
+Lean now has several second checkers, not all of them fully independent: Lean4Lean, the first below, was derived from the official kernel.
+
+\begin{itemize}
+\item Lean4Lean, by Mario Carneiro, reimplements the Lean kernel in Lean itself, with the goal of proving the implementation correct against a formal model of the type theory.
+\pmkeep\item Independent checkers written in other languages, such as nanoda in Rust, can replay exported proofs.
+\item A checker called \texttt{con-leche}, released by the Lean FRO in late 2026, comes with a proof in Lean that it is consistent: it does not accept a proof of \texttt{False}. The proof is relative to a set theory assumption and does not cover the compiler that builds the checker.
+\pmkeep\item The Lean Kernel Arena collects alternative kernel implementations and tests them against each other on hard cases.
+\end{itemize}
+
+Comparator, from the Lean FRO, packages the replay: it takes a proof, rebuilds it in a clean environment, exports it and checks it, confirming the statement matches the one claimed and that only approved axioms appear. The reader supplies a trusted copy of the statement for the comparison. The tool is now part of Lean itself, as \texttt{lake comparator}. The design is to run it on every proof or hybrid stamp before it is issued, and to offer a button in the registry that reruns it.
+
+\subsection{Hashes and reproducibility}
+
+A proof is about specific data. To make a stamp reproducible, Proofmark records a cryptographic hash of every input: the rule files, the Lean and Mathlib versions, and each data record. A hash is a short fingerprint; changing a single character in the input changes the fingerprint completely. Anyone who has the same inputs can recompute the hashes, rebuild the proof and confirm they match. Anyone who does not have the private data can confirm that the published fingerprints and signature are unchanged, but cannot replay the proof: the statement being proved is about the records themselves, so replaying it needs the records. For private data the replay is done by someone the owner gives access to, such as an auditor. A short record can be recovered from its plain hash by guessing its contents and hashing each guess, so for private data a secret random value, a salt, should be hashed with each record and kept with it, never published.
+
+The fingerprints also protect anyone who relies on the stamp. If a landlord later alters a rent roll to hide a late deposit, the altered records will not match the fingerprints on the stamp issued at the time.
+
+\subsection{Version pinning}
+
+Lean and Mathlib change frequently. A proof that checks today may need small repairs to check against next year's Mathlib. A stamp must therefore record the exact versions it was built with, in the \texttt{lean-toolchain} and \texttt{lake-manifest.json} files of the project. The Google DeepMind formal conjectures repository adopts a useful rule: tags are immutable, and a fix to a misformalization goes into the next version rather than being patched into the old one. Proofmark would adopt the same rule for its libraries. Version 2027.04 of the Chicago deposit rule would always mean the same thing.
+
+\subsection{The statement is part of the trusted base}
+
+The kernel checks that a proof proves the stated proposition. It cannot check that the proposition is the right one. This is why the statement belongs in the trusted base, and why it gets the most human attention.
+
+Three practices keep statements honest.
+
+\begin{enumerate}
+\item Keep statements short and readable. Proofs can be long; the proposition a reader must check should fit on a screen.
+\pmkeep\item Separate the statement from the proof. A rule file defines the rule; a separate file proves things about it. Reviewers read the first file closely and the second only to see that it compiles.
+\pmkeep\item Record discrepancies. Google DeepMind's formal papers project keeps, for every formalized paper, notes on the difficulties found when translating its informal statements into Lean. Proofmark's signoff records are meant to play the same role for statutes.
+\end{enumerate}
+
+\subsection{What could still go wrong}
+
+Even with all of this, a stamp could be wrong in four ways.
+
+\begin{enumerate}
+\item The statement misreads the source. Mitigated by expert signoff, adversarial prompting and validation, treated statistically in Appendix~\ref{ch:errors}.
+\pmkeep\item The data are false or incomplete. Mitigated by the Bayes ledger, Appendix~\ref{ch:bayes}.
+\item The data do not match the fingerprint. Detected by recomputing hashes.
+\pmkeep\item The kernel and every independent checker share a bug that a proof exploits. Possible in principle. Soundness bugs have been found and fixed in the Lean kernel (the Lean4Lean project reports one), which is why the design calls for a second, independent checker where possible.
+\end{enumerate}
+
+The first two are where real risk lives, and Appendix~\ref{app:evidence} is about them. The last two are where the old kind of stamp, the one nobody can open, was never able to offer any guarantee at all.
+
+\begin{keybox}[The stamp audit in one line]
+The proof part of a stamp is valid if the proof type checks in the Lean kernel, replays in Comparator, depends only on propext, Quot.sound and Classical.choice, contains no sorry and no native code evaluation, and matches the fingerprints of its rules and data.
+\end{keybox}

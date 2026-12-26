@@ -1,0 +1,15 @@
+\subsubsection*{Recipe: stamp a model's decision before it is released}
+
+This recipe implements the decision stamp of Section~\ref{sec:healthmodels} for any model, in healthcare or elsewhere.
+
+\begin{enumerate}[itemsep=2pt]
+\item Register the model. In Settings, add the model's name, version, approved use and the dates of approval. Each new version is a new entry.
+\pmkeep\item Choose the rule set. Pick a policy template or write your own, and have it signed off. Note its identifier.
+\item Wrap the call. Where your system is about to release the model's output, call \texttt{POST /v1/decisions/check} with the input, the output, the model's name and version, the rule set identifier and the person who reviewed the output, if anyone did. When the input or the output is a health record, call a checker that runs in your own environment, not Proofmark's servers (Section~\ref{ch:product}).
+\item Act on the answer. On \texttt{pass}, release the decision and store the stamp identifier beside it. On \texttt{fail}, hold the decision and send it to the review queue with the failing checks.
+\pmkeep\item Review monthly. The Decisions report gives counts of passes, failures, overrides and time to human review, by model version.
+\end{enumerate}
+
+\leanref{164}
+
+Two cautions. Call the checker before the decision takes effect, since a stamp issued afterwards cannot stop anything. And never let the system that made the decision also supply the time: Proofmark takes the time from its own clock and anchors the chain with an outside service each day.

@@ -1,0 +1,12 @@
+% arr-scenarios: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6.4cm,ybar=1.2pt,bar width=16pt,pm bars,ybar=1.2pt,ymax=118,enlarge x limits=0.13,
+  symbolic x coords={2027,2028,2029,2030,2031},xtick=data,
+  legend style={at={(0.0,0.98)},anchor=north west,legend columns=1,cells={anchor=west}},legend image code/.code={\fill[#1] (0cm,-0.09cm) rectangle (0.26cm,0.13cm);}]
+\addplot[fill=pmserA,draw=none] coordinates {(2027,0.4) (2028,2) (2029,7) (2030,22) (2031,40)};
+\addplot[fill=pmserB,draw=none] coordinates {(2027,0.6) (2028,3.5) (2029,12) (2030,41) (2031,70)};
+\addplot[fill=pmserC,draw=none] coordinates {(2027,0.8) (2028,5) (2029,20) (2030,72) (2031,105)};
+\legend{Low,Base,High}
+\end{axis}
+\node[anchor=south west,font=\pmfc,text=pmgrey,inner sep=0pt] at (0.1,4.95) {Annual recurring revenue, \$M};
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\chapter{Glossary}
+
+\begin{description}[leftmargin=3.2cm,style=nextline]
+\item[Amendment] A change to the protocol of a clinical trial after it has been approved. It takes effect at each site on its own day.
+\item[Assumption record] A table with one row for each hypothesis of a formal statement, quoting its source and marking it as stated, partly stated, needed only for Lean, or an issue with the source, such as a condition that had to be added.
+\item[Audit trail] The log of a computer system that shows who entered or changed what, and when.
+\item[Autoformalization] Translating natural language (a statute, a theorem) into Lean, usually with AI.
+\item[Axiom] An assumption accepted without proof. Comparator checks that only approved axioms are used.
+\item[Bayes ledger] The running record of evidence for a claim, in decibans.
+\item[Comparator] A Lean tool that replays a proof in a clean environment and checks its statement and axioms.
+\item[Counterexample] A specific record that breaks a rule, or a specific case that shows a general claim to be false.
+\item[Cromwell's rule] Never assign probability zero or one to a claim that could be wrong.
+\item[Deciban] Ten times the base ten log of a likelihood ratio; the unit of the Bayes ledger.
+\item[Decision stamp] A verification stamp and a time stamp issued before a model's decision takes effect, fixing the model version, the inputs, the rule applied and any human review.
+\item[Fingerprint] A short code computed from the contents of a file, also called a hash. Changing one character of the file changes the code.
+\item[Kernel] The small trusted core of Lean that checks proofs. Tactics, editors and AI can be wrong without a bad proof being accepted, provided the axiom audit shows only the standard axioms and the finished file is replayed by a separate checker.
+\item[Lean] A programming language and proof assistant. Its kernel checks every step of a proof.
+\item[Lean4Lean] A second implementation of the Lean kernel, written in Lean and partly verified.
+\item[Likelihood ratio] How much more likely a piece of evidence is if a claim is true than if it is false.
+\item[Mathlib] Lean's community mathematics library.
+\item[Protocol] In a clinical trial, the plan fixed in advance: who may take part, what they are given, what is measured and when, and how the result is judged.
+\item[Registry] The public database of stamps.
+\item[Signoff] An expert's signed grade, A to D, of how faithfully a Lean rule encodes its source. A rule graded D cannot carry a stamp.
+\item[sorry] A Lean placeholder for a missing proof. A stamp can never depend on one.
+\item[Sponsor] The company or institution that starts a clinical trial and answers for it.
+\item[Stamp] A dated certificate that a named rule holds on named data or, for an evidence stamp, that a fact is supported to a stated confidence. A hybrid stamp does both: it proves a rule, given facts supported by evidence.
+\item[Standard operating procedure] A written instruction of a company or a hospital for a recurring task. Also SOP.
+\item[Statement fidelity] Whether the Lean statement means what the source text means.
+\item[Time stamp] A record of when a stamp was issued. Once a day a fingerprint of the log is lodged with an outside service, and after that the record cannot be changed unseen.
+\item[Traveling certificate] A chain of signed, linked events that travels with an object, with proofs that the events satisfy stated rules.
+\end{description}
+
+\clearpage

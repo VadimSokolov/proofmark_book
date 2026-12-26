@@ -1,0 +1,14 @@
+% trust-boundary: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[box/.style={pm/node,text width=2.7cm,minimum height=1.12cm}]
+\node[pm/plain,text width=2.7cm,minimum height=1.12cm] (m) at (1.6,0) {AI model or agent\\[-1pt]{\pmfc\color{pmgrey}untrusted}};
+\node[box] (p) at (7.0,0) {Parser\\[-1pt]{\pmfc\color{pmgrey}to Lean record}};
+\node[pm/key,text width=2.7cm,minimum height=1.12cm] (k) at (11.9,0) {Lean rules\\[-1pt]{\pmfc\fontseries{m}\selectfont kernel check}};
+\node[box] (s) at (11.9,-2.0) {Stamp or\\ counterexample};
+\node[box] (l) at (7.0,-2.0) {Ledger for\\ uncertain facts};
+\node[pm/plain,text width=2.7cm,minimum height=1.12cm] (a) at (1.6,-2.0) {Action proceeds\\ or is blocked};
+\draw[pm/flow] (m) -- (p); \draw[pm/flow] (p) -- (k); \draw[pm/flow] (k) -- (s); \draw[pm/flow] (l) -- (s);
+\draw[pm/flow] (s.south) -- ++(0,-0.4) -| (a.south);
+\draw[pmgrey,line width=0.8pt,dashed] (4.3,1.15) -- (4.3,-1.0) -- (0,-1.0);
+\node[pm/head,anchor=base,text=pmgrey] at (1.6,0.87) {probabilistic};
+\node[pm/head,anchor=base,text=dsblue] at (9.45,0.87) {deterministic};
+\end{tikzpicture}

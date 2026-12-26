@@ -1,0 +1,73 @@
+\section{Search, gold and where to look next}\label{ch:search}
+
+Appendix~\ref{ch:bayes} introduced the Bayes ledger as a way to weigh evidence for a claim. This section adds the second half of the idea: when checks cost money, the ledger also tells you which check to run next. The theory comes from the search for lost things, and its most vivid example is a lost city of gold.
+
+\subsection{The lost city}
+
+In the late sixteenth century the Spanish crown founded Logroño de los Caballeros, a gold mining town in the eastern foothills of the Andes in what is now Ecuador. Around 1599 the region's indigenous Shuar people rose against the Spanish, and the town was destroyed or abandoned. Over the following centuries its location was forgotten. Chroniclers left accounts of rivers, distances and days of travel, often contradictory, and treasure hunters searched for it on and off for four hundred years.
+
+In May 2022 the exploration company Aurania Resources announced (Newsfile release 125913, 31 May 2022) that, working with the Metron firm, it had found the town, at a site that Metron had inferred, though no archaeological remains had been found. The claim is the company's own. The approach is Bayesian search, the method Metron had used to help locate the wreck of Air France flight 447 in 2011. Each clue (a chronicler's description of a river crossing, the distance from a known town, the geology that favors gold, the remains of colonial roads) is treated as evidence with a likelihood ratio over a map of possible locations. The map starts with a prior spread over the region and is updated clue by clue. Then the searchers go to the most promising cell, search it, and update again. An unsuccessful search lowers the probability of that cell, and lowers it more when the search was more likely to succeed if the city were there. It raises the probability of every other cell.
+
+That last step is what makes Bayesian search powerful. A failed search is evidence too. Searchers who ignore their failures keep looking in the same places. Searchers who update move on.
+
+\subsection{Koopman and the theory of search}
+
+The mathematics was developed by Bernard Koopman for the US Navy's Antisubmarine Warfare Operations Research Group during the Second World War, to decide how to allocate aircraft patrols to find submarines. Lawrence Stone later extended it in his \emph{Theory of Optimal Search}. Bayesian search was used to look for the lost hydrogen bomb off Palomares in 1966 and the submarine \emph{Scorpion} in 1968, and Stone and his colleagues applied it to the SS \emph{Central America} with its cargo of gold in the 1980s and to Air France 447.
+
+The core idea is simple. Divide the area into cells. Let $p_i$ be the probability that the object is in cell $i$. Searching cell $i$ with effort $z_i$ finds the object, if it is there, with probability $b_i(z_i)$, the detection function. The probability of success from an allocation of effort is
+\[
+P(\text{find}) = \sum_i p_i\, b_i(z_i),
+\]
+and the problem is to choose $z_i$, subject to a total budget, to maximize it. When the detection function has diminishing returns, as the exponential detection function $b_i(z)=1-e^{-\alpha_i z}$ does, the optimal plan equalizes the marginal gain $p_i b_i'(z_i)$ across all cells that receive any effort. Appendix~\ref{app:search} gives the derivation.
+
+The practical rule is: search where the probability of the object times the probability of detecting it there, per unit of effort, is highest. Then update and repeat.
+
+\subsection{From submarines to stamps}
+
+For a stamp, the ``object'' being searched for is a violation: a late deposit, a missing training record, an open recall, an overcharge. The cells are the places it could hide: suppliers, product categories, months, facilities. The detection function is the probability that a particular check would catch a violation if one existed.
+
+Consider a supplier standing stamp with four possible checks.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrrr}
+\toprule
+\hd{Check} & \hd{Cost} & \hd{Detection if violation} & \hd{Gain per dollar} \\
+\midrule
+FDA database & \$0.10 & 0.75 & very high \\
+CPSC database & \$0.10 & 0.60 & very high \\
+Manufacturer feed & \$1 & 0.50 & high \\
+On site audit & \$400 & 0.95 & low \\
+\bottomrule
+\end{tabular*}
+\caption{Checks for a supplier standing stamp, illustrative.}
+\end{table}
+
+The cheap database lookups come first, because their gain per dollar is enormous. The manufacturer feed comes next. The audit is run only if the cheap checks leave the confidence below the stamp's threshold, or on a random sample of suppliers to keep the likelihood ratios honest. This ordering is meant to let evidence stamps be rechecked every night at low cost.
+
+\subsection{Search for violations in a large dataset}
+
+The same logic applies within a customer's data. A property manager with ten thousand units cannot audit every tenancy file by hand, but the Lean check can run over all of them. Where human review is needed, for instance to confirm that an itemized statement was actually mailed, the ledger directs review to the files with the highest probability of a problem: tenancies with large deductions, deposits returned close to the deadline, buildings with past complaints. Reviewers spend their time where it changes the posterior most.
+
+This is a direct application of Koopman's rule, and it differs from a purely random audit, which is fair but wasteful. Like the risk based audits many auditors already use, Bayesian review samples where violations are likely, while keeping a small random sample to check that the model is not missing a category of problem it was never told to look for.
+
+\subsection{Updating on failure}
+
+Every check that finds nothing is evidence. If the on site audit of a supplier finds no recalled products, the probability of an open recall falls, but not to zero, because the audit could have missed one. The size of the fall depends on the detection probability. Suppose that a check never flags a clean supplier. If it would have caught a violation 95 percent of the time, and did not, it gives a likelihood ratio of $1/(1-0.95)=20$ in favor of no violation, or 13 decibans. A check that would have caught it only half the time gives a ratio of 2, or 3 decibans.
+
+The ledger records both. A stamp built from many weak checks can reach the same confidence as one built from a few strong ones, and the ledger shows the reader which it was.
+
+Compliance violations are like ore: unevenly distributed, expensive to find by brute force, and much cheaper to find if you combine weak clues intelligently. A company that searches for violations this way should find more of them, sooner, at lower cost, and can say with a stated confidence where none remain.
+
+\subsection{The stopping rule}
+
+Search must stop somewhere. Stone's theory gives an answer: stop when the expected value of the next unit of search falls below its cost. For a stamp, the value of the next check is the expected reduction in the cost of a wrong stamp, which depends on how much a wrong stamp would cost the customer and Proofmark. A deposit stamp for a single apartment does not justify an on site audit. A survey readiness stamp for a 200 bed facility might.
+
+Each stamp type therefore has a threshold confidence and a budget, both printed on the stamp. ``No open recall, 99.9 percent confidence, threshold 99 percent, four checks, budget not exhausted'' tells a reader how sure the ledger is, what level it had to reach, and how hard Proofmark looked. The ledger itself shows which checks were run.
+
+
+
+\begin{keybox}[Search in four sentences]
+Start with a prior over where violations might be. Run the check with the highest expected gain per dollar. Update the ledger, including on checks that found nothing. Stop when the next check is worth less than it costs, and print the result.
+\end{keybox}

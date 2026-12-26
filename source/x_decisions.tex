@@ -1,0 +1,62 @@
+\section{Healthcare in depth}\label{ch:health}
+
+Healthcare is the vertical with the most room to grow, and the hardest. This section looks at healthcare rules more closely and explains which ones suit stamps.
+
+\subsection{The shape of healthcare rules}
+
+A hospital or senior living community answers to several layers of rules at once.
+
+\begin{enumerate}
+\item Federal conditions of participation and requirements for long term care facilities, which a provider must meet to be paid by Medicare and Medicaid, enforced through state surveys.
+\pmkeep\item State licensing codes, such as the Illinois hospital licensing requirements in 77 Ill. Adm. Code 250, already encoded in the \repo{lean-us-law} repository.
+\item Life safety and building codes, adopted by reference.
+\item Payer rules: coverage criteria, prior authorization requirements, claims submission rules, and contract terms with each health plan.
+\item Privacy and security rules for health information.
+\pmkeep\item Accreditation standards, which many providers adopt voluntarily and which often exceed the legal minimum.
+\end{enumerate}
+
+\subsection{Which rules suit stamps}
+
+Healthcare rules fall into three groups.
+
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[Precise] Time limits, required documents, required signatures, staffing counts where a number is specified, record retention periods, inspection intervals, notice requirements, and numerical thresholds. These suit proof stamps.
+\item[Evidenced] Requirements that depend on whether records are accurate: training completed, equipment maintained, drills held. These suit hybrid stamps with ledgers.
+\item[Clinical] Requirements that depend on clinical judgment: appropriate care, adequate assessment, medical necessity. These do not suit stamps, except for their procedural parts.
+\end{description}
+
+A useful exercise, planned for the Illinois hospital licensing code, is to tag every requirement in a source with one of these three labels. The expectation is that a substantial share of the requirements in licensing codes will prove to be precise or evidenced, which is why stamps are worth building, while the clinical share is where human surveyors will always be needed.
+
+\subsection{Employer health plans}
+
+The Prologue's example belongs here too. Most covered workers are in self insured employer plans, and the contracts with administrators and pharmacy benefit managers are among the largest and least read that a company signs. A stamp that every drug claim was billed at pharmacy cost plus the agreed fee, that all reported rebates were passed through, and that each medical claim was paid at the contracted rate, serves the employer's finance team, its fiduciaries and its employees at once. It is also Proofmark's most natural route into healthcare beyond senior living, because the buyer is a chief financial officer with a number in mind rather than a hospital with a long sales cycle.
+
+\subsection{Prior authorization}
+
+Prior authorization is a good first healthcare product because the rules are new, precise and contested. Under the federal interoperability and prior authorization rule, Medicare Advantage organizations and Medicaid and CHIP programs and managed care plans must decide expedited requests for items and services (not drugs) within 72 hours and standard requests within 7 calendar days, with these timeframes applying from 2026. Plans on the federal exchanges are excluded from these two deadlines, but they too must give a specific reason for denials. Plans must also report metrics on their decisions publicly.
+
+This creates demand on both sides. Plans want to prove compliance. Providers want to document delays. A Proofmark stamp, run on a plan's utilization management log, certifies the share of decisions made within the limits, lists every late decision as a counterexample, and confirms that every denial cites a specific reason drawn from a coverage criterion in force on the request date.
+
+\leanref{11}
+
+The two kinds of request, expedited and standard, and their time limits are those of Example 6 of Section~\ref{ch:examples}. With times recorded in hours from a fixed starting point, checking the 72 hour and 168 hour limits is a subtraction and a comparison. The signoff question is when the clock starts: on receipt of the request, or on receipt of all required information. The rule text and the plan's procedures must be read together, and the answer recorded. The federal rules also let a plan extend the time in some cases; a rule that leaves extensions out counts an extended decision as late.
+
+\subsection{Claim denials}
+
+A related stamp checks claim denials against the plan document. Each denial must cite a provision, the provision must exist in the version of the plan in force on the date of service, and the facts recorded on the claim must satisfy the provision's conditions. The first two are proofs. The third is a proof where the provision is precise (a code not covered, a frequency limit exceeded) and a hybrid where it depends on clinical documentation.
+
+Patients and their advocates are natural users. A free public tool that runs on a patient's own device, reads a denial letter and the plan's coverage document, and returns whether the cited provision exists and, where it is precise, whether it applies, would build the registry's reputation with the public. The plan's own version of the stamp, run on all denials, would let it show regulators and employers that its denials are grounded.
+
+\subsection{Privacy}
+
+Health data are protected, and Proofmark's architecture is designed for that. The checker runs inside the provider's or plan's environment. Only stamps and fingerprints leave it; a proof about patient records contains those records, so it stays inside. Proofmark signs business associate agreements where it handles protected health information at all, keeps access logs, and never puts patient level data in the public registry. Counterexamples go only to the customer's own staff. A public stamp says, for instance, that 99.2 percent of 4,180 prior authorization decisions in the quarter met the time limits, and lists no patient.
+
+\subsection{What healthcare stamps will never do}
+
+They will never certify that care was good. A nursing home can have every training record in order and still be a lonely place to live. A plan can decide every request on time and still deny care it should have approved. Stamps can take the paperwork off the inspector's desk, so that inspectors spend their time on residents and patients. That is the right division of labor, and it is the one Proofmark should argue for.
+
+\input{x_health}
+
+\input{x_apps_health}
+
+\input{x_reporting}

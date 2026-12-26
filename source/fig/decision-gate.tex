@@ -1,0 +1,14 @@
+% decision-gate: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\node[pm/node,text width=1.7cm] (req) at (0.95,0) {Request};
+\node[pm/node,text width=2.0cm] (mod) at (4.0,0) {Model drafts a decision};
+\node[pm/key,text width=2.95cm,minimum height=1.5cm] (chk) at (7.65,0) {Proofmark gate\\[1pt]{\pmfc\fontseries{m}\selectfont rule in force, approved model, reviewer}};
+\node[pm/verified,text width=2.3cm] (rel) at (12.4,0.95) {\pmok\enspace Released with stamp};
+\node[pm/flagged,text width=2.3cm] (hold) at (12.4,-0.95) {\pmflag\enspace Held for a physician};
+\draw[pm/link] (req) -- (mod);
+\draw[pm/link] (mod) -- (chk);
+\draw[pm/link] (chk.east) -- node[pm/label,pos=0.45]{pass} (rel.west);
+\draw[pm/link] (chk.east) -- node[pm/label,pos=0.45]{fail} (hold.west);
+\draw[dsblue,line width=0.75pt] (chk.south) -- ++(0,-0.28);
+\node[font=\pmfc,text=dsblue,anchor=north,inner sep=1pt] at ([yshift=-0.3cm]chk.south) {time stamp fixed here};
+\end{tikzpicture}

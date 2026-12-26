@@ -1,0 +1,344 @@
+{
+ "edition": "1",
+ "pdf": {
+  "bytes": 1635397,
+  "file": "pdf/proofmark_book.pdf",
+  "pages": 330,
+  "parts": [
+   {
+    "first_page": "i",
+    "key": "",
+    "last_page": "6",
+    "pages": 20,
+    "title": "Front matter"
+   },
+   {
+    "first_page": "8",
+    "key": "1",
+    "last_page": "19",
+    "pages": 12,
+    "title": "Chapter 1. Twelve Businesses, Twelve Stamps"
+   },
+   {
+    "first_page": "20",
+    "key": "2",
+    "last_page": "30",
+    "pages": 11,
+    "title": "Chapter 2. Verification, AI and Why Now"
+   },
+   {
+    "first_page": "31",
+    "key": "3",
+    "last_page": "37",
+    "pages": 7,
+    "title": "Chapter 3. The Idea: A Stamp You Can Check"
+   },
+   {
+    "first_page": "39",
+    "key": "4",
+    "last_page": "49",
+    "pages": 11,
+    "title": "Chapter 4. Economics, Law and Argument in Lean"
+   },
+   {
+    "first_page": "50",
+    "key": "5",
+    "last_page": "72",
+    "pages": 23,
+    "title": "Chapter 5. Where Stamps Fit: Industries and Worked Examples"
+   },
+   {
+    "first_page": "73",
+    "key": "6",
+    "last_page": "96",
+    "pages": 24,
+    "title": "Chapter 6. Clinical Trials, from Protocol to Results"
+   },
+   {
+    "first_page": "98",
+    "key": "7",
+    "last_page": "103",
+    "pages": 6,
+    "title": "Chapter 7. AI Stamps for Business"
+   },
+   {
+    "first_page": "104",
+    "key": "8",
+    "last_page": "116",
+    "pages": 13,
+    "title": "Chapter 8. Stamps for Books, Pictures and Products"
+   },
+   {
+    "first_page": "117",
+    "key": "9",
+    "last_page": "125",
+    "pages": 9,
+    "title": "Chapter 9. Every Transaction, Every Object"
+   },
+   {
+    "first_page": "126",
+    "key": "10",
+    "last_page": "134",
+    "pages": 9,
+    "title": "Chapter 10. The Website and the Technology"
+   },
+   {
+    "first_page": "135",
+    "key": "11",
+    "last_page": "144",
+    "pages": 10,
+    "title": "Chapter 11. Company A: An Imagined Pilot and First Year"
+   },
+   {
+    "first_page": "146",
+    "key": "12",
+    "last_page": "154",
+    "pages": 9,
+    "title": "Chapter 12. Market and Competition"
+   },
+   {
+    "first_page": "155",
+    "key": "13",
+    "last_page": "165",
+    "pages": 11,
+    "title": "Chapter 13. The Business Plan"
+   },
+   {
+    "first_page": "166",
+    "key": "14",
+    "last_page": "170",
+    "pages": 5,
+    "title": "Chapter 14. Risks and Hard Questions"
+   },
+   {
+    "first_page": "171",
+    "key": "15",
+    "last_page": "175",
+    "pages": 5,
+    "title": "Chapter 15. The Next Decade"
+   },
+   {
+    "first_page": "176",
+    "key": "A",
+    "last_page": "213",
+    "pages": 38,
+    "title": "Appendix A. A Gallery of Examples"
+   },
+   {
+    "first_page": "214",
+    "key": "B",
+    "last_page": "231",
+    "pages": 18,
+    "title": "Appendix B. Lean: A Short Course"
+   },
+   {
+    "first_page": "232",
+    "key": "C",
+    "last_page": "253",
+    "pages": 22,
+    "title": "Appendix C. Evidence, Search and Errors"
+   },
+   {
+    "first_page": "254",
+    "key": "D",
+    "last_page": "264",
+    "pages": 11,
+    "title": "Appendix D. The Economics of Stamps"
+   },
+   {
+    "first_page": "265",
+    "key": "E",
+    "last_page": "284",
+    "pages": 20,
+    "title": "Appendix E. User's Guide and Reference"
+   },
+   {
+    "first_page": "285",
+    "key": "F",
+    "last_page": "292",
+    "pages": 8,
+    "title": "Appendix F. Lean Repositories and Sources to Encode"
+   },
+   {
+    "first_page": "293",
+    "key": "G",
+    "last_page": "299",
+    "pages": 7,
+    "title": "Appendix G. Templates, Interviews and Exercises"
+   },
+   {
+    "first_page": "300",
+    "key": "",
+    "last_page": "301",
+    "pages": 2,
+    "title": "Glossary"
+   },
+   {
+    "first_page": "302",
+    "key": "",
+    "last_page": "311",
+    "pages": 10,
+    "title": "Reading List and References"
+   },
+   {
+    "first_page": "312",
+    "key": "",
+    "last_page": "315",
+    "pages": 4,
+    "title": "Index of Examples"
+   },
+   {
+    "first_page": "316",
+    "key": "",
+    "last_page": "316",
+    "pages": 1,
+    "title": "About the Authors"
+   }
+  ],
+  "sha256": "d56e091cbbd43fd53fd6801649ae77238b49f4bec14baf20647ab712c0eeab21"
+ },
+ "results": {
+  "dose_increase_is_earned": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "2d23d58d50e0",
+   "label": "res:up_is_earned",
+   "number": "up_is_earned",
+   "page": "86",
+   "printed": "Theorem up_is_earned",
+   "verified_fingerprint": "2d23d58d50e0",
+   "verified_on": "2026-12-24"
+  },
+  "pass_through_fixes_margin": {
+   "environment": "leanresult",
+   "file": "source/prologue.tex",
+   "fingerprint": "c59ab225d73a",
+   "label": "res:passThrough_caps_margin",
+   "number": "passThrough_caps_margin",
+   "page": "4",
+   "printed": "Theorem passThrough_caps_margin",
+   "verified_fingerprint": "c59ab225d73a",
+   "verified_on": "2026-12-24"
+  },
+  "price_guarantee_blind_to_spread": {
+   "environment": "leanresult",
+   "file": "source/prologue.tex",
+   "fingerprint": "b3f9d85415fa",
+   "label": "res:guarantee_blind_to_spread",
+   "number": "guarantee_blind_to_spread",
+   "page": "3",
+   "printed": "Theorem guarantee_blind_to_spread",
+   "verified_fingerprint": "b3f9d85415fa",
+   "verified_on": "2026-12-24"
+  },
+  "protocol_schedule_conflict": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "67763621d2f3",
+   "label": "res:schedule_conflict",
+   "number": "schedule_conflict",
+   "page": "84",
+   "printed": "Theorem schedule_conflict",
+   "verified_fingerprint": "67763621d2f3",
+   "verified_on": "2026-12-24"
+  },
+  "protocol_schedule_repaired": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "67763621d2f3",
+   "label": "res:conflict_repaired",
+   "number": "conflict_repaired",
+   "page": "84",
+   "printed": "Theorem conflict_repaired",
+   "verified_fingerprint": "67763621d2f3",
+   "verified_on": "2026-12-24"
+  },
+  "recoding_faithful": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "9978ea99477c",
+   "label": "res:right_recoding",
+   "number": "right_recoding",
+   "page": "90",
+   "printed": "Theorem right_recoding",
+   "verified_fingerprint": "9978ea99477c",
+   "verified_on": "2026-12-24"
+  },
+  "recoding_subtract_one_swaps": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "9978ea99477c",
+   "label": "res:subtract_one_swaps",
+   "number": "subtract_one_swaps",
+   "page": "90",
+   "printed": "Theorem subtract_one_swaps",
+   "verified_fingerprint": "9978ea99477c",
+   "verified_on": "2026-12-24"
+  },
+  "reconciliation_missing_line": {
+   "environment": "leanresult",
+   "file": "source/x_reporting.tex",
+   "fingerprint": "333a75cfa209",
+   "label": "res:missing_line_fails",
+   "number": "missing_line_fails",
+   "page": "66",
+   "printed": "Theorem missing_line_fails",
+   "verified_fingerprint": "333a75cfa209",
+   "verified_on": "2026-12-24"
+  },
+  "reporting_one_clock_fails": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "50a9b6439e70",
+   "label": "res:procedure1_is_not_enough",
+   "number": "procedure1_is_not_enough",
+   "page": "89",
+   "printed": "Theorem procedure1_is_not_enough",
+   "verified_fingerprint": "50a9b6439e70",
+   "verified_on": "2026-12-24"
+  },
+  "reporting_two_limits_suffice": {
+   "environment": "leanresult",
+   "file": "source/x_trials.tex",
+   "fingerprint": "50a9b6439e70",
+   "label": "res:procedure2_is_enough",
+   "number": "procedure2_is_enough",
+   "page": "89",
+   "printed": "Theorem procedure2_is_enough",
+   "verified_fingerprint": "50a9b6439e70",
+   "verified_on": "2026-12-24"
+  },
+  "volume_price_claim_fails": {
+   "environment": "leanresult",
+   "file": "source/x_formalecon.tex",
+   "fingerprint": "1768cbd63e28",
+   "label": "res:claim_printed_fails",
+   "number": "claim_printed_fails",
+   "page": "41",
+   "printed": "Theorem claim_printed_fails",
+   "verified_fingerprint": "1768cbd63e28",
+   "verified_on": "2026-12-24"
+  },
+  "volume_price_claim_within_tier": {
+   "environment": "leanresult",
+   "file": "source/x_formalecon.tex",
+   "fingerprint": "1768cbd63e28",
+   "label": "res:claim_within_tier",
+   "number": "claim_within_tier",
+   "page": "41",
+   "printed": "Theorem claim_within_tier",
+   "verified_fingerprint": "1768cbd63e28",
+   "verified_on": "2026-12-24"
+  }
+ },
+ "updated": "2026-12-25",
+ "zenodo": {
+  "draft": {
+   "doi": "10.5281/zenodo.25646105",
+   "html": "https://zenodo.org/deposit/25646105",
+   "id": 25646105,
+   "reserved_on": "2026-12-25",
+   "version": "1.0.0"
+  }
+ }
+}

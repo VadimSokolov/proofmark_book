@@ -1,0 +1,50 @@
+% half title
+\thispagestyle{empty}
+\vspace*{1.55in}
+\noindent\pmmark{15pt}{dsblue}{pmcheck}\par\vspace{16pt}
+{\raggedright\color{pmink}\fontsize{29}{33}\pmdisp \BookTitle\par}
+\clearpage\thispagestyle{empty}\null\clearpage   % the title page is a right-hand page
+
+% title page
+\thispagestyle{empty}
+\vspace*{0.35in}
+{\raggedright\color{pmink}\fontsize{66}{70}\pmdisp\hspace*{-0.03em}\BookTitle\par}
+\vspace{12pt}
+{\raggedright\color{dsblue}\pmsf{m}\fontsize{19}{25}\selectfont \BookSubtitleA\\ \BookSubtitleB\par}
+\vspace{0.75in}
+\noindent\pmmark{0.92in}{pmring}{pmcheck}\par
+\vspace{0.75in}
+{\raggedright\color{pmink}\fontsize{12}{17.5}\selectfont\begin{minipage}{4.3in}\raggedright How machine checked proofs and Bayes ledgers can certify that the rules are followed in business, healthcare, property, education and the books we write\end{minipage}\par}
+\vfill
+{\raggedright\color{pmink}\pmsf{sb}\fontsize{14}{20}\selectfont \BookAuthorA\\ \BookAuthorB\par}
+\vspace{0.1in}
+\clearpage
+
+% dedication and copyright
+\thispagestyle{empty}
+\vspace*{0.9in}
+{\noindent\color{pmink}\fontsize{13}{18}\selectfont\itshape For everyone who has ever been asked to prove it.\par}
+\vspace*{\fill}
+{\raggedright\sffamily\fontsize{7.9}{11.3}\selectfont\color{pmink}\setlength{\parskip}{0pt}
+{\fontseries{sb}\selectfont \BookTitle: \BookSubtitle}\\[0.5em]
+Copyright \copyright\ 2026 Nick Polson and Vadim Sokolov.\\[0.5em]
+First edition, December 2026. Chicago, Illinois.\\[0.5em]
+\ifx\BookDOIline\empty\else\BookDOIline\\[0.5em]\fi
+License: this book is distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}: you may copy, share and adapt it for any purpose, provided you credit the authors. The Lean code printed in the book is released under the MIT License.\\[1em]
+Lean code in this book is written for explanation and design discussion. The book prints short snippets, and a line under a snippet says when it was shortened from a longer listing. The longer listings are not published.\\[1em]
+The theorems of the Prologue, the price tier example of Section~\ref{ch:formalecon}, the reporting examples of Section~\ref{sec:reporting}, the shipping examples of Section~\ref{sec:shipping} and five of the contract clauses of Appendix~\ref{ch:gallery_business}, sixteen theorems in all, were compiled by the authors with Lean 4.25.0 using the core library alone, with $\mathbb{Q}$ and $\mathbb{N}$ written for Lean's \texttt{Rat} and \texttt{Nat}. A separate check for this edition compiled the same files again, found no missing proof and no axiom beyond Lean's three standard ones, and confirmed that the printed code matches the files. Those files are not published either, so readers cannot repeat the whole check from this book. Two of the sixteen, \texttt{guarantee\_blind\_to\_spread} in the Prologue and \texttt{missing\_line\_fails} in Section~\ref{sec:reporting}, are printed in full, with every definition that they need. The notation $\mathbb{Q}$ needs one line of its own, typed first: \mbox{\texttt{notation "}$\mathbb{Q}$\texttt{" => Rat}}. For the other fourteen, whose proofs are not printed, readers have the authors' word that they were compiled, not a stamp.\\[1em]
+Seven more theorems, those of Chapter~\ref{ch:trials}, were compiled for this edition with Lean 4.25.0 and Lean 4.37.1, again with the core library alone, and rest on no axiom beyond the same three. They are printed in full, with every definition that they need. The same chapter prints one rule that Lean refuses, with the message of Lean 4.25.0. All other Lean code printed here is a sketch that has not been compiled against a particular Lean or Mathlib release, and readers should build and check it before relying on it.\\[1em]
+Statutory deadlines, thresholds and legal readings are illustrative and should be confirmed with counsel in the relevant jurisdiction. Market figures marked illustrative are planning estimates, not forecasts. Nothing in this book is legal, financial, audit or medical advice, and nothing in it is an offer of securities.\\[1em]
+The Proofmark of this book is a proposal. At the time of writing there is at most a prototype of it: no service is on sale, no stamp has been issued, and Company A and every customer, stamp and use of Proofmark shown are invented. The studies, inspections and accidents of Chapter~\ref{ch:trials} are real. The mark on the cover and on the title page is an ornament, not a stamp. Proofmark is a working name. Other companies use it, or names close to it, and neither the authors nor this book has any connection with them.\\[1em]
+Names of companies, products and open source projects belong to their owners and are used for identification only. Naming a person, company, university, public agency or project does not mean that they endorse this book. The views and the plan are the authors' own, not those of the universities where they work. Descriptions of public repositories and posts reflect what was publicly visible in late 2026.\\[1em]
+Typeset in XCharter, Inter, Playfair Display and Inconsolata with LaTeX.\par
+}
+\clearpage
+
+\thispagestyle{empty}
+\vspace*{2.2in}
+{\noindent\color{pmink}\fontsize{13}{18}\selectfont\itshape Beware of bugs in the above code;\\ I have only proved it correct, not tried it.\par}
+\vspace{7pt}
+{\noindent\color{pmink}\pmsf{m}\fontsize{9.5}{13}\selectfont Donald Knuth, 1977\par}
+\clearpage
+

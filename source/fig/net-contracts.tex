@@ -1,0 +1,15 @@
+% net-contracts: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[n/.style={pm/node,minimum width=2.45cm,minimum height=1.0cm},po/.style={pm/node,minimum width=1.95cm,minimum height=0.8cm}]
+\node[pm/key,minimum width=2.7cm,minimum height=1.05cm] (m) at (6.9,0) {Master\\ agreement 2022};
+\node[n] (a1) at (2.25,-1.7) {Amendment 1\\ net 45 days};
+\node[n,pm/leak] (a2) at (6.9,-1.7) {Amendment 2\\ volume tiers};
+\node[n,pm/leak] (ps) at (11.55,-1.7) {Price schedule\\ 2026};
+\node[po,pm/leak] (po) at (5.75,-3.2) {PO 5120};
+\foreach \n/\x/\t in {p1/1.1/PO 4411,p2/3.4/PO 4412,p4/8.05/PO 5131,p5/10.4/PO 6002,p6/12.7/PO 6017} \node[po] (\n) at (\x,-3.2) {\t};
+\draw[pm/link] (m) -- (a1); \draw[pm/link] (m) -- (a2); \draw[pm/link] (m) -- (ps);
+\draw[pm/link] (a1) -- (p1); \draw[pm/link] (a1) -- (p2); \draw[pm/leakflow] (a2) -- (po); \draw[pm/link] (a2) -- (p4); \draw[pm/link] (ps) -- (p5); \draw[pm/link] (ps) -- (p6);
+\draw[pm/leakflow,{Stealth[length=7pt,width=6.6pt]}-{Stealth[length=7pt,width=6.6pt]}] (a2) -- node[pm/label,below=3pt,text=pmorange,fill=none,text width=1.7cm]{tier price vs list price} (ps);
+\node[pm/leak,minimum width=2.45cm,minimum height=1.0cm] (inv) at (5.75,-4.65) {Invoice 88213\\ billed at list};
+\draw[pm/leakflow] (po) -- (inv);
+\pmillusnote{south east}{13.7,-5.15}
+\end{tikzpicture}

@@ -1,0 +1,135 @@
+\chapter{Market and Competition}\label{ch:tam}
+
+\begin{keybox}[In brief]
+Adjacent markets total tens of billions of dollars. A bottom up estimate gives a serviceable United States market of about \$3.5 billion and an illustrative base case of about \$41 million in revenue by 2030. Proof engines such as Harmonic prove mathematics and code; compliance platforms track controls. Formal checking of industry rules is already sold in finance and for AI outputs; we have not found a company that sells it for leases, invoices and care licensing with a public registry. The engines are suppliers more than~rivals.
+\end{keybox}
+
+Hospitals, health systems and post acute care providers together spend nearly \$39 billion a year on compliance administration, by a 2017 estimate of the American Hospital Association. That is the administrative cost of following written rules in one industry. The first two sections size the market three ways: top down from published estimates, bottom up from counts of customers and plausible prices, and as an obtainable share over five years. Published estimates for the same market can differ by a factor of two or three, because vendors define categories differently. Read the figures below as ranges. Every bottom up figure is illustrative; Appendix~\ref{app:market} gives the assumptions and a range for the serviceable market. The last three sections turn to the competitors.
+
+\section{How large is the market?}
+
+\subsection{Top down: adjacent markets}
+
+Proofmark does not fit an existing market category. It overlaps with five.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.4cm}>{\raggedright}p{3.0cm}X}
+\toprule
+\hd{Market} & \hd{Size} & \hd{Source and note} \\
+\midrule
+Governance, risk and compliance (GRC) software, worldwide & \$21.0B (2025), \$23.3B (2026) & Mordor Intelligence. Verdantix uses a narrower definition and estimates \$6.5B in 2025, rising to \$10.9B by 2031. \\
+Regulatory technology, worldwide & \$24.3B (2025) & Grand View Research, forecast \$112B by 2033. Financial institutions have been the primary adopters. \\
+Healthcare compliance software, worldwide & \$3.6B (2025), \$4.0B (2026) & Grand View Research; other firms estimate \$2.0B to \$3.9B. Hospitals hold half (Grand View) to two thirds (Mordor). \\
+Digital credential management, worldwide & \$1.8B (2026) & Mordor Intelligence; education about a third. \\
+US title insurance premiums & \$18.5B (2025) & American Land Title Association. Agents, who typically do the search and examination, retained about 70 percent of premium in 2005 (US Government Accountability Office). \\
+\midrule
+Cost of federal regulation, US & \$3.08T (2022) & Crain and Crain for the National Association of Manufacturers; the Economic Policy Institute has disputed the method of the authors' earlier estimate. A disputed estimate of the problem, not a software market. \\
+Hospital and post acute administrative compliance cost, US & \$39B per year (2017) & American Hospital Association; about \$7.6M per average community hospital. \\
+\bottomrule
+\end{tabularx}
+\caption{Adjacent markets. Figures are from published sources; definitions overlap.}\label{tab:adjacent}
+\end{table}
+
+Adding the first five rows of Table~\ref{tab:adjacent} gives about \$69 billion, but the categories overlap (healthcare compliance software is partly inside GRC software, for example) and title premiums are not a software market. As a planning assumption, not a calculation, we take the total addressable market for verified compliance software worldwide, the share of these markets that could in principle be delivered as stamps, to be at most about \$50 billion today, growing at 10 to 20 percent a year.
+
+The more telling number is the cost of compliance in the last row of Table~\ref{tab:adjacent}. If verification software captured just 5 percent of that \$39 billion, the result would be a \$2 billion market among these providers alone, half the size of today's entire worldwide healthcare compliance software market.
+
+\subsection{Bottom up: the US serviceable market}
+
+The serviceable market is what Proofmark could sell in the United States by about 2030 with the verticals described in Section~\ref{ch:verticals}, except finance. It is computed as the number of buyers times a plausible annual price, with two exceptions: title and lien stamps are taken as a share of premiums, and for health plans and education the total itself is an assumption.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.0cm}>{\raggedright}X>{\raggedright}p{2.3cm}r}
+\toprule
+\hd{Segment} & \hd{Buyers} & \hd{Annual price} & \hd{Market} \\
+\midrule
+Senior living communities & 46,100 (31,400 residential care plus 14,700 nursing facilities) & \$9,600 per community & \$443M \\
+Procurement and contracts & 50,000 US organizations with negotiated supply contracts (assumed) & \$20,000 per organization & \$1,000M \\
+Property managers & 20M professionally managed rental units (assumed) & \$30 per unit & \$600M \\
+Title and lien stamps & 3 percent of title premiums & per transaction & \$555M \\
+Hospitals & about 6,000 US hospitals & \$76,000 per hospital & \$456M \\
+Health plans, prior authorization & plans and large provider groups & assumption & \$150M \\
+Education credentials & course providers and certifiers & \$1 to \$5 per credential & \$300M \\
+\midrule
+Total US serviceable market & & & \$3.5B \\
+\bottomrule
+\end{tabularx}
+\caption{Illustrative bottom up estimate of the US serviceable market.}
+\end{table}
+
+\subsubsection{How the prices were chosen}
+\begin{itemize}
+\item Senior living: \$800 per community per month, which we assume is below the cost of one day of a compliance consultant, for the full senior living bundle.
+\pmkeep\item Procurement: \$20,000 per organization per year, close to Vanta's implied average of about \$19,000 to \$20,000 per customer in 2026, a useful benchmark for what mid sized organizations pay for continuous compliance software.
+\item Property: \$2.50 per unit per month, small compared to the penalty for a single deposit violation, although for the 800 unit landlord of Section~\ref{ch:roi} the yearly fee is more than the penalties avoided.
+\item Title and lien: 3 percent of premiums, a modest share of the search and examination cost.
+\pmkeep\item Hospitals: 1 percent of the American Hospital Association's \$7.6 million average compliance cost.
+\end{itemize}
+
+\subsubsection{What the estimate leaves out}
+The estimate excludes employer health plan contracts of the kind described in the Prologue, which may prove one of the largest segments of all, as well as finance, insurance policy checks, government contracting, AI agent guardrails and all international markets. Each could be large. It also assumes the prices above; if stamps become required by insurers or accepted by regulators, willingness to pay would rise.
+
+\section{Five years of revenue}\label{sec:fiveyears}
+
+\subsection{Obtainable market: a five year view}
+
+The obtainable market is what Proofmark could realistically win. The base case assumes that a supplier like Company A becomes a channel partner in 2028, the property module launches in Chicago in 2027 and reaches several large Midwest property managers by 2029, and healthcare starts with a handful of Illinois hospitals in 2029.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrrrr}
+\toprule
+\hd{Segment, 2030} & \hd{Units} & \hd{Price} & \hd{Revenue} & \hd{Share of market} \\
+\midrule
+Senior living via one supplier & 3,000 communities & \$6,000 & \$18.0M & 4.1\% \\
+Procurement & 300 organizations & \$20,000 & \$6.0M & 0.6\% \\
+Property managers & 300,000 units & \$30 & \$9.0M & 1.5\% \\
+Title and lien stamps & 40,000 transactions & \$100 & \$4.0M & 0.7\% \\
+Hospitals & 40 hospitals & \$76,000 & \$3.0M & 0.7\% \\
+Education & 300,000 credentials & \$3 & \$0.9M & 0.3\% \\
+\midrule
+Total, base case & & & \$40.9M & 1.2\% \\
+\bottomrule
+\end{tabular*}\end{adjustbox}
+\caption{Illustrative obtainable revenue in 2030, base case. The senior living row uses the channel price of \$500 a month, not the direct price of \$800, and is before the channel partner's share, which is not yet set. Health plans, in the serviceable market above, are left out.}
+\end{table}
+
+Under a low case, 2030 revenue is about \$22 million, for example if the channel reaches about 350 communities instead of 3,000 and no hospital buys. Under a high case it is about \$72 million, for example if the channel reaches 6,000 communities and insurers pay for stamps on another 450,000 rental units.
+
+\subsection{Revenue path}
+
+\begin{figure}[h]
+\centering
+\input{fig/arr-scenarios}
+\caption{Illustrative annual recurring revenue by scenario.}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrrrrr}
+\toprule
+\hd{Base case} & \hd{2027} & \hd{2028} & \hd{2029} & \hd{2030} & \hd{2031} \\
+\midrule
+Paying customers & 4 & 25 & 120 & 450 & 900 \\
+Active stamps (thousands) & 1 & 20 & 150 & 600 & 1,500 \\
+Annual recurring revenue (\$M) & 0.6 & 3.5 & 12 & 41 & 70 \\
+Gross margin & 55\% & 65\% & 72\% & 78\% & 80\% \\
+Employees, founders included & 4 & 14 & 30 & 70 & 120 \\
+\bottomrule
+\end{tabular*}
+\caption{Illustrative base case operating path. The Company A channel counts as one customer. The figure for 2027 is mostly pilot fees, which do not recur. The recurring revenue for 2030 includes about \$5 million in fees per transaction and per credential.}
+\end{table}
+
+\subsection{How the market could be bigger}
+
+Five developments could make the opportunity much larger: regulators accept stamps as evidence, insurers price on them, AI agents need proof that each action stayed within policy, models draft healthcare's routine decisions, and objects and transactions carry certificates. Chapter~\ref{ch:decade} takes them up.
+
+\subsection{Benchmarks from comparable companies}
+
+Vanta is the closest business model comparison. It is best known for SOC 2, sold continuous monitoring rather than one time audits, and expanded into adjacent modules. It passed \$300 million in annual recurring revenue in April 2026 and reported \$400 million and more than 20,000 customers in December 2026, and was valued at \$4.15 billion in July 2025. Drata passed \$100 million by February 2025 and an estimated \$160 million by January 2026 (Sacra). AuditBoard agreed in May 2024 to be acquired by Hg for more than \$3 billion, about 15 times the \$200 million in annual recurring revenue it had announced for late 2023. Proofmark has no revenue yet, and these companies' results say nothing about its own, but they show that a company selling compliance software by subscription can become large.

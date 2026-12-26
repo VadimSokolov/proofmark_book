@@ -1,0 +1,81 @@
+\chapter{Verification, AI and Why Now}\label{ch:verify}
+
+\begin{keybox}[In brief]
+Mathematics has always had stamps you can open. The history of proof checking, from Euclid to Lean, solved the problems a business stamp faces today: hidden assumptions, inconsistent rules, and whom to trust. A proof settles whether a rule holds, not whether the rule says what was meant. AI now writes Lean well enough that one expert, working with AI agents, built a verified library in about two months. With law being formalized in public and compliance costs high, the window for verified business rules is open.
+\end{keybox}
+
+\section{Three ways to trust a claim}
+
+There are only three ways to come to believe a claim made by someone else. You can trust the person who made it. You can check the evidence yourself. Or you can trust a procedure that checked it for you.
+
+Most of economic life runs on the first and third. You trust your bank's statement because you trust the bank, and you trust the bank because an auditor, a regulator and a deposit insurer have checked it according to procedures you have never read. You trust that the elevator is safe because an inspector signed a certificate taped inside it. You trust a diploma because you trust the university that granted it. In each case a chain of checks has been compressed into a symbol: a signature, a seal, a certificate, a stamp.
+
+The second way, checking the evidence yourself, is usually too expensive. Nobody audits their own bank. But there is one domain where checking for yourself has always been possible in principle: mathematics. A proof is a piece of evidence designed so that anyone, given enough patience, can check every step without trusting the author. Its stamps can be opened.
+
+This book is about extending that property, the ability to open the stamp and check it, from mathematics to the ordinary rules of business. Each stage in the history of checkable proof solved a problem that a business stamp faces today.
+
+\section{A short history of checking}
+
+\subsection{Euclid and the idea of a proof}
+
+Euclid's \emph{Elements}, written around 300 BCE, organized Greek geometry into definitions, postulates and propositions, each proposition proved from the ones before. The innovation was not any particular theorem but the structure: a small set of starting assumptions, explicit rules of inference, and a chain of steps that a reader could follow one at a time. A student in Alexandria and a student in Chicago two thousand years later could check the same proof and reach the same conclusion.
+
+Euclid also illustrates the first danger of verification: hidden assumptions. His proofs rely on facts about betweenness and continuity that he never stated, for instance that two circles drawn in a certain way must intersect. It took David Hilbert's \emph{Foundations of Geometry} of 1899 and its later editions to state them all. A proof can be valid step by step and still rest on assumptions nobody wrote down. In Lean the corresponding danger is an axiom slipped in without notice, and Appendix~\ref{ch:trust} explains how to catch it.
+
+\subsection{Leibniz and the dream of calculation}
+
+In the 1670s Gottfried Wilhelm Leibniz imagined a universal formal language, a \emph{characteristica universalis}, in which every argument could be written, together with a calculus of reasoning, a \emph{calculus ratiocinator}, that would decide disputes mechanically. ``If controversies were to arise,'' he wrote, ``there would be no more need of disputation between two philosophers than between two calculators. For it would suffice for them to take their pencils in their hands and to sit down at the abacus, and say to each other \ldots\ let us calculate.''
+
+Leibniz was thinking of philosophy and law as much as mathematics. He had trained as a lawyer and wrote on legal reform. His dream of settling disputes by calculation is the direct ancestor of every Lean formalization of a statute posted on X in 2026, and of one man's attempt to formalize an argument with his wife (Section~\ref{ch:arguments}). The dream was premature by three centuries, but it was not wrong. What it lacked was a formal language precise enough, a machine fast enough and, as it turned out, an AI patient enough to do the translation.
+
+\subsection{Frege, Russell and the formal language}
+
+Gottlob Frege's \emph{Begriffsschrift} of 1879 provided the formal language. For the first time, logical reasoning could be written in a notation where every inference followed explicit rules. Frege then tried to derive arithmetic from logic alone. In 1902, just as the second volume of his work went to press, Bertrand Russell wrote to him pointing out a contradiction: the set of all sets that do not contain themselves both does and does not contain itself. Frege's system was inconsistent.
+
+Russell's paradox is the second danger of verification: a system of rules can contain a contradiction, and from a contradiction anything follows. A proof checker built on an inconsistent foundation will happily certify false statements. Russell and Alfred North Whitehead responded with the theory of types in \emph{Principia Mathematica}, which prevents the paradox by sorting objects into levels so that a set can never contain itself. Lean is built on a descendant of that idea, a dependent type theory. That theory, as formalized for Lean 3, has been proved consistent on the assumption that a stronger form of standard set theory is consistent (Appendix~\ref{app:types}).
+
+\subsection{G\"odel, Turing and the limits}
+
+In 1931 Kurt G\"odel showed that any consistent formal system strong enough to express arithmetic, and whose axioms can be listed by a mechanical procedure, leaves some true statements of arithmetic unproved. In 1936 Alan Turing showed that no mechanical procedure can decide, for every program, whether it halts. These results ended the hope that a machine could decide all of mathematics. They did not end the hope that a machine could check proofs. Checking is easy even when finding is hard. Given a proposed proof with every step spelled out, a machine can check it by following fixed rules, usually with far less work than it took to find. The difficulty is all in finding the proof.
+
+This distinction, between finding and checking, is the economic foundation of Proofmark. Finding the right rule and the right proof may be hard, and may need AI, lawyers and domain experts. Checking a stamp is usually much cheaper, and can be done by anyone who has the records. When a proof is expensive to find and cheap to check, a buyer can check it and need not trust the producer for it. What the rule means and whether the records are true are other questions; Section~\ref{sec:proofdoes} comes to them.
+
+Turing, incidentally, also invented the unit of evidence used in the Bayes ledger. At Bletchley Park he and I. J. Good measured the weight of evidence in bans and decibans while breaking the Enigma cipher. Appendix~\ref{ch:bayes} explains the unit.
+
+\subsection{The small kernel and the great formalizations}
+
+One of the first computer systems designed to check mathematical proofs was Automath, developed by Nicolaas Govert de Bruijn in the Netherlands from 1967. De Bruijn made a design decision that most modern proof assistants follow. The part of the system that must be trusted, the checker, should be small enough that a human can read it and convince themselves it is correct. Everything else, including the clever automation that helps find proofs, can be as large and as buggy as it likes, because its output is passed through the small checker before it is accepted. This is now called the de Bruijn criterion.
+
+The de Bruijn criterion is why a Lean proof found by an AI system deserves trust even though the AI system itself is a vast neural network nobody fully understands. The AI proposes; the kernel disposes. Proofmark's architecture follows the same pattern: Claude, or a proof engine such as Aristotle or AxiomProver (Section~\ref{ch:ai}), may draft rules and proofs, but no proof becomes part of a stamp until the Lean kernel has accepted it and a separate checker has replayed it (Appendix~\ref{ch:trust}).
+
+Through the 1970s and 1980s, systems such as Mizar in Poland and later HOL, Isabelle and Coq (now called Rocq) grew libraries of formalized mathematics. Three landmark projects showed what they could do.
+
+\begin{itemize}
+\item In 2005 Georges Gonthier and Benjamin Werner completed a formal proof in Coq of the Four Color Theorem, whose original 1976 proof by Appel and Haken relied on a computer check that many mathematicians distrusted. The formal proof replaced trust in an ad hoc program with trust in a small kernel.
+\pmkeep\item In 2012 Gonthier's team completed the Feit Thompson odd order theorem, a 255 page proof in group theory, after six years of work.
+\pmkeep\item In 2014 Thomas Hales's Flyspeck project completed a formal proof of the Kepler conjecture on the densest packing of spheres. Hales started the project after the referees of his 1998 proof reported that they were ``99 percent certain'' it was correct but could not check all of it. Formal verification turned 99 percent into certainty about the stated theorem.
+\end{itemize}
+
+Each of these projects took years of expert effort. That cost is the reason formal verification stayed in a small corner of mathematics and computer science for so long. 
+
+\subsection{Lean, from mathematics to software}
+
+Leonardo de Moura began Lean at Microsoft Research in 2013. Lean 4, a complete reimplementation whose first official release came in 2023, is both a proof assistant and an efficient general purpose programming language, written largely in itself. The community library Mathlib, built by hundreds of contributors, now covers most of an undergraduate mathematics curriculum and large parts of research mathematics. In 2023 the Lean Focused Research Organization was founded as a nonprofit to steward the language.
+
+Several events made Lean the center of the field. In December 2020 Peter Scholze challenged the community to verify a central theorem of his condensed mathematics, and the Liquid Tensor Experiment completed it in about eighteen months. In 2023 Terence Tao led a formalization of the polynomial Freiman Ruzsa conjecture within weeks of its proof. In 2024 Google DeepMind's AlphaProof solved problems from the International Mathematical Olympiad with proofs in Lean. By 2026 Lean was widely used by AI laboratories working on mathematical reasoning, and, as Section~\ref{ch:ai} describes, one of them released formalizations by the thousand.
+
+Verification did not stay in mathematics. In software, the CompCert C compiler was formally verified in Coq by Xavier Leroy's team, and a famous study by John Regehr's group, which tested compilers with randomly generated programs, found bugs in every compiler it tested, CompCert included, but in CompCert none of the optimizer bugs it found in all the others. The seL4 operating system kernel was formally verified in Isabelle. Amazon Web Services uses formal methods, and its Cedar authorization language has its semantics modeled, and its validator proved sound, in Lean. In 2026 a verified compression library, a verified Ethereum smart contract compiler and verified cryptographic code were all built in Lean, the first two with AI assistance.
+
+The lesson of software verification is that formal proof is worth its cost where errors are expensive and the specification is clear. Compilers, operating system kernels, cryptography and access control all fit. So, we will argue, do deposit returns, invoice checks, training deadlines and prior authorization timelines.
+
+\section{What a proof does and does not tell you}\label{sec:proofdoes}
+
+A Lean proof certifies that a stated proposition follows from the definitions and axioms in force. It certifies nothing about whether the proposition says what you meant. If we define the deposit deadline as 45 days from the end of the lease, when the ordinance says 45 days from the date the tenant vacates, Lean will prove our rule perfectly and our rule will be wrong. How well the formal statement matches the intended meaning is called statement fidelity, and a gap between the two is the central risk of everything in this book. Appendix~\ref{ch:errors} treats it as a statistical problem.
+
+A Lean proof also certifies nothing about whether the data it was run on are true. If a training log has been backfilled, a proof that every worker completed training on time is a proof about the log, not about the workers. This gap, between records and reality, is handled by the Bayes ledger of Appendix~\ref{ch:bayes}.
+
+What a Lean proof does certify, it certifies to a standard that testing and human review do not reach. There is no ``99 percent certain'' here. Given the definitions, the axioms and a kernel that works correctly, the proposition holds, and anyone can check it.
+
+\subsection{The stamp, reconsidered}
+
+Return to the three ways of trusting a claim. A traditional stamp asks you to trust its issuer. A Proofmark stamp asks you to trust three things instead, each open to inspection: the Lean kernel for the logic, the named expert for the meaning of the rule, and the ledger for the data. Chapter~\ref{ch:idea} defines the stamp. The rest of this chapter explains why it can be built now.

@@ -1,0 +1,153 @@
+\section{Healthcare decisions made by models}\label{sec:healthmodels}
+
+Within a few years many routine decisions in healthcare may be drafted by models. A model will read the prior authorization request, flag the chest film, suggest the dose, assign the billing code and write the visit note. Each decision affects a patient and moves money, and each may later be questioned by a patient, a physician, a payer, a regulator or a court. The question is always the same: what did the system know, what rule was it following, and when?
+
+A model cannot answer that after the fact. Models are updated and guidelines revised, and a decision that was correct under Tuesday's rule may be wrong under Friday's. What is needed is a small record made at the moment of the decision, which cannot be altered unseen and which anyone given the records can check: a decision stamp. In the terms of Section~\ref{sec:parcel}, it is the scan made before the parcel leaves. It has two parts: a verification stamp, which says the decision satisfied the stated rules, and a time stamp, which fixes the moment and the versions of everything involved.
+
+\pmroom{150pt}
+\subsection{The decision stamp}
+
+The record holds an identifier for the decision, the time, the model and its version, fingerprints of the input and the output, the rule set applied, the checks passed, the human reviewer if there was one, and a link to the stamp before it.
+
+\leanref{12}
+
+Three properties do most of the work.
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{The model was approved at that time.} The hospital or plan keeps a registry of model versions approved for each use, with dates. The stamp proves the version that made this decision was on the list at that moment.
+\pmkeep\item \textbf{The rule was the one in force.} Clinical guidelines, coverage policies and drug labels are versioned. The stamp proves the decision was checked against the version that applied to it, not the one in effect when it is reviewed. That is the version in effect when the decision was made, unless the rule names another date, such as the date of the request.
+\pmkeep\item \textbf{The stamp came first.} The stamp is issued before the decision takes effect: before the denial letter is sent, before the order is released. A stamp written afterwards is a report. A stamp written before is a gate.
+\end{itemize}
+
+Each stamp also carries the fingerprint, or hash, of the one before it. This chain gives a fourth property: once its latest stamp has been lodged with an outsider, nobody, the issuer included, can insert, remove, change or reorder the decisions before it unseen. In the design, Proofmark anchors the head of each customer's chain daily with an independent time stamping service. Within the day, the order and the minute still rest on the clock that wrote them, so that clock should not be the customer's own.
+
+\runin{Ten healthcare decisions and their stamps.}Each example gives the decision, the rules a stamp would check, a typical finding and the text of a stamp, in most cases a summary of many decision stamps. All patients, requests, counts and dates are invented, as are the stamps. Clinical thresholds are placeholders to be set by the institution's clinicians.
+
+\subsubsection*{1. Prior authorization by an AI reviewer}\label{ex:hm:0}
+\emph{Decision.} A model reviews a request for an imaging study and recommends approval or denial.
+
+\emph{Rules.} The model may approve on its own. A denial must be reviewed by a licensed clinician of the relevant specialty before it is issued; the decision must fall inside the regulatory deadline; the reason must cite a criterion in the plan's published policy; the policy version must be the one in force on the date of the request.
+
+\leanref{13}
+
+\emph{Finding.} ``Request PA-55102: denied 02:14; reviewer field empty; letter sent 02:15.''
+
+\emph{Stamp.} ``Every denial this month was reviewed by a licensed clinician of the relevant specialty before issue, cites a published criterion and met the deadline. Model version 4.2, approved 3 March.''
+
+\subsubsection*{2. Sepsis alert}\label{ex:hm:1}
+\emph{Decision.} A model watching vital signs and laboratory results raises an alert.
+
+\emph{Rules.} The alert must be raised within a set time of the score crossing its threshold; the inputs used must be the latest charted values; an acknowledgment by a nurse or physician must follow within a set time; suppressed alerts must carry a reason.
+
+\emph{Finding.} ``Patient 3381: score crossed threshold 14:02 on a lactate charted 13:40; alert 14:03; acknowledged 15:11. Acknowledgment outside the 30 minute rule.''
+
+\emph{Stamp.} ``In November, 412 of 418 alerts were acknowledged within 30 minutes; six exceptions are listed with reasons.'' The time stamps matter most here: in a later review of a death, the order of lactate, alert and antibiotic can decide the case.
+
+\subsubsection*{3. Radiology triage}\label{ex:hm:2}
+\emph{Decision.} A model reorders the reading queue so that studies it believes show a bleed or a clot are read first.
+
+\emph{Rules.} The model may move a study up, never down past its original service level; every study is still read by a radiologist; the model's version is one cleared for that modality, body part and scanner type; a study the model could not process stays in its original position and is flagged.
+
+\leanref{14}
+
+\emph{Finding.} ``Study 77120: head CT from a scanner model not in the cleared list; triaged anyway.''
+
+\emph{Stamp.} ``No study this quarter was read later than its original service level because of triage. All triaged studies came from cleared scanner types.''
+
+\subsubsection*{4. Weight based dosing}\label{ex:hm:3}
+\emph{Decision.} A system proposes a dose for a child from weight and indication.
+
+\emph{Rules.} The weight used was charted within a set number of days; the dose per kilogram lies inside the institution's range for that drug and indication; the total does not exceed the adult maximum, which replaces the range for a child heavy enough to reach it; units are consistent; the weight agrees with the previous charted weight and with a plausible range for the child's age.
+
+\leanref{15}
+
+\emph{Finding.} ``Order 9120: weight entered in pounds and read as kilograms; charted weight 2.2 times the previous one. Blocked before release.''
+
+\emph{Stamp.} ``All 6,204 pediatric orders this month were inside the dosing table in force, version 2026.4, using a weight less than 30 days old.''
+
+\subsubsection*{5. Coding and billing}\label{ex:hm:4}
+\emph{Decision.} A model assigns diagnosis and procedure codes to a hospital stay.
+
+\emph{Rules.} Every code is supported by a cited passage in the record; code pairs that the payer's edits forbid do not appear together; the principal diagnosis satisfies the sequencing rules; the code set version matches the date of discharge.
+
+\emph{Finding.} ``Encounter 44871: complication code with no supporting passage; payment difference \$4,310.''
+
+\emph{Stamp.} ``Each of 2,918 coded stays has a cited source for every code and passes the payer's edits for its discharge date.'' Payers and hospitals argue about this. A stamp both sides can replay shortens the argument.
+
+\subsubsection*{6. Step therapy and formulary rules}\label{ex:hm:5}
+\emph{Decision.} A plan's system decides whether a patient must try a cheaper drug first.
+
+\emph{Rules.} A patient already stable on the drug is exempt; a documented failure or contraindication satisfies the step; the look back period is the one stated in the policy; where state law binds the plan, its exemption rules are applied (state step therapy laws generally reach insured plans, not self insured employer plans).
+
+\emph{Finding.} ``Member 20931: step required although the pharmacy history shows 14 months on the requested drug.''
+
+\emph{Stamp.} ``No member with six or more months of continuous therapy was subjected to step therapy this quarter.''
+
+\subsubsection*{7. The visit note written by a scribe model}\label{ex:hm:6}
+\emph{Decision.} A model listens to the visit and drafts the note.
+
+\emph{Rules.} Every medication, dose and allergy in the note appears in the transcript or the chart; nothing in the assessment contradicts a structured field; the clinician signed after the final draft, not before; the audio was deleted on schedule.
+
+\emph{Finding.} ``Note 18-3321: lists a drug allergy found in neither the transcript nor the chart.''
+
+\emph{Stamp.} ``Grounded: all 37 clinical facts in this note trace to the transcript or the chart. Signed by the clinician 16:42, after the final draft of 16:40.'' This is the grounding stamp of Chapter~\ref{ch:aistamps} applied where an invented fact can hurt someone.
+
+\subsubsection*{8. Risk adjustment}\label{ex:hm:7}
+\emph{Decision.} A model proposes diagnoses that raise a plan's payment from the government.
+
+\emph{Rules.} Each diagnosis is supported by a face to face encounter in the data collection year (for Medicare Advantage, the calendar year before the payment year); the encounter was with an eligible provider type; the diagnosis is documented as assessed or treated, not merely listed.
+
+\emph{Finding.} ``Member 7714: diagnosis proposed from a problem list entry last addressed three years ago.''
+
+\emph{Stamp.} ``Every diagnosis submitted for 2026 dates of service cites a qualifying encounter in that year.'' This is an area of active enforcement, and the stamp would help the plan as much as the government.
+
+\subsubsection*{9. Discharge readiness}\label{ex:hm:8}
+\emph{Decision.} A model predicts that a patient can go home today.
+
+\emph{Rules.} The prediction is advice only; a named clinician made the decision; required items are complete (medication reconciliation, follow up appointment, teaching); the model's stated accuracy for this patient group was above the institution's floor at its last review.
+
+\emph{Finding.} ``Ward 6 in October: 9 discharges with no follow up appointment recorded.''
+
+\emph{Stamp.} ``All discharges this month had a clinician decision time stamped after the checklist was complete.''
+
+\subsubsection*{10. Clinical trial matching}\label{ex:hm:9}
+\emph{Decision.} A model screens patients against a trial's inclusion and exclusion criteria.
+
+\emph{Rules.} The criteria applied are the current protocol amendment; each criterion marked met cites the data that meet it; values have not expired (a laboratory result within 14 days, for instance); consent came before any test done only for screening; a person confirmed eligibility before enrollment.
+
+\emph{Finding.} ``Candidate 0412: creatinine clearance met on a value 23 days old; window is 14.''
+
+\emph{Stamp.} ``All 61 enrolled participants met every criterion of Amendment 5 on data inside its window.''
+
+Chapter~\ref{ch:trials} follows a trial from its protocol to its results.
+
+\pmroom{120pt}
+\subsection{Why the time stamp matters as much as the proof}
+
+\begin{keybox}[Four questions a time stamp answers]
+Which version of the model made this decision? Which version of the guideline or policy did it apply? Did the human review happen before or after the action? Has the record been changed since?
+\end{keybox}
+
+Consider a coverage denial reviewed eighteen months later. By then the plan has replaced its model twice and revised the policy once. Without a stamp, the plan can only describe its current process. With one, it can show the exact inputs, the model version and its approval, the policy text in force and the reviewer's signoff, all recorded at the time and anchored that day, in a form the patient's lawyer can replay once given the records.
+
+The same record protects clinicians. A physician who overrides a model, or follows it, has a time stamped account of what the model said and what was known. It protects the model's maker, who can show that a failure occurred under a version or a use it had not approved. And it would give regulators a way to audit a million automated decisions by checking a million small proofs, not by sampling a few hundred charts.
+
+\pmroom{282pt}
+\subsection{What it takes to deploy}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{3.00cm}>{\raggedright\arraybackslash}p{10.31cm}}
+\toprule
+\hd{Component} & \hd{What the organization does} \\
+\midrule
+Model registry & List each model, version, approved use and dates. Some organizations already keep this for an AI governance committee. \\
+Rule library & Encode the deterministic part of each policy or guideline in Lean, with a clinician's signoff (a licensed lawyer's for any rule taken from law) and an assumption record. \\
+Gate & Call the checker before the decision is released. On failure, hold the decision and route it to a person. \\
+Chain and anchor & Write each stamp to an append only log; anchor the log daily with an outside time stamping service. \\
+Review & Publish monthly counts: decisions, failures, overrides, time to human review. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nothing here asks Lean to judge medicine. Whether a scan shows a bleed is the model's and the radiologist's business. The stamp covers what can be made exact: who and what decided, under which rule, in what order, and whether the stated conditions held. That is what patients, payers and courts will ask for first.

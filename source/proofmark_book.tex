@@ -1,0 +1,86 @@
+\documentclass[11pt,openany]{book}
+\usepackage{proofmark_style}
+\usepackage[hidelinks,pdftitle={\BookTitle: \BookSubtitleA\ \BookSubtitleB},pdfauthor={\BookAuthorA\ and \BookAuthorB}]{hyperref}
+\input{bookmeta}  % the DOI of the copyright page
+
+\CodeInPrintfalse  % the longer listings are not published
+\InkBlack         % black ink: true greyscale interior; without this line the interior is in colour
+\begin{document}
+\frontmatter
+\input{front}
+\tableofcontents
+\input{preface}
+
+% a blank page before the Prologue carries no folio
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+\mainmatter
+\input{prologue}
+\part{The Idea}
+\input{x_atwork}
+\input{n01_verify}
+\input{M02}
+\input{M07}
+
+\part{Rules in Practice}
+\input{x_formalecon}
+\input{M04}
+\input{M05}
+\input{x_decisions}
+\input{wp_ch04_examples}
+\input{x_trials}
+
+\part{Proofmark at Work}
+\input{n15_aistamps}
+\input{M09}
+\input{x_childbook}
+\input{x_chain}
+\input{M10}
+\input{M11}
+
+\part{The Business}
+\input{wp_ch07_tam}
+\input{wp_ch08_competition}
+\input{M14}
+\input{gx7}
+\input{wp_ch12_timeline}
+\input{M16}
+\input{n27_decade}
+
+\appendix
+% the contents list shows the titles of the appendices, not their sections
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\input{M21}
+\input{M22}
+\input{M23}
+\input{n02_afternoon}
+\input{n03_trust}
+\input{n_patterns}
+\input{m_a_types}
+\input{wp_ch05_bayes}
+\input{m_b_probability}
+\input{m_c_pooling}
+\input{n12_search}
+\input{m_d_search}
+\input{n13_errors}
+\input{m_e_errors}
+\input{m_f_value}
+\input{x_econ}
+\input{m_g_market}
+\input{M18}
+\input{M19}
+\input{M20}
+\input{m_i_api}
+\input{wp_ch03_landscape}
+\input{m_k_templates}
+\input{wp_app_b}
+\input{m_j_exercises}
+\backmatter
+\input{wp_app_a}
+\input{wp_app_refs}
+\input{exindex}
+\input{about}
+
+\clearpage
+% keep the number of output pages even for print
+\ifodd\ReadonlyShipoutCounter\null\thispagestyle{empty}\clearpage\fi
+\end{document}

@@ -1,0 +1,14 @@
+% detention: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[x=0.885cm,y=1cm]
+\fill[dslight] (0,0) rectangle (7,0.72);
+\fill[dsorange] (7,0) rectangle (12,0.72);
+\fill[pmclosed] (12,0) rectangle (15,0.72);
+\draw[dsblue!80,line width=0.75pt] (0,0) rectangle (7,0.72); \draw[pmgrey,line width=0.75pt] (12,0) rectangle (15,0.72);
+\node[font=\pmfb,text=pmink] at (3.5,0.36) {free time};
+\node[font=\pmfb\fontseries{sb}\selectfont,text=white] at (9.5,0.36) {chargeable};
+\node[font=\pmfb,text=pmink] at (13.5,0.36) {depot closed};
+\foreach \x in {0,...,15} \draw[pmgrey!60,line width=0.75pt] (\x,0) -- (\x,-0.09);
+\foreach \x in {0,7,12,15} {\draw[pmgrey,line width=0.75pt] (\x,0) -- (\x,-0.16); \node[font=\pmfb,below] at (\x,-0.14) {\x};}
+\foreach \x/\a/\t in {0/south west/{gate out\\day 0},12/south/{return\\attempt},15/south east/{returned\\day 15}} \node[anchor=\a,font=\pmfb,align=center,inner sep=0pt] at (\x,0.86) {\t};
+\node[font=\pmfc,text=pmgrey,below] at (7.5,-0.52) {days since the container left the terminal \pmillus};
+\end{tikzpicture}

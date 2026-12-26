@@ -1,0 +1,127 @@
+\chapter{Where Stamps Fit: Industries and Worked Examples}\label{ch:decisions}
+
+\begin{keybox}[In brief]
+Six markets in the order to enter them: senior living, procurement, property, healthcare, education, finance. When a model drafts a routine healthcare decision, the decision needs a proof and a time stamp fixed before it takes effect; prices, staffing, controlled substances and appeals can be stamped too. Corporate reports, now drafted partly by AI, need every figure tied. Ten rules are then worked from source text to counterexample to buyer: the logic is simple, and the value is in careful reading and the data connection.
+\end{keybox}
+
+This chapter asks where stamps would be worth paying for. It takes six markets in the order the plan would enter them, stays longest with healthcare, where models may soon draft many decisions, turns to corporate reports, and ends with ten worked examples.
+
+\section{Six markets, in order of entry}\label{ch:verticals}
+
+The Lean building blocks are the same in every industry. The buyers, the rules and the data are not. So the plan goes market by market: for each one, the stamps, the buyers, and what makes it attractive or hard. The example numbers in the lists refer to the ten worked examples of Section~\ref{ch:examples}.
+
+\subsection{Senior living}
+
+Senior living is the beachhead because a single supplier, such as the invented Company A of Chapter~\ref{ch:companya}, can reach thousands of communities at once. The United States has about 31,400 residential care communities, according to the 2025 National Post acute and Long term Care Study, and about 14,700 nursing facilities certified by CMS, the federal agency that runs Medicare and oversees Medicaid, as of July 2025, the latter home to more than 1.2 million residents. Every one of them is inspected, every one buys equipment and supplies, and every one employs staff who must be trained and certified.
+
+\pmroom{76pt}\runin{Stamps.}\par\nobreak
+\begin{enumerate}
+\item Product compliance for facility type (Example 3).
+\pmkeep\item Supplier standing (Example 4).
+\item Invoice accuracy (Example 2).
+\item Staff training and certification (Example 5).
+\item Survey readiness: a composite stamp combining equipment, training, food safety and fire safety rules into a readiness score before a state inspection.
+\item Resident agreement: fees, notice periods, refund terms and deposit handling in the admission agreement match state rules.
+\pmkeep\item Medicaid eligibility for residents (Example 7).
+\end{enumerate}
+
+\runin{Buyers and price.}A large supplier as a channel; operators directly; regional chains with 20 to 200 communities. Illustrative price: \$800 per community per month for the full set, or \$500 through the supplier.
+
+\runin{Why it works.}The rules are dense and well documented, surveys are high stakes (a bad survey can freeze admissions), and many of the data already flow through a supplier's systems. The difficulty is that every state has its own assisted living rules, so expansion beyond Illinois requires new modules.
+
+\subsection{Business procurement and contracts}
+
+\pmroom{76pt}\runin{Stamps.}\par\nobreak
+\begin{enumerate}
+\item Invoice matches contract, for any buyer with negotiated prices.
+\pmkeep\item Rebate and tier discount calculations.
+\item Contract renewal and notice periods: no contract auto renews without the required notice.
+\item Supplier diversity and sourcing rules for public contracts.
+\item Insurance policy checks: a business's policy covers what its contracts require (limits, additional insureds, exclusions).
+\pmkeep\item AI agent guardrails: every action an AI purchasing agent takes stays within approved limits, using the type checked compliance pattern of Rashie and Rashi (arXiv 2604.01483).
+\end{enumerate}
+
+\runin{Buyers and price.}Procurement teams at hospital systems, universities, municipalities and mid sized manufacturers. Pricing can follow recovered value: a percentage of pricing errors found, for example 15 to 25 percent of recoveries in year one, moving to a subscription afterward.
+
+\runin{Why it works.}Recovered money is an easy sale. The estimate made for the National Association of Manufacturers, about \$12,800 per employee per year in federal compliance cost, however contested, shows how much effort goes into checking rules by hand. The AI agent stamp is a new market, and the plan of Section~\ref{ch:timeline} adds it later than the others: as companies let agents buy on their behalf, they will need proof that the agents stayed within policy.
+
+\subsection{Property}
+
+Property is Proofmark's second module and the one with the clearest public data. Cook County keeps a public record of the deeds, mortgages and liens filed with it. Chicago's landlord and tenant ordinance is short, specific and heavily litigated.
+
+\pmroom{76pt}\runin{Stamps.}\par\nobreak
+\begin{enumerate}
+\item Security deposit return (Example 1).
+\pmkeep\item Lease terms: a lease passes the encoded rules of the Chicago ordinance (no prohibited clauses, required disclosures attached, interest on deposits paid where required).
+\item Chain of title (Example 8).
+\item Lien priority and payoff order (Example 9).
+\item Zoning use: a proposed use is permitted in the parcel's zoning district.
+\item Condominium association rules: assessments, reserves and notices follow the Illinois Condominium Property Act.
+\item Property tax: an assessment matches the county's published formula and exemptions were applied.
+\pmkeep\item Senior living resident agreements, the bridge back to senior living.
+\end{enumerate}
+
+\runin{Buyers and price.}Property managers (per unit per month), title agents and lenders (per transaction), condominium associations (per building per year), and tenants' advocates (free public checks, which build the registry). Illustrative prices: \$2.50 per unit per month for landlords, \$25 to \$250 per transaction for title and lien stamps.
+
+\runin{Why it works.}Penalties are large and specific, so landlords have a reason to prove compliance. Title insurance premiums of \$18.5 billion in 2025, against claims of about \$667 million, show that little of the premium goes to claims. Part of the rest pays for searching and examining records, and checking a chain of recorded deeds is work Lean can help with.
+
+\subsubsection{The property law library}
+Proofmark plans to build an open library of property law, starting with Illinois and Chicago. Section~\ref{ch:product} shows its place among the rule libraries. Its first files would cover the Illinois Conveyances Act, the Security Deposit Return Act, the Chicago Residential Landlord and Tenant Ordinance, the Condominium Property Act and the Chicago zoning ordinance, with Cook County recorder data as the test set. The \repo{austrian-law-lean} project shows how to structure statutes article by article; for dating every parameter we follow \repo{lawlib}, no longer public when we last checked. An open library serves three purposes: it invites corrections from lawyers, it makes Proofmark the reference implementation, and it gives the company a recruiting magnet.
+
+\subsection{Healthcare}
+
+\pmroom{76pt}\runin{Stamps.}\par\nobreak
+\begin{enumerate}
+\item Hospital licensing readiness, starting from the Illinois hospital licensing code already in \repo{lean-us-law}.
+\pmkeep\item Prior authorization timeliness (Example 6).
+\item Claim denial audit: each denial cites a rule in the plan document, and the rule applies to the claim.
+\item Medicare conditions of participation for specific domains.
+\item Price transparency: published prices match the hospital's machine readable file and the amounts actually paid.
+\pmkeep\item Clinical protocol adherence for well specified protocols, such as medication reconciliation at discharge.
+\end{enumerate}
+
+\runin{Buyers and price.}Hospitals and health systems (per facility per year), health plans (per plan per year), patient advocates and employers. The American Hospital Association's figure of about \$7.6 million per hospital per year in administrative compliance cost frames the price: a stamp product that saves even 1 percent of that is worth \$76,000 per hospital per year.
+
+\runin{Why it is harder.}Clinical data are protected by HIPAA, the federal health privacy law, so Proofmark must sign business associate agreements and keep data inside the customer's environment. Rules for clinical care are often less precise than rules for deposits or invoices. Sales cycles are long. Healthcare should be Proofmark's third module, after the company has a track record.
+
+\subsection{Education}
+
+\pmroom{76pt}\runin{Stamps.}\par\nobreak
+\begin{enumerate}
+\item Course credential (Example 10).
+\pmkeep\item Grading fairness: the same rubric was applied to every student.
+\item Transfer credit: a course meets the receiving institution's equivalence rules.
+\item Continuing education: nurses, care staff and other licensed workers completed required hours. This links directly to senior living.
+\pmkeep\item Accreditation standards for specific, measurable requirements.
+\end{enumerate}
+
+\runin{Buyers and price.}Online course providers, professional certification bodies, community colleges, and employers who pay for training. Illustrative price: \$1 to \$5 per credential issued. The digital credential management market is estimated at about \$1.8 billion in 2026, with education and lifelong learning about a third of it.
+
+\runin{Why it works.}The Lean community already runs autograders and university courses. Credentials are easy to fake, and employers increasingly want verifiable ones. The EU requirement that member states offer digital identity wallets by the end of 2026 is creating standards that a Proofmark credential could plug into.
+
+\subsection{Finance}
+
+Finance is the most crowded vertical: Imandra already works there, Axiom has announced an expansion into quantitative finance, and Harmonic names financial services among its industries (Sections~\ref{sec:engines} and~\ref{sec:others}). Proofmark should enter only where its rule library approach adds something, such as fee schedule stamps for exchanges and brokers (\repo{lean4-amm-fees}), smart contract stamps (\repo{verity}, \repo{solidity-lean}), insurance policy checks, and pricing model stamps built on \repo{formal-mathfin}. Finance is a later stage opportunity and a source of partnerships rather than a first market.
+
+\pmroom{225pt}
+\subsection{Choosing the order}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lccccc}
+\toprule
+\hd{Vertical} & \hd{Rules clear} & \hd{Data access} & \hd{Will pay} & \hd{Competition} & \hd{Entry} \\
+\midrule
+Senior living & High & High (supplier) & Medium & Low & First \\
+Procurement & High & High & High & Medium & First \\
+Property & High & High (public) & Medium & Low & Second \\
+Healthcare & Medium & Low (HIPAA) & High & Medium & Third \\
+Education & High & Medium & Low & Medium & Fourth \\
+Finance & High & Medium & High & High & Later \\
+\bottomrule
+\end{tabular*}
+\caption{Scoring the verticals, as judged by the authors.}
+\end{table}
+
+Senior living and procurement come first because they share a customer. Property follows because its deeds and liens are on public record and its rules are clear, and because the resident agreement stamp ties it back to senior living. Healthcare is a large prize but needs the credibility of the first two. Education follows at the end of 2027, and finance comes later, opportunistically.

@@ -1,0 +1,366 @@
+% Proofmark interior design system. pdfLaTeX, TeX Live 2024. All presentation lives here; the chapter files carry content.
+% Sections: 1 page, 2 type, 3 colour, 4 mark, 5 headings, 6 running feet, 7 contents, 8 lists and paragraphs,
+%           9 callouts, 10 theorems, 11 code, 12 tables and captions, 13 figures (TikZ and pgfplots).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{proofmark_style}[2026/12/21 Proofmark interior]
+\input{booktitle}
+
+% ---------------------------------------------------------------- 1 page
+% 7 x 10 in trim, no bleed. Inner margin 0.85 in (KDP asks for 0.625 in at 301 to 500 pages, 0.75 in at 501 to 700).
+\RequirePackage[paperwidth=7in,paperheight=10in,inner=0.85in,outer=0.675in,top=0.75in,bottom=0.95in,headheight=12pt,headsep=0.1in,footskip=0.42in]{geometry}
+
+% ---------------------------------------------------------------- 2 type
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage[scaled=0.955]{XCharter}
+\RequirePackage[type1,scaled=0.9]{inter}
+\renewcommand{\familydefault}{\rmdefault}
+\RequirePackage[varqu,varl,scaled=1.0]{inconsolata}
+% inter leaves its own family in \rmdefault while the packages load: digits and operators of the formulas must come from the text face
+\let\pm@rmsave\rmdefault\def\rmdefault{XCharter-TLF}
+\RequirePackage[xcharter,vvarbb,scaled=0.99]{newtxmath}
+\let\rmdefault\pm@rmsave
+\DeclareMathVersion{pmsans}\SetSymbolFont{operators}{pmsans}{OT1}{Inter-LF}{m}{n}      % digits of formulas inside figures and tables
+\newcommand{\pmsansmath}{\ifmmode\else\mathversion{pmsans}\fi}
+\renewcommand{\sfdefault}{Inter-LF}   % proportional figures and a normal hyphen; tables and contents take \pmtab
+\AtBeginDocument{\DeclareRobustCommand{\LaTeX}{LaTeX}}
+% subscripts of subscripts, and the small A of the LaTeX logo, stay at 7 pt or more; fraction bars and form lines at 0.75 pt
+\DeclareMathSizes{10.95}{10.95}{8}{7.8}\DeclareMathSizes{10}{10}{7.8}{7.8}\DeclareMathSizes{9}{9}{7.8}{7.8}\DeclareMathSizes{8.3}{8.3}{7.4}{7.4}\DeclareMathSizes{8}{8}{7.4}{7.4}
+\newcommand{\pm@bars}{\sbox\z@{$x$}\fontdimen8\textfont3=0.76pt \fontdimen8\scriptfont3=0.76pt \fontdimen8\scriptscriptfont3=0.76pt }
+\AtBeginDocument{{\normalsize\pm@bars\small\pm@bars\footnotesize\pm@bars}\renewcommand{\hrulefill}{\leavevmode\leaders\hrule height 0.75pt\hfill\kern\z@}}
+\RequirePackage[protrusion=true,expansion=true,tracking=false]{microtype}
+\RequirePackage{setspace}
+\newcommand{\pmsf}[1]{\sffamily\fontseries{#1}\selectfont}          % \pmsf{l|m|sb|b|eb}
+\newcommand{\pmdisp}{\fontfamily{PlyfrDisplay-LF}\fontseries{b}\selectfont}   % the cover's title face: half title, title page, part titles
+\newcommand{\pmtab}{\fontfamily{Inter-TLF}\selectfont}               % tabular figures
+
+% ---------------------------------------------------------------- 3 colour
+\RequirePackage[table]{xcolor}
+\definecolor{pmink}{RGB}{24,36,52}         % headings, strong rules
+\definecolor{dsblue}{RGB}{31,86,148}       % brand blue: structure, "what a stamp checks"
+\definecolor{dsorange}{RGB}{196,80,16}     % the one accent: "where money or trust leaks"
+\definecolor{pmorange}{RGB}{168,66,12}     % the accent as text: 5.5:1 on its own tint, 6.1:1 on white
+\definecolor{pmsteel}{RGB}{117,150,190}    % light blue for bars, 3.1:1 on white
+\definecolor{pmsilver}{RGB}{138,146,155}   % light grey for bars, 3.1:1 on white
+\definecolor{dslight}{RGB}{233,240,247}    % blue tint
+\definecolor{pmwarm}{RGB}{252,241,232}     % orange tint
+\definecolor{pmgrey}{RGB}{88,100,114}      % secondary text
+\definecolor{pmline}{RGB}{200,208,217}     % hairlines and grids
+\definecolor{codebg}{RGB}{245,247,249}
+\definecolor{pmgreen}{RGB}{17,122,84}      % status: verified
+\definecolor{pmcheck}{RGB}{46,166,102}     % the check in the brand mark
+\definecolor{pmamber}{RGB}{232,170,20}     % status: flagged
+\definecolor{pmred}{RGB}{168,28,60}        % status: failed
+% names by job, so that each job can have its own value in black ink
+\colorlet{pmdisplay}{dsblue}               % large chapter numbers
+\colorlet{pmring}{dsblue}                  % ring of the mark on the title page
+\colorlet{pmpartring}{dsblue!30!dslight}   % ring of the mark on part openers
+\colorlet{pmtoc}{pmink!82}
+\colorlet{pmcode}{pmgrey}                  % comments in code
+\colorlet{pmmain}{dsblue}                  % bars: the ordinary ones
+\colorlet{pmmarked}{dsorange}              % bars and lines: the marked ones
+\colorlet{pmtotal}{pmink}                  % bars: totals
+\colorlet{pmmarkedB}{dsorange!62}\colorlet{pmmarkedC}{dsorange!30}   % parts of a marked bar
+\colorlet{pmserA}{pmsteel}\colorlet{pmserB}{dsblue}\colorlet{pmserC}{pmink}   % three series, light to dark
+\colorlet{pmserD}{dsblue}                  % second of two series
+\colorlet{pmpass}{dsblue}\colorlet{pmpassline}{dsblue}\colorlet{pmpasstext}{white}
+\colorlet{pmpill}{dsblue}\colorlet{pmpilltext}{white}
+\colorlet{pmclosed}{pmgrey!28}
+\colorlet{pmflagfill}{pmamber}
+\colorlet{pmboxline}{pmline}   % outline of a white box
+\colorlet{pmoktint}{pmgreen!9}\colorlet{pmflagtint}{pmamber!16}\colorlet{pmfailtint}{pmred!7}   % boxes with a status
+% ONE SWITCH for the ink: \InkBlack in proofmark_book.tex makes a true greyscale interior (only the operators g and G in the PDF).
+% Type and thin lines are solid black, because a grey is printed as a screen of dots and small type goes soft in it. Greys are for areas, at least 10 percent dark (KDP).
+\newcommand{\InkBlack}{\selectcolormodel{gray}%
+  \def\do##1##2{\definecolor{##1}{gray}{##2}}%
+  \do{black}{0}\do{white}{1}\do{pmink}{0}\do{dsblue}{0}\do{dsorange}{0}\do{pmorange}{0}\do{pmgrey}{0}\do{pmgreen}{0}\do{pmcheck}{0}\do{pmred}{0}%
+  \do{pmsteel}{.80}\do{pmsilver}{.76}\do{dslight}{.90}\do{pmwarm}{.82}\do{pmline}{.72}\do{codebg}{.90}\do{pmamber}{.60}%
+  \do{pmdisplay}{.42}\do{pmring}{.50}\do{pmpartring}{.70}\do{pmtoc}{0}\do{pmcode}{0}%
+  \do{pmmain}{.56}\do{pmmarked}{0}\do{pmtotal}{.56}\do{pmmarkedB}{.68}\do{pmmarkedC}{.88}%
+  \do{pmserA}{.82}\do{pmserB}{.52}\do{pmserC}{0}\do{pmserD}{.30}%
+  \do{pmpass}{1}\do{pmpassline}{0}\do{pmpasstext}{0}\do{pmpill}{.82}\do{pmpilltext}{0}\do{pmclosed}{.80}\do{pmflagfill}{.80}\do{pmboxline}{.45}\do{pmoktint}{1}\do{pmflagtint}{.82}\do{pmfailtint}{.82}%
+  \def\pgf@sys@pgf@resource@list@colorspaces{ /pgfprgb [/Pattern /DeviceGray] }}   % the colour space that pgf names for patterns
+
+% ---------------------------------------------------------------- 4 mark
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,calc,fit,backgrounds}
+% Time + Check, drawn in a unit circle. #1 radius, #2 ring colour, #3 check colour
+\newcommand{\pmmark}[3]{\begin{tikzpicture}[x=#1,y=#1,baseline=-0.35ex]\pmmarkpath{#2}{#3}\end{tikzpicture}}
+\newcommand{\pmmarkpath}[2]{%
+  \foreach \pmA in {0,30,...,330}{\fill[#1,rotate=\pmA] (.86,-.028) rectangle (1,.028);}
+  \fill[#1,even odd rule] (0,0) circle (.76) (0,0) circle (.655);
+  \fill[#2] (-.445,.045)--(-.305,.185)--(-.095,-.03)--(.335,.455)--(.485,.32)--(-.09,-.325)--cycle;}
+% small version: no ticks, heavier ring, safe down to 7 pt
+\newcommand{\pmmarksmall}[3]{\begin{tikzpicture}[x=#1,y=#1,baseline=-0.35ex]
+  \fill[#2,even odd rule] (0,0) circle (1) (0,0) circle (.82);
+  \fill[#3] (-.56,.06)--(-.37,.25)--(-.11,-.02)--(.42,.58)--(.62,.40)--(-.11,-.42)--cycle;\end{tikzpicture}}
+
+% ---------------------------------------------------------------- 5 headings
+\RequirePackage{etoolbox}
+\RequirePackage{titlesec,titletoc,needspace,placeins}
+\setcounter{secnumdepth}{1}
+% chapters open with a large number, appendices with the words Appendix A
+\newcommand{\pm@chlabel}{\pmsf{l}\color{pmdisplay}\edef\pm@a{\@chapapp}\edef\pm@b{\appendixname}\ifx\pm@a\pm@b\fontsize{31}{34}\selectfont\appendixname\ \thechapter\else\fontsize{54}{54}\selectfont\thechapter\fi}
+% a two line title does not leave one short word on its second line
+\newcommand{\pm@titlepar}{\hyphenpenalty10000 \spaceskip\fontdimen2\font\relax\rightskip0pt plus 0.35\hsize\relax\parfillskip0pt plus 0.4\hsize\relax}
+\titleformat{\chapter}[display]{\raggedright\color{pmink}\pmsf{b}}
+  {\pm@chlabel}{4pt}{\fontsize{25}{30}\selectfont\pm@titlepar}
+\titleformat{name=\chapter,numberless}[block]{\raggedright\color{pmink}\pmsf{b}\fontsize{25}{30}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-6pt}{20pt}
+\titleformat{\section}{\raggedright\color{pmink}\pmsf{b}\fontsize{13.5}{17}\selectfont}{\pmsf{m}\color{dsblue}\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{17pt plus 5pt minus 3pt}{5pt plus 1pt}
+\titleformat{\subsection}{\raggedright\color{pmink}\pmsf{sb}\fontsize{11}{14}\selectfont}{\pmsf{m}\color{dsblue}\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 4pt minus 2pt}{3pt plus 1pt}
+\titleformat{\subsubsection}{\raggedright\color{dsblue}\pmsf{sb}\itshape\fontsize{10}{13}\selectfont}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{9pt plus 3pt minus 2pt}{2pt}
+% a heading never stands alone at the foot of a page: room for a section, a subsection below it and two lines
+% \pmroom{LENGTH}: start a new page only when less than LENGTH is left. \needspace also tempts TeX to break early when there is room, so it stays only inside columns.
+% the zero skip adds the depth of the last line to the page total: a page that is just full ends here, and the test below sees the next page
+\newcommand{\pmroom}[1]{\par\ifnum\col@number>\@ne\needspace{#1}\else\vskip\z@skip\penalty\z@\ifx\@deferlist\@empty\else\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.285\textheight\FloatBarrier\fi\fi\ifdim\pagetotal>\z@\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi\fi\fi}
+\pretocmd{\section}{\pmroom{88pt}}{}{\PackageWarning{proofmark}{section not patched}}
+\pretocmd{\subsubsection}{\par\if@nobreak\else\pmroom{50pt}\fi}{}{\PackageWarning{proofmark}{subsubsection not patched}}
+\pretocmd{\subsection}{\par\if@nobreak\else\pmroom{72pt}\fi}{}{\PackageWarning{proofmark}{subsection not patched}}
+
+% part opener: the mark large and cropped in a tinted window inside the margins (no bleed), then the chapters of the part
+\newcommand{\pm@part}[1]{\clearpage\thispagestyle{empty}\refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{\thepart}#1}\markboth{#1}{}%
+  \noindent\begin{tikzpicture}[x=1in,y=1in]
+    \useasboundingbox (0,0) rectangle (\linewidth,4.55);
+    \fill[dslight] (0,0) rectangle (\linewidth,4.55);
+    \begin{scope}\clip (0,0) rectangle (\linewidth,4.55);
+      \begin{scope}[shift={(3.62,1.62)},x=3.05in,y=3.05in]\pmmarkpath{pmpartring}{pmcheck}\end{scope}\end{scope}
+    \node[anchor=north west,inner sep=0pt,text=dsblue] at (.32,4.2) {\pmsf{sb}\fontsize{13}{13}\selectfont Part \thepart};
+  \end{tikzpicture}\par\vspace{24pt}%
+  {\raggedright\color{pmink}\fontsize{36}{42}\pmdisp #1\par}\vspace{18pt}%
+  \startcontents[part]{\let\pm@tocgroup\@gobble\printcontents[part]{p}{0}[0]{}}%
+  \clearpage}
+\titlecontents{pchapter}[1.9em]{\addvspace{5pt}\pmsf{m}\fontsize{10.5}{14}\pmtab\color{pmink}\rightskip0pt plus 1fil\relax}{\contentslabel[\color{dsblue}\thecontentslabel]{1.9em}}{\hspace*{-1.9em}}{\enspace\color{pmgrey}\thecontentspage}
+
+% ---------------------------------------------------------------- 6 running feet and chapter ends
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\newcommand{\pm@folio}{{\pmsf{sb}\fontsize{9}{9}\selectfont\color{pmink}\thepage}}
+\newcommand{\pm@foot}[1]{{\pmsf{m}\fontsize{8}{9}\selectfont\color{pmgrey}#1}}
+\fancyfoot[LE]{\pm@folio\hspace{1.2em}\pm@foot{\BookTitle}}
+\fancyfoot[RO]{\pm@foot{\nouppercase{\leftmark}}\hspace{1.2em}\pm@folio}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\pm@folio}}
+% a chapter closes with nothing but white space (a check here could be read as "this chapter passed"); tables that wait for a page still belong to it
+\newif\ifpm@main \newif\ifpm@open
+\newcommand{\pmchapterend}{\ifpm@open\par\FloatBarrier\fi\global\pm@openfalse}
+\AtBeginDocument{%
+  \pretocmd{\chapter}{\pmchapterend\ifpm@main\global\pm@opentrue\fi}{}{\PackageError{proofmark_style}{chapter patch failed}{}}%
+  \renewcommand{\part}[1]{\pmchapterend\pm@part{#1}}%
+  \apptocmd{\mainmatter}{\pm@maintrue}{}{}%
+  \pretocmd{\backmatter}{\pmchapterend\pm@mainfalse}{}{}%
+  \pretocmd{\appendix}{\pmchapterend\stopcontents[part]\addtocontents{toc}{\protect\pm@tocgroup{Appendices}}}{}{}}
+
+% ---------------------------------------------------------------- 7 contents
+\setcounter{tocdepth}{1}
+\newcommand{\pm@tocgroup}[1]{\addvspace{17pt}{\noindent\pmsf{b}\fontsize{12.5}{15}\selectfont\color{dsblue}#1\par}\nobreak}
+% chapter titles run across the page, so they stay on one line; their sections follow in two balanced columns, one per line
+\RequirePackage{multicol}
+\newif\ifpm@cols
+\newlength{\pm@tocnum}\setlength{\pm@tocnum}{25pt}
+\newcommand{\pm@closecols}{\ifpm@cols\end{multicols}\global\pm@colsfalse\fi}
+\newcommand{\pm@tocline}[4]{% #1 number colour, #2 title with \numberline, #3 page, #4 link target
+  {\def\numberline##1{\hbox to\z@{\hskip-\pm@tocnum\color{#1}##1\hfil}\ignorespaces}\parindent\z@\leftskip\pm@tocnum\rightskip21pt plus 1fil\parfillskip-21pt
+   \leavevmode\hyper@linkstart{link}{#4}#2\hyper@linkend\nobreak\hskip 8pt\hfill\nobreak\hbox to 18pt{\hfil#3}\par}}
+\newcommand{\pm@tocgrouphead}[1]{\pm@closecols\addvspace{11pt}\needspace{70pt}{\noindent\pmsf{b}\fontsize{12.5}{15}\selectfont\color{dsblue}#1\par}\nobreak}
+\def\pm@toc@part#1#2#3{\pm@closecols{\def\numberline##1{Part ##1\hspace{0.7em}}\pm@tocgrouphead{\hyper@linkstart{link}{#3}#1\hyper@linkend}}}
+\def\pm@toc@chapter#1#2#3{\pm@closecols\ifnum\c@tocdepth>\z@\addvspace{4pt}\needspace{40pt}\else\addvspace{1pt}\fi{\pmsf{sb}\fontsize{10.2}{13}\pmtab\color{pmink}\@ifnotnumbered{#1}\pm@tocline{dsblue}{#1}{#2}{#3}}\ifnum\c@tocdepth>\z@\nobreak\else\penalty50 \fi}
+\def\@ifnotnumbered#1{\ifnum\pdfmatch{numberline}{\detokenize{#1}}=1 \else\pm@tocnum\z@\fi}
+\def\pm@toc@section#1#2#3{\ifnum\c@tocdepth>\z@
+  \ifpm@cols\else\begin{multicols}{2}\raggedcolumns\global\pm@colstrue\fi
+  {\pmsf{m}\fontsize{8.4}{11.4}\pmtab\color{pmtoc}\pm@tocline{pmgrey}{#1}{\color{pmgrey}#2}{#3}}\fi}
+\def\pm@contentsline#1#2#3#4{\ifcsname pm@toc@#1\endcsname\csname pm@toc@#1\endcsname{#2}{#3}{#4}\fi}
+\renewcommand{\tableofcontents}{\chapter*{\contentsname}\markboth{\contentsname}{\contentsname}%
+  \begingroup\setlength{\parskip}{0pt}\setlength{\columnsep}{18pt}\setlength{\multicolsep}{1.5pt}\setlength{\premulticols}{24pt}\setlength{\postmulticols}{0pt}%
+  \let\contentsline\pm@contentsline\let\pm@tocgroup\pm@tocgrouphead\@starttoc{toc}\pm@closecols\endgroup}
+
+% ---------------------------------------------------------------- 8 lists and paragraphs
+% a last line is asked to fill at least about an eighth of the measure, so no word stands alone on it
+\AtBeginDocument{\setlength{\parfillskip}{0pt plus 0.82\textwidth}}
+\RequirePackage{enumitem}
+\setstretch{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em plus 0.1em minus 0.05em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000 \hyphenpenalty=600 \exhyphenpenalty=600 \clubpenalty=10000 \brokenpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\lefthyphenmin=3 \righthyphenmin=3 \hyphenation{SharePoint}
+\setlist{beginpenalty=10000,itemsep=0.18em,topsep=0.3em,parsep=0.1em,before={\setlength{\parfillskip}{0pt plus 0.82\linewidth}}}
+\setlist[enumerate,1]{leftmargin=1.75em,labelsep=0.6em,label={\pmsf{sb}\small\color{dsblue}\arabic*}}
+\setlist[itemize,1]{leftmargin=1.3em,labelsep=0.65em,label={\color{dsblue}\raisebox{0.28ex}{\rule{3.2pt}{3.2pt}}}}
+\setlist[description]{font=\pmsf{sb}\small\color{pmink}}
+\newcommand{\runin}[1]{\par\smallskip\noindent{\pmsf{sb}\small\color{dsblue}#1}\enspace\ignorespaces}
+% ONE SWITCH for the code appendix: \CodeInPrintfalse in proofmark_book.tex takes it out of the printed book. Later letters and all references follow.
+\newif\ifCodeInPrint\CodeInPrinttrue
+\newcommand{\codeapp}{\ifCodeInPrint Appendix~\ref{app:leancode}\else the longer listings, which are not published\fi}
+\newcommand{\pmloose}{\@rightskip0pt plus 6em\relax\rightskip\@rightskip}   % references: loose right edge, also inside lists
+\newcommand{\codelst}[1]{\ifCodeInPrint\ref{lst:#1}\else#1\fi}
+% \codeaddress is empty, because the longer listings are not published
+\newcommand{\codeaddress}{}
+% \codeline: the small line that says where the full code stands. It stays with the text or the snippet above it.
+\newcommand{\codeline}[1]{\par\nobreak\noindent{\pmsf{m}\footnotesize\color{dsblue}#1}\par}
+% The longer listings are not published: \leanref{N} prints nothing, its number only marks the place of such a listing.
+\newcommand{\leanref}[1]{\ignorespaces}
+\newcommand{\snippetfrom}[1]{\codeline{Shortened from a longer listing.}}
+
+% \pmcodespace[HEAD]{N}: called before a listing of N lines. A listing of up to 28 lines stays whole; a long one breaks only with 6 lines before and 4 after.
+\newcommand{\pmcodespace}[2][0pt]{\par\vskip\z@skip\penalty\z@\ifdim\pagetotal>0pt
+  \dimen@=\dimexpr\pagegoal-\pagetotal-#1-26pt\relax \@tempcnta=\dimexpr\dimen@/10\relax \divide\@tempcnta by 64881
+  \ifnum#2>\@tempcnta \@tempswafalse
+    \ifnum\numexpr#2-\@tempcnta\relax=\@ne \enlargethispage{10pt}\else   % one line too many: the page may be one line longer
+    \ifnum#2<29 \@tempswatrue\fi \ifnum\@tempcnta<6 \@tempswatrue\fi
+    \ifnum\numexpr#2-\@tempcnta\relax<4 \ifnum\@tempcnta<17 \@tempswatrue\fi\fi\fi
+    \if@tempswa \vfil\break\fi\fi\fi}
+% the first two and the last two items of a list stay together
+\def\pmkeep\item{\@itempenalty\@M\item\@itempenalty-\@lowpenalty\relax}
+% one paragraph with a loose right edge, for long names in code type
+\def\pmragged{\begingroup\pmloose\def\par{\endgraf\endgroup}}
+% leader dots of the index of examples: a page number that does not fit goes to the right edge of a new line
+\newcommand{\pmleader}{\unskip\nobreak\hfil\penalty50\hskip0.6em\null\nobreak\dotfill}
+
+% ---------------------------------------------------------------- 9 callouts
+\RequirePackage[skins,breakable]{tcolorbox}
+\tcbset{pmbase/.style={enhanced,frame hidden,boxrule=0pt,arc=0pt,outer arc=0pt,left=11pt,right=10pt,top=7pt,bottom=8pt,before skip=10pt plus 2pt,after skip=11pt plus 2pt,
+    colbacktitle=codebg,coltitle=pmink,fonttitle=\pmsf{sb}\small,toptitle=7pt,bottomtitle=-3pt,titlerule=0pt,fontupper=\small,
+    before upper={\setlength{\parskip}{0.35em}}},
+  pmnote/.style={colback=codebg,colbacktitle=codebg,borderline west={2.4pt}{0pt}{pmgrey!70}},
+  pmsummary/.style={colback=dslight,colbacktitle=dslight,coltitle=dsblue,borderline west={2.4pt}{0pt}{dsblue},fontupper=\sffamily\small\setstretch{1.09},after skip=15pt plus 2pt},
+  pmcaution/.style={colback=pmwarm,colbacktitle=pmwarm,coltitle=pmorange,borderline west={4pt}{0pt}{dsorange}},
+  pmform/.style={breakable,colback=white,colbacktitle=white,borderline={0.75pt}{0pt}{pmgrey!80,rounded corners=2.5pt}},
+  % an invented stamp shown in the text: always carries the word Illustrative beside the mark
+  pmstamp/.style={colback=white,colbacktitle=white,coltitle=dsblue,borderline={0.8pt}{0pt}{dsblue,rounded corners=2.5pt},
+    overlay unbroken and first={\node[anchor=north east,inner sep=0pt,text=pmorange] at ([xshift=-10pt,yshift=-7.5pt]frame.north east)
+      {\pmsf{sb}\scriptsize Illustrative\enspace\pmmarksmall{5.4pt}{dsblue}{pmcheck}};}}}
+% style by title, so chapter files keep \begin{keybox}[Title]
+% only forms and the one page proposal may run over a page
+\newcommand{\pmboxstyle}[2]{\csdef{pmbox@\detokenize{#1}}{#2}}
+\pmboxstyle{In brief}{pmsummary}
+\def\do#1{\pmboxstyle{#1}{pmcaution}}
+\docsvlist{A caution,A caution the authors give themselves,A caution from the authors of FormalEcon,The limit,{The limit, stated plainly},The line,What a week does not give you}
+\def\do#1{\pmboxstyle{#1}{pmstamp}}
+\docsvlist{Report stamp,Shipment stamp,{Trial stamp (invented)},{Pip Counts to Ten, paperback, stamp PM2027CB0031}}
+\def\do#1{\pmboxstyle{#1}{pmform}}
+\docsvlist{Rule signoff,Module reliability report,Counterexample,Book process disclosure}
+\tcbset{pmlookup/.code={\ifcsdef{pmbox@\detokenize{#1}}{\edef\pm@s{\csuse{pmbox@\detokenize{#1}}}}{\def\pm@s{pmnote}}\expandafter\tcbset\expandafter{\pm@s}}}
+\newtcolorbox{keybox}[1][]{pmbase,pmlookup={#1},title={#1}}
+
+% ---------------------------------------------------------------- 10 theorems
+\newtheoremstyle{pmthm}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{0pt}{\pmsf{sb}\small\color{dsblue}}{.}{0.6em}{}
+\theoremstyle{pmthm}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheoremstyle{pmexc}{15pt plus 3pt}{1pt}{\normalfont}{0pt}{\pmsf{sb}\small\color{dsblue}}{.}{0.6em}{}
+\theoremstyle{pmexc}\newtheorem{exercise}[theorem]{Exercise}\theoremstyle{pmthm}
+\tcbset{pmthmrule/.style={blanker,breakable,left=11pt,borderline west={1.1pt}{0pt}{dsblue!60},before skip=9pt plus 2pt,after skip=9pt plus 2pt}}
+\tcolorboxenvironment{theorem}{pmthmrule}
+\tcolorboxenvironment{proposition}{pmthmrule}
+\tcolorboxenvironment{lemma}{pmthmrule}
+\tcolorboxenvironment{definition}{pmthmrule}
+
+% a theorem of the catalog of results (RESULTS.md of the book's repository): the environment prints nothing and only holds the label;
+% \leanname{NAME} makes the name of the Lean theorem the text that \label records
+\newenvironment{leanresult}{}{}
+\newcommand{\leanname}[1]{\edef\@currentlabel{\detokenize{#1}}}
+
+% ---------------------------------------------------------------- 11 code
+\RequirePackage{listings}
+\lstdefinelanguage{pmlean}{morekeywords={def,theorem,structure,where,by,example,Prop,List,inductive,abbrev,instance,deriving,if,then,else,match,with,fun,let,open,namespace,end,lemma,variable},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},morestring=[b]",sensitive=true}
+\AtBeginDocument{{\fontencoding{T1}\fontfamily{zi4}\selectfont}\DeclareFontShape{T1}{zi4}{m}{it}{<->ssub*zi4/m/n}{}}   % Inconsolata has no italic
+\lstset{language=pmlean,basicstyle=\ttfamily\fontsize{8.3}{9.9}\selectfont\color{pmink},keywordstyle=\color{dsblue}\bfseries,commentstyle=\color{pmcode},stringstyle=\color{pmgreen},
+  backgroundcolor=\color{codebg},frame=single,framerule=0pt,rulecolor=\color{codebg},framesep=6pt,xleftmargin=6pt,xrightmargin=6pt,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,extendedchars=true,aboveskip=0.7em,belowskip=0.7em,breaklines=true,breakindent=1.5em,escapeinside={(*}{*)}}
+
+% ---------------------------------------------------------------- 12 tables and captions
+\RequirePackage{booktabs,tabularx,longtable,array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+% KDP asks for lines of at least 0.75 pt and type of at least 7 pt
+\setlength{\heavyrulewidth}{1.1pt}\setlength{\lightrulewidth}{0.75pt}
+\setlength{\LTleft}{0pt}\setlength{\LTpre}{8pt}\setlength{\LTpost}{8pt}
+\newcommand{\hd}[1]{\leavevmode{\fontseries{sb}\selectfont\color{dsblue}#1}}      % header cell
+% a display after a short line keeps a little room above
+\AtBeginDocument{\g@addto@macro\normalsize{\abovedisplayshortskip=7pt plus 3pt\relax}\normalsize}
+\AtBeginEnvironment{tabular}{\pmtab\pmsansmath}
+\AtBeginEnvironment{tabularx}{\pmtab\pmsansmath}\AtBeginEnvironment{tabular*}{\pmtab\pmsansmath}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}   % narrow columns are never justified
+\AtBeginEnvironment{longtable}{\pmtab\pmsansmath\footnotesize}
+\AfterEndEnvironment{longtable}{\addtocounter{table}{-1}}   % no longtable has a caption
+\newcommand{\pmcontinued}[1]{\midrule\multicolumn{#1}{r@{\hskip\tabcolsep}}{\fontsize{8}{9}\selectfont continued on the next page}\\}   % foot of a long table that runs on
+% ... and the head on the next page says so too: longtable keeps the plain head for the first page
+\def\pm@contd{\ifvoid\LT@head\else\ifvoid\LT@firsthead\setbox\LT@firsthead\copy\LT@head\setbox\LT@head\vbox{\hbox{\hskip\tabcolsep\pmtab\fontsize{8}{9}\selectfont continued}\kern4pt\box\LT@head}\fi\fi}
+\AtBeginDocument{\pretocmd\LT@start{\pm@contd}{}{\PackageWarning{proofmark}{longtable head not patched}}}
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}   % a page of floats starts at the top
+\RequirePackage{caption}
+\DeclareCaptionFont{pmsb}{\fontseries{sb}\selectfont}
+\captionsetup{font={footnotesize,sf},labelfont={pmsb,color=dsblue},textfont={color=pmink},labelsep=quad,justification=raggedright,singlelinecheck=false,skip=7pt}
+\AtBeginEnvironment{figure}{\let\centering\raggedright}
+\AtBeginEnvironment{table}{\let\centering\raggedright}
+
+% ---------------------------------------------------------------- 13 figures
+% One type ladder: \pmfa labels in shapes, \pmfb secondary, \pmfc smallest (Inter is set at 90 percent, so 8.5, 7.7 and 7.2 pt on the page). One corner radius, 2.5 pt. Two strokes, 0.6 and 1.1 pt.
+\newcommand{\pmfa}{\fontsize{9.4}{11.4}\selectfont}
+\newcommand{\pmfb}{\fontsize{8.6}{10.6}\selectfont}
+\newcommand{\pmfc}{\fontsize{8}{9.8}\selectfont}
+\AtBeginEnvironment{tikzpicture}{\sffamily\pmsansmath}
+\tikzset{
+  pm/base/.style={rounded corners=2.5pt,line width=0.75pt,align=center,font=\pmfa,inner sep=4pt,minimum height=0.85cm,
+    execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }},
+  pm/node/.style={pm/base,draw=dsblue!55,fill=dslight,text=pmink},
+  pm/key/.style={pm/base,draw=dsblue,fill=dsblue,text=white,font=\pmfa\fontseries{sb}\selectfont},
+  pm/leak/.style={pm/base,line width=1.6pt,draw=dsorange,fill=pmwarm,text=pmink},
+  pm/plain/.style={pm/base,draw=pmboxline,fill=white,text=pmink},
+  pm/dot/.style={circle,line width=0.75pt,draw=dsblue!55,fill=dslight,text=pmink,font=\pmfb,inner sep=0pt,minimum size=0.72cm},
+  pm/tip/.style={-{Stealth[length=4.6pt,width=4.2pt]}},
+  pm/flow/.style={pm/tip,line width=0.95pt,draw=dsblue},
+  pm/leakflow/.style={-{Stealth[length=7pt,width=6.6pt]},line width=2.3pt,draw=dsorange},
+  pm/link/.style={pm/tip,line width=0.75pt,draw=pmgrey},
+  pm/label/.style={font=\pmfb,text=pmgrey,fill=white,inner sep=1.5pt,align=center},
+  pm/head/.style={font=\pmfa\fontseries{sb}\selectfont,text=pmink,align=center},
+  % status: colour is always paired with a sign, so the figure reads without colour
+  pm/verified/.style={pm/base,draw=pmgreen,fill=pmoktint,text=pmink},
+  pm/flagged/.style={pm/base,draw=pmamber!85!black,fill=pmflagtint,text=pmink},
+  pm/failed/.style={pm/base,draw=pmred,fill=pmfailtint,text=pmink}}
+% invented numbers say so inside the drawing, because pages are shared alone: in an axis label, or as a note in a free corner
+\newcommand{\pmillus}{(illustrative figures)}
+\newcommand{\pmillusnote}[2]{\node[font=\pmfc,text=pmgrey,anchor=#1,inner sep=0pt] at (#2) {Illustrative figures};}
+% horizontal bars with direct labels: \pmhbar{row}{value}{cm per unit}{label}{printed value}{fill}
+\newcommand{\pmhbar}[6]{\fill[#6,rounded corners=1pt] (0,-#1*0.62-0.19) rectangle (#2*#3,-#1*0.62+0.19);
+  \node[anchor=east,font=\pmfb,text=pmink,inner sep=0pt] at (-0.2,-#1*0.62) {#4};
+  \node[anchor=west,font=\pmfb\fontseries{sb}\selectfont,text=pmink,inner sep=0pt] at (#2*#3+0.15,-#1*0.62) {#5};}
+\newcommand{\pmok}{\tikz[baseline=-0.6ex,x=1ex,y=1ex]{\fill[pmgreen] (0,0) circle (.95);\draw[white,line width=.24ex,sharp corners] (-.5,-.02)--(-.14,-.40)--(.48,.42);}}
+\newcommand{\pmflag}{\tikz[baseline=-0.6ex,x=1ex,y=1ex]{\filldraw[draw=pmflagfill!55!pmink,line width=.75pt,fill=pmflagfill] (-1.05,-.85)--(1.05,-.85)--(0,.98)--cycle;\draw[pmink,line width=.22ex] (0,.42)--(0,-.2) (0,-.42)--(0,-.62);}}
+\newcommand{\pmfail}{\tikz[baseline=-0.6ex,x=1ex,y=1ex]{\fill[pmred] (-.9,-.9) rectangle (.9,.9);\draw[white,line width=.22ex] (-.42,-.42)--(.42,.42) (-.42,.42)--(.42,-.42);}}
+\RequirePackage{pgfplots}
+\tikzset{every picture/.append style={line width=0.75pt}}
+\pgfplotsset{compat=1.17,
+  every axis/.append style={axis line style={pmgrey,line width=0.75pt},tick style={draw=none},major grid style={pmline,line width=0.75pt},
+    tick label style={font=\pmfb,color=pmink},label style={font=\pmfb,color=pmgrey},legend style={draw=none,fill=none,font=\pmfb},title style={font=\pmfa}},
+  every node near coord/.append style={font=\pmfb,color=pmink},
+  pm bars/.style={ybar,axis x line*=bottom,axis y line=none,ymin=0,nodes near coords,enlarge x limits=0.14},
+  pm value axis/.style={axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ymajorgrids,axis on top=false}}
+
+% ---------------------------------------------------------------- packages and commands the chapters use
+\RequirePackage{adjustbox,multicol,float,url}
+\newcounter{leanlisting}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\repo}[1]{\nolinkurl{#1}}
+% addresses and repository names break after a slash or a hyphen, never inside a word, after a dot or after the // of https://
+\newif\ifpm@two
+\def\pm@slash{\mathchar`\/ \futurelet\@let@token\pm@slashx}
+\def\pm@slashx{\if\noexpand\@let@token/\global\pm@twotrue\else\ifpm@two\global\pm@twofalse\else\penalty\UrlBreakPenalty\fi\fi}
+\g@addto@macro\UrlSpecials{\do\/{\pm@slash}}
+\renewcommand{\UrlBreaks}{\do\-\do\_\do\?\do\=\do\&\do\#}\renewcommand{\UrlBigBreaks}{}\renewcommand{\UrlNoBreaks}{\do\(\do\[\do\{\do\<\do\:}
+\renewcommand{\copyright}{\textcopyright}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\endinput

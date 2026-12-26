@@ -1,0 +1,102 @@
+\section{Ten worked examples}\label{ch:examples}
+
+A Chicago landlord who breaks the deposit rule can owe twice the deposit plus attorney fees. That rule is the first of ten worked here, from the source text to a finding someone would pay for. Each example gives the source rule, the data it runs on, a counterexample, who pays and, where we know of any, which existing code helps. Nine of the ten were also sketched in Lean, and Example 7 relies on formulas described in \repo{lawlib}. Only part of the sketch for Example 1 is printed; it is written for clarity and has not been compiled. The counterexamples are invented. Deadlines and thresholds are placeholders to confirm with counsel.
+
+\subsection{Example 1: Chicago security deposit return}\label{ex:wp_ch04_examples:0}
+
+\runin{The rule.}The Chicago Residential Landlord and Tenant Ordinance requires a landlord it covers (most owner occupied buildings of six units or fewer are exempt) to return a security deposit, less lawful deductions, within a fixed number of days after the tenant vacates, and to give an itemized statement of damage deductions, with receipts or estimates, within a shorter period. The Illinois Security Deposit Return Act imposes similar duties on lessors of residential property, with its own deadlines. 
+
+\pmcodespace{10}
+\begin{lstlisting}
+def returnDays   : (*$\mathbb{N}$*) := 45
+def itemizeDays  : (*$\mathbb{N}$*) := 30
+
+def depositOk (t : Tenancy) : Prop :=
+  ((*$\exists$*) d, t.returned = some d (*$\wedge$*) d (*$\le$*) t.moveOut.addDays returnDays) (*$\wedge$*)
+  t.amountBack + t.deductions = t.deposit (*$\wedge$*)
+  (t.deductions > 0 (*$\to$*)
+     (*$\exists$*) i, t.itemized = some i (*$\wedge$*) i (*$\le$*) t.moveOut.addDays itemizeDays)
+\end{lstlisting}
+\snippetfrom{25}
+
+The snippet asks three things of each tenancy: the deposit came back within 45 days; what was paid back and what was deducted add up to the deposit; and, if anything was deducted, an itemized statement was given within 30 days. It leaves out the interest that a landlord must add where the ordinance requires it; a full rule would count it in the amount owed. A theorem turns a computation into a proof. A checker that answers yes or no must be proved correct once, and running it over the whole rent roll then establishes the rule for every tenancy as recorded. The proof is generated, not written by hand.
+
+\runin{Data, counterexample, buyer.}The data come from the property manager's rent roll and accounting system. A counterexample reads: ``Unit 3B, tenant moved out 2 June 2027, deposit \$1,800, damage deductions \$400, no itemized statement on file.'' Buyers are property managers, institutional landlords and the insurers who cover their legal liability. Existing code: Illinois files in \repo{lean-us-law}; date arithmetic from Lean's standard library.
+
+\subsection{Example 2: Invoice matches contract}\label{ex:wp_ch04_examples:1}
+
+\runin{The rule.}Every invoice line must match the contract price for that item on the invoice date, net of any tiered discount, and the total must equal the sum of lines plus tax. This is the simplest rule Company A could encode and one of the most valuable, because every pricing error recovered goes almost straight to margin.
+
+\leanref{26}
+
+\runin{Data, counterexample, buyer.}Data: contracts and invoices from the procurement system. Counterexample: ``Invoice 88213, line 4, SKU NB-2210, billed \$41.20, contract \$38.95 after the 5 percent tier discount.'' Buyers: suppliers like Company A and their customers, group purchasing organizations, hospital supply chains. Existing code: rationals from Mathlib; \repo{verity}'s pattern of one definition that is both executable and provable.
+
+\subsection{Example 3: Product compliance for a facility type}\label{ex:wp_ch04_examples:2}
+
+\runin{The rule.}In this rule, a product may be offered to a facility only if it carries every certification listed for that facility type and use. A mattress for a licensed long term care facility must meet federal flammability standards; a bed rail should follow FDA entrapment guidance, which is a recommendation and not a binding rule; kitchen equipment must carry the relevant sanitation certification.
+
+\leanref{27}
+
+\runin{Data, counterexample, buyer.}Data: product catalog with certifications, customer facility type. Counterexample: ``SKU BR-115 bed rail offered to a skilled nursing customer without entrapment test documentation.'' Buyer: a supplier like Company A. The stamp appears next to the product on the site: ``Flammability and entrapment documents on file for skilled nursing, checked 14 March 2027.''
+
+\subsection{Example 4: Supplier in good standing}\label{ex:wp_ch04_examples:3}
+
+\runin{The rule.}A supplier is in good standing if its certificate of insurance is current, its required certifications have not expired, none of its active products is under an open recall, and its contract has not lapsed. Recall status is a fact about the world, so this is a hybrid stamp.
+
+\leanref{28}
+
+\runin{Ledger.}The number of open recalls comes from public recall feeds. The feeds can lag or miss items, so the ledger records each source checked (FDA, CPSC, manufacturer notices) and its likelihood ratio for ``no open recall''. A supplier checked against all three with no hits might carry 99.9 percent confidence. Appendix~\ref{ch:bayes} shows the arithmetic. Counterexample: ``Supplier 0417: certificate of insurance expired 28 February 2027, contract still active.'' Buyer: Company A, whose customers rely on its suppliers. Existing code: none, though the recall feeds are public.
+
+\subsection{Example 5: Staff training within a deadline}\label{ex:wp_ch04_examples:4}
+
+\runin{The rule.}Illinois rules require staff in assisted living and memory care settings to complete specified training, including dementia training, within a fixed period after hire and annual refreshers afterward. The exact hours and days must be taken from the current administrative code.
+
+\leanref{29}
+
+\runin{Data, counterexample, buyer.}Data: HR and learning management records. Counterexample: ``Worker 4471, hired 3 January, 4 of the required hours completed by the deadline.'' Buyers: senior living operators preparing for state surveys, and suppliers like Company A, as a value added service. Training records can be falsified, so the stamp is a hybrid with an audit sample in the ledger.
+
+\subsection{Example 6: Prior authorization decision deadlines}\label{ex:wp_ch04_examples:5}
+
+\runin{The rule.}Under the CMS interoperability and prior authorization rule, many health plans in federal programs must decide expedited prior authorization requests for items and services other than drugs within 72 hours and standard requests within 7 calendar days, with these timeframes applying from 2026. A plan or a provider group can stamp its decision timeliness.
+
+\leanref{30}
+
+\runin{Data, counterexample, buyer.}Data: utilization management logs. Counterexample: ``Request PA-20931, expedited, received Friday 16:10, decided Tuesday 09:45, 89.6 hours.'' Buyers: health plans that want to prove compliance, provider groups that want to document delays, and employers choosing plans. Section~\ref{ch:health} adds the check that each denial gives a reason.
+
+\subsection{Example 7: Benefit eligibility}\label{ex:wp_ch04_examples:6}
+
+\runin{The rule.}Eligibility for Medicaid, for food assistance (SNAP) or for the earned income tax credit (EITC) depends on income, household size, assets and dates, with thresholds that change every year. When we first read it, the \repo{lawlib} repository encoded about 700 tax and benefit formulas, these programs among them. It was no longer public on 21 December 2026 (Appendix~\ref{app:repos}), so the formulas would have to be obtained from its author or written again.
+
+\runin{How Proofmark uses it.}A senior living operator admitting a resident who expects Medicaid coverage could run the resident's information through such a Lean formula and receive a stamp on the eligibility calculation, with the parameter values and their effective dates; the state agency still decides. A community organization helping families claim the EITC can stamp each return's credit calculation. 
+
+\runin{Data, counterexample, buyer.}Data: household income and size, supplied by the applicant. Counterexample: ``Household income exceeds the threshold for a family of three by \$1,140 for tax year 2026.'' Buyers: operators, benefits navigators, legal aid groups and tax preparers.
+
+\subsection{Example 8: Chain of title}\label{ex:wp_ch04_examples:7}
+
+\runin{The rule.}A chain of title is unbroken if every conveyance in the recorded history of a parcel transfers from the person who received the previous conveyance, the records are in date order, and the current owner is the grantee of the last conveyance.
+
+\leanref{31}
+
+\runin{Data, counterexample, buyer.}Data: Cook County land records (kept by the County Clerk since the Recorder of Deeds office was merged into it). Counterexample: ``Deed recorded 2011 conveys from Smith Trust, but the prior deed conveyed to Smith Family Trust; name mismatch requires review.'' Buyers: title agents, lenders and buyers.  The stamp does not replace title insurance; it reduces the cost of producing it.
+
+\subsection{Example 9: Lien priority}\label{ex:wp_ch04_examples:8}
+
+\runin{The rule.}Under a race notice recording system, liens generally rank in the order they were recorded, with statutory exceptions such as property taxes and some mechanics' liens. A payoff statement must pay liens in priority order.
+
+\leanref{32}
+
+\runin{Data, counterexample, buyer.}Data: recorder and tax records. Counterexample: ``Second mortgage listed before a property tax lien.'' Buyers: closing agents, lenders, and servicers handling short sales. The \repo{austrian-law-lean} project, which encodes parts of the Austrian civil code, may show how another legal system structures the same idea.
+
+\subsection{Example 10: Course completion and grading}\label{ex:wp_ch04_examples:9}
+
+\runin{The rule.}A student earns a credential if every required assignment was submitted, every autograded problem passed, the weighted score meets the threshold, and any late penalty followed the syllabus.
+
+\leanref{33}
+
+\runin{Data, counterexample, buyer.}Data: learning management system exports and autograder results from \repo{lean4-autograder-main}. Counterexample: ``Student 22, project 3 missing; weighted score 0.81 below cut of 0.85.'' Buyers: online course providers, professional certification bodies, and continuing education programs for nurses and care staff, which ties education back to healthcare and to Company A's customers.
+
+\subsection{What the examples have in common}
+
+Three lessons follow. First, the logic is simple. None of these rules needs advanced mathematics; the difficulty is in reading the source carefully. Second, most of the value is in the data connection, which is where Proofmark's product work lies. Third, the same building blocks (dates, deadlines, lists of records, thresholds) recur across every vertical, so each module makes the next one cheaper.
+
+\clearpage

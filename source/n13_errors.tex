@@ -1,0 +1,96 @@
+\section{How many errors remain?}\label{ch:errors}
+
+The kernel guarantees that a proof proves its statement. Nothing guarantees that the statement says what the law says. Every rule library will contain some rules that misread their sources. The question is not whether there are errors but how many, and how fast they are being found. That is a statistical question, and statisticians have been answering it for software since the 1970s.
+
+\subsection{Two kinds of error}
+
+A rule can be wrong in two ways.
+
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[Too strict] The Lean rule rejects records the law accepts. A stamp is refused or a counterexample is reported when there is no real violation. This costs the customer time and erodes trust, but it is visible: the customer complains.
+\item[Too lenient] The Lean rule accepts records the law rejects. A stamp is issued for a record that actually violates the law. This is invisible until someone else, a regulator or a court, finds the violation. It is the dangerous kind.
+\end{description}
+
+Both kinds are statement fidelity errors. Proofmark's processes are designed to find both, and the statistics below count both, but the second matters more.
+
+\subsection{Software reliability models}
+
+In 1972 Zygmunt Jelinski and Paul Moranda proposed a model for software testing. A program starts with an unknown number $N$ of bugs. Each bug is found at a constant rate, independently of the others, so when $N-i$ bugs remain, the time to the next discovery is exponential with rate $\phi(N-i)$. Observing the times between discoveries, one can estimate both $N$ and $\phi$, and hence the number of bugs remaining.
+
+The intuition is that the intervals between discoveries lengthen as bugs are fixed. If the first ten bugs arrived a day apart and the next five a week apart, the remaining pool is small. If discoveries keep arriving at the same rate, the pool is large.
+
+Colin Mallows and colleagues at Bell Labs developed Bayesian versions of such models in the 1980s and 1990s, putting a prior on $N$ and on the detection rates and updating as testing proceeds. Dalal and Mallows also asked a practical question: when should testing stop? Their answer balances the cost of further testing against the expected cost of bugs that remain at release. Appendix~\ref{app:errors} gives the models.
+
+\subsection{Applying the models to rule libraries}
+
+For a Proofmark rule library, the ``bugs'' are statement fidelity errors and the ``testing'' is everything that can reveal them: adversarial prompting, expert review, validation against court cases and survey findings, customer complaints, and public scrutiny of the open libraries. Each source finds errors at its own rate.
+
+Suppose the Chicago property module has been through adversarial prompting, two expert reviews and validation against 200 published deposit cases, and Table~\ref{tab:propertyerrors} gives the record of errors found.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrr}
+\toprule
+\hd{Stage} & \hd{Errors found} & \hd{Cumulative} \\
+\midrule
+Adversarial prompting & 9 & 9 \\
+First expert review & 4 & 13 \\
+Validation against cases & 2 & 15 \\
+Second expert review & 1 & 16 \\
+Public review, first month & 0 & 16 \\
+\bottomrule
+\end{tabular*}
+\caption{Illustrative error discovery for a property module.}\label{tab:propertyerrors}
+\end{table}
+
+The declining count per stage is the signature of a shrinking pool. A simple model in which each stage catches a fixed fraction $q$ of the remaining errors gives, for an initial pool $N$, expected counts $Nq$, $Nq(1-q)$, $Nq(1-q)^2$ and so on. Fitting this to the first four stages gives $q$ near 0.53 and $N$ near 17, suggesting about one error remains. The uncertainty is large with numbers this small, and the stages are not identical, so a Bayesian treatment with a prior on $N$ and stage specific detection rates is better. The qualitative conclusion, that the module is close to clean, holds only if the later stages were about as good at finding errors as the first. If they were weaker, falling counts can hide a larger pool.
+
+\subsection{Capture and recapture}
+
+A second method comes from ecology. To estimate the number of fish in a lake, catch some, mark them, release them, and catch again. If $n_1$ fish are caught the first time, $n_2$ the second, and $m$ of the second catch are marked, the Lincoln Petersen estimate of the population is
+\[
+\hat N = \frac{n_1 n_2}{m}.
+\]
+The logic is that the fraction of marked fish in the second catch estimates the fraction of the whole population caught the first time.
+
+Applied to rule review, give the same module to two independent reviewers. If the first finds $n_1=10$ errors, the second finds $n_2=8$, and $m=6$ errors were found by both, the estimate of the total is $10\times 8/6\approx 13$. Together they found $10+8-6=12$ distinct errors, so about one remains. If the overlap had been small, say $m=2$, the estimate would be 40, with 24 remaining unfound, a clear signal that the module needs much more review.
+
+Capture and recapture assumes the reviewers find errors independently and that every error is equally findable, neither of which is quite true. Reviewers trained the same way miss the same things. That is a reason to use reviewers with different backgrounds: a lawyer, a practitioner who applies the rule daily, and an AI adversary.
+
+\subsection{Good and Turing on unseen species}
+
+A third method was developed by I. J. Good and Alan Turing at Bletchley Park, as part of the work on German Enigma ciphers, and later applied to estimating the number of unseen species. The Good Turing estimate of the probability that the next item observed is of a new type is
+\[
+\hat p_{\text{new}} = \frac{n_1}{n},
+\]
+where $n$ is the number of items observed and $n_1$ the number of types observed exactly once. For rule review, to take figures separate from the table above, if 200 validation cases have been run and the errors they revealed include three that appeared in exactly one case each, the chance that the next case reveals a new kind of error is about $3/200=1.5$ percent.
+
+Good and Turing's method is especially useful for customer data, where the ``types'' are kinds of edge case. A deposit module that has seen thousands of tenancies, with very few edge cases seen only once, is unlikely to meet a new kind of edge case in the next tenancy.
+
+\subsection{What to publish}
+
+These estimates are not just internal tools. The design calls for Proofmark to publish, for every module, the number of errors found by each review stage, the estimated number remaining with an interval, and the date of the last error found. A reader of a stamp can then see not only that a rule was signed off, but how thoroughly it was tested and how confident the company is that it is right.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.2cm}X}
+\toprule
+\hd{Module report item} & \hd{Example} \\
+\midrule
+Errors found by stage & 9, 4, 2, 1, 0 \\
+Estimated remaining & 1 (90\% interval 0 to 4, invented for the example) \\
+Last error found & 14 May 2027 \\
+Independent reviewers & 2 lawyers, 1 property manager, 1 AI adversary \\
+Validation cases & 200 published deposit cases \\
+\bottomrule
+\end{tabularx}
+\caption{An illustrative module reliability report.}
+\end{table}
+
+
+
+\begin{keybox}[Errors as data]
+Treat statement fidelity errors as data, not embarrassments. Count them by stage, estimate how many remain, publish the estimate, and stop reviewing when the next stage is worth less than it costs. A company that does this will be trusted more than one that claims to have no errors at all.
+\end{keybox}

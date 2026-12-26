@@ -1,0 +1,140 @@
+\chapter{Every Transaction, Every Object}\label{sec:provenance}
+
+\begin{keybox}[In brief]
+A mango, a bottle of wine and every transaction can carry a certificate that travels with them: blockchain's promise, with meaning added. Shipping adds the documents that move goods: one holder for each bill of lading, possible routes, late fees recomputed from the contract, and the arithmetic of origin.
+\end{keybox}
+
+The idea behind blockchain was attractive: record every transaction in a shared ledger nobody can quietly alter, and strangers can trust the record without trusting each other. The idea was right. What it lacked was meaning. A ledger can show that an entry was written no later than a certain time and has not changed since. It cannot prove that the entry is correct, that the price matched the contract, that the fruit stayed cold, or that the wine is what the label says.
+
+Lean supplies the missing half. Each transaction and each object can then carry a certificate with two guarantees: the record has not been altered, and it satisfies the rules. A chain of fingerprints with a daily outside time stamp gives the first, from the moment of each day's time stamp: whoever keeps the chain could still rewrite entries made since the last one. A proof gives the second. No coin, mining or public network is needed.
+
+\section{The traveling certificate}
+
+An object's certificate is a list of events, each signed by the party responsible and linked to the one before, together with a proof that the list satisfies stated rules.
+
+\leanref{48}
+
+Two of the rules are general. The first says that each event carries the hash of the one before and that the times do not decrease; recomputing the hashes and checking the signatures is done outside Lean. The second is run on the handovers alone, without the temperature readings between them, and says that the event right after each shipping event, if there is one, is a receipt. Every example below adds rules specific to the product. The farms, lots, serial numbers and findings are invented.
+
+\section{Fruit, wine, medicine and other objects}
+
+\subsection{A piece of fruit}\label{ex:pv:0}
+
+A mango is picked in Piura, Peru, packed, trucked to the port, shipped cold to Philadelphia, cleared, trucked to a Chicago distribution center and put on a shelf. The shopper scans a code on the sticker.
+
+\pmroom{76pt}\runin{The rules.}\par\nobreak
+\begin{itemize}[itemsep=1pt]
+\item The orchard held a current organic certificate on the day of harvest.
+\pmkeep\item The lot passed the required hot water treatment for its weight class.
+\item Every recorded temperature from packing to the store is between 10 and 13 degrees Celsius, with no gap in readings longer than 30 minutes.
+\item No more than 28 days passed from harvest to shelf.
+\pmkeep\item Each handler is on the importer's approved list.
+\end{itemize}
+
+\leanref{49}
+
+\runin{Counterexample.}``Lot PE-2291, container 7: no temperature reading between 03:10 and 05:25 on 9 March, during transfer at the port.'' The lot is not condemned. It is flagged, and the importer decides. Without the certificate nobody would know there was a decision to make.
+
+\runin{What the shopper sees.}``Grown at Fundo Santa Rosa, Piura. Picked 2 March. Certified organic on that date. Recorded between 10 and 13 degrees for 19 days. Seven handlers, all approved. Verified from signed records, with temperature confirmed by two independent loggers.'' One tap opens the events; a second opens the proof, if the importer has made the records public.
+
+\subsection{A bottle of wine}\label{ex:pv:1}
+
+Wine is the classic case for provenance because the price depends on facts the buyer cannot taste in advance: where the grapes grew, the year, who made it, how it was stored, and whether the bottle is the one that left the cellar.
+
+\pmroom{76pt}\runin{The rules.}\par\nobreak
+\begin{itemize}[itemsep=1pt]
+\item \emph{Appellation.} At least the required share of the grapes came from parcels inside the named area. In the United States the share is 85 percent for a named viticultural area (27 CFR 4.25).
+\pmkeep\item \emph{Vintage.} At least the required share was harvested in the stated year.
+\item \emph{Volume balance.} Bottles filled under the label do not exceed what the stated harvest could yield.
+\item \emph{Storage.} From bottling to sale the temperature stayed within a set band.
+\item \emph{Identity.} The seal recorded at bottling is the seal read at sale, and each change of owner is signed.
+\pmkeep\item \emph{Duty.} Excise was paid, or lawfully suspended or exempted, at each border the bottle crossed.
+\end{itemize}
+
+\leanref{50}
+
+The volume balance catches one kind of fraud, selling more than was grown, provided the weights are honest. A producer who sells 60,000 bottles of a wine whose vineyard can yield 40,000 has a problem no label can hide, and the proof needs only the weighbridge tickets, the bottling log and an agreed figure for the liters of wine a kilo of grapes can yield.
+
+\runin{Counterexample.}``Bottle 0932 of 6,000: sold at auction in 2031 with a seal number recorded as destroyed in 2029.'' Or, less dramatically: ``Case stored for 14 months at a facility with no temperature log.'' The first is a forgery or an error in the records. The second is a discount.
+
+\runin{What the buyer sees.}``Estate grown, 100 percent from parcel 12. Harvested 14 to 18 September 2024. Bottled 3 June 2026, number 0417 of 6,000. Three owners. Recorded storage between 11 and 14 degrees throughout. Verified from signed records.''
+
+\subsection{A box of medicine}\label{ex:pv:3}
+
+A box of an injectable drug leaves a factory in Ireland, passes through a wholesaler in Memphis and reaches a hospital pharmacy in Chicago. In the United States, the Drug Supply Chain Security Act of 2013 already requires, with exemptions, that each package carry a unique serial number and that each change of ownership be recorded. The certificate adds a proof that the records satisfy the rules.
+
+\pmroom{76pt}\runin{The rules.}\par\nobreak
+\begin{itemize}[itemsep=1pt]
+\item The serial number was issued by the maker and appears on no other package.
+\pmkeep\item Every owner from maker to pharmacy is licensed, and each handover is signed by both~sides.
+\item The box stayed between 2 and 8 degrees Celsius, except for time outside that range that in total is within the label's allowance.
+\pmkeep\item On the day it is dispensed the lot is not expired and not under recall.
+\end{itemize}
+
+\leanref{51}
+
+\runin{Counterexample.}``Serial 0048812: dispensed at a pharmacy in Phoenix on 4 May and presented at a pharmacy in Chicago on 6 May.'' Either one of the two boxes is a copy or one of the scans is wrong. Because the check runs at the moment of dispensing, the second box is stopped at the counter, provided both pharmacies record their scans in one register.
+
+\runin{What the pharmacist sees.}``Serial number valid and seen once, in date, not recalled, recorded temperatures in range, three licensed owners. Verified from signed records 10:42.'' The time on that line does the work of the decision stamp of Section~\ref{sec:healthmodels}. If the lot is recalled the next day, the record, by then anchored, shows that the box was dispensed while it was still good to dispense. If the recall comes at noon the same day, the order still rests on the clock that wrote the time, so that clock should not be the pharmacy's own.
+
+\pmroom{147pt}
+\subsection{More objects}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{>{\raggedright}p{2.99cm}>{\raggedright}p{5.69cm}>{\raggedright\arraybackslash}p{4.34cm}}
+\toprule
+\hd{Object} & \hd{Rules a certificate checks} & \hd{What it is meant to catch} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+Coffee\label{ex:pv:2} & Farm and cooperative named; price paid to the grower at or above the stated floor; lot weights balance from cherry to green bean to roast. & Claims of fair price with no payment behind them. \\*
+Fish & Vessel licensed for the area and date; catch within quota; species on the label matches the landing record; cold chain unbroken. & Species substitution and illegal catch. \\
+
+Olive oil & Olives from the stated region and harvest; acidity test below the grade's limit; volume balance against the mill's intake. & Blended oil sold as single origin. \\
+A diamond & Mine of origin; each cutter and dealer signed; weight after cutting consistent with rough weight; grading report matches the stone's inscription. & Conflict stones and swapped certificates. \\
+A handbag & Made at the stated workshop; serial unique; each resale signed by the owner. & Counterfeits in the resale market. \\
+Beef & Animal identity from birth; withdrawal period after any drug observed; slaughter at an inspected plant; temperature log. & Mislabeled origin and residue violations. \\
+Timber & Harvest permit covers the plot and volume; species matches; transport documents chain to the mill. & Illegal logging. \\
+A battery & Cobalt and lithium from audited mines; recycled content at or above the stated share; carbon figure recomputes from declared inputs. & Unsupported green claims. \\*
+A concert ticket & Issued once; current holder is the last signed transferee; resale price within the organizer's cap. & Duplicates and scalping above the cap. \\
+\end{longtable}
+\end{center}
+
+\section{Every transaction}
+
+The same certificate applies to things that are not objects. A payment, an invoice, a trade, a payroll run and an insurance claim are events with rules.
+
+\leanref{52}
+
+When every transaction between two firms carries such a certificate, much of reconciliation disappears. There is no month end argument about whether the price on an invoice matched the contract, because the invoice would not have been issued unless it did. Auditors can check the stated rules on the whole ledger and use sampling for what a proof cannot reach: whether the goods arrived and the records are true. Disputes shrink to those questions and to the cases the rules did not foresee.
+
+\pmroom{381pt}
+\subsection{How this differs from a blockchain}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{3.15cm}>{\raggedright}p{4.80cm}>{\raggedright\arraybackslash}p{5.07cm}}
+\toprule
+ & \hd{Public blockchain} & \hd{Proofmark certificate} \\
+\midrule
+What is guaranteed & The record is unaltered and ordered. & The record is unaltered, ordered and satisfies stated rules. \\
+Who keeps it & Every node on a public network. & The parties, with a daily anchor at an outside time stamping service. \\
+Cost per record & Network fees; energy for some designs. & The computing time of a proof check, not yet measured, and Proofmark's fee. \\
+Privacy & Public by default. & Private by default; the stamp and fingerprints can be shown without the data, but replaying the proof needs the records. \\
+Meaning of an entry & Whatever the writer says it means, beyond the network's own validity rules and any smart contract's code. & Defined by a rule in Lean with an expert's signoff. \\
+Tokens & Usually required. & None. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A customer who already runs a blockchain loses nothing. The fingerprints can be written there as easily as anywhere else. What matters is that the entry carries a proof.
+
+\begin{keybox}[The limit, stated plainly]
+A certificate proves things about records. It cannot prove that the thermometer was in the container, that the weighbridge was honest or that the seal is on the right bottle. Those are evidence questions, and Proofmark handles them with the Bayes ledger: independent sensors, signed readings, random inspection and the volume balance, each weighed for how strongly it supports the claim. The honest label on a mango is ``verified from signed records, with temperature confirmed by two independent loggers'', and the stamp says exactly that.
+\end{keybox}
+
+\input{x_shipping}

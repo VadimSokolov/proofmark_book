@@ -1,0 +1,87 @@
+\section{Healthcare operations}\label{sec:apps_health}
+
+Section~\ref{sec:healthmodels} covered decisions drafted by models. Hospitals and clinics also run on rules that have nothing to do with AI: price disclosure, billing protections, staffing, controlled substances, waiting times and appeals. Most are enforced today by periodic surveys, sampled audits and complaints. The eight applications below show how each could be checked continuously. The counterexamples and stamps are invented. Legal thresholds quoted here should be confirmed against current law in the relevant state.
+
+\subsection{Hospital price transparency}\label{ex:aph:0}
+
+\runin{The rule.}US hospitals must publish a machine readable file of their standard charges, including payer specific negotiated rates, and update it at least once a year. CMS can fine hospitals that do not publish a compliant file.
+
+\leanref{16}
+
+\runin{Counterexample.}``Code 70450 (CT head without contrast), payer Plan B: published rate \$612, paid rate \$744 since a contract amendment in April that the file does not reflect.'' This may not break the federal rule, which asks for a yearly update, but the hospital should know it.
+
+\runin{Stamp.}``The standard charges file of 1 November covers every code and payer with a claim paid in October, at the rates paid.''
+
+\runin{Who pays.}Hospitals facing enforcement, employers comparing prices, and patients shopping for care.
+
+\subsection{Good faith estimates for patients paying themselves}\label{ex:aph:1}
+
+\runin{The rule.}Under the No Surprises Act, a patient who is uninsured or not using insurance must receive a good faith estimate of expected charges before care scheduled at least three business days ahead, or on request. If the final bill exceeds the estimate by 400 dollars or more for a provider, the patient may dispute it, generally within 120 days. A provider can check every bill against its estimate before sending it.
+
+\leanref{17}
+
+\runin{Counterexample.}``Patient account 66018: estimate \$2,150; bill \$2,710 after an added imaging study.'' The bill can still be right, but the patient has a right to dispute it, and the provider should know before mailing it.
+
+\runin{Stamp.}``Every self pay patient scheduled in the quarter received an estimate before care; 14 bills exceeded their estimate by \$400 or more and were reviewed before sending.''
+
+\subsection{Nurse staffing ratios}\label{ex:aph:2}
+
+\runin{The rule.}Some states set minimum nurse staffing ratios by unit; California, for example, requires one licensed nurse for every two patients in intensive care at all times. Others require posted staffing plans. Compliance is a property of every shift and every hour.
+
+\leanref{18}
+
+\runin{Counterexample.}``ICU 3 West, 14 March, 02:00 to 04:00: 9 patients, 4 nurses on the floor; one nurse on a break with no relief recorded.'' Breaks without relief are easy to miss in a daily average.
+
+\runin{Stamp.}``Staffing in all covered units met the ratios in every hour of the quarter, breaks included, computed from the timekeeping and census systems.''
+
+\subsection{Controlled substance counts}\label{ex:aph:3}
+
+\runin{The rule.}Under typical hospital policy, and in some states by rule, every dose of a controlled substance removed from an automated dispensing cabinet must be administered, returned or wasted with a witness, and the cabinet count must match the record at each count. Diversion is detected by discrepancies that are hard to see by hand.
+
+\leanref{19}
+
+\runin{Counterexample.}``Unit 5 North, night shift: 11 hydromorphone removals by one nurse; for three of them no administration, return or waste is documented, and the same colleague witnessed the waste of the others.''
+
+\runin{Stamp.}``Every controlled substance removal in March is documented as administered, returned or wasted with an independent witness; counts reconcile at every shift change.''
+
+\subsection{Appointment access standards}\label{ex:aph:4}
+
+\runin{The rule.}Health plans in a number of states must meet access standards: a routine primary care appointment within a set number of business days, urgent care within a set number of hours. Plans survey their networks; a proof can check actual scheduling data.
+
+\leanref{20}
+
+\runin{Counterexample.}``Behavioral health, county 7: 38 percent of first appointments offered within the standard, against a required 90 percent.''
+
+\runin{Stamp.}``Access standards for 2027 computed from 1.4 million scheduling requests: primary care 94 percent, specialty 88 percent, behavioral health 71 percent, by county.''
+
+\subsection{Claim denials and appeal deadlines}\label{ex:aph:5}
+
+\runin{The rule.}When a plan denies a claim it must state the reason and the appeal rights, and decide an appeal within set times, shorter for urgent care. Each denial and appeal is a dated event with required contents.
+
+\leanref{21}
+
+\runin{Counterexample.}``Appeal 41187, marked urgent: decided after 6 days.''
+
+\runin{Stamp.}``Every denial in the quarter states its reason and appeal rights; 2,203 appeals decided within the required times.''
+
+\subsection{Medication reconciliation at discharge}\label{ex:aph:6}
+
+\runin{The rule.}Before discharge, the patient's home medications and hospital medications must be reconciled: each continued, changed or stopped, with a reason, and the list given to the patient and the next provider.
+
+\leanref{22}
+
+\runin{Counterexample.}``Discharge of patient 3392: home anticoagulant neither continued nor stopped on the list; restarted at home with a new hospital anticoagulant.''
+
+\runin{Stamp.}``Every discharge in the quarter has a complete reconciliation covering home and hospital medications, sent to the next provider.''
+
+\subsection{Infection control bundles}\label{ex:aph:7}
+
+\runin{The rule.}A central line bundle requires hand hygiene, full barrier precautions, a skin antiseptic, an optimal site and a daily review of whether the line is still needed. Studies have linked fuller use of the bundle to lower infection rates, and auditors check a sample of lines.
+
+\leanref{23}
+
+\runin{Counterexample.}``Line CL0812: no necessity review documented on 3 of 11 line days.''
+
+\runin{Stamp.}``All central lines placed in 2027 have a complete insertion checklist and a necessity review on every line day.''
+
+

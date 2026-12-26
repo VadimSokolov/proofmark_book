@@ -1,0 +1,149 @@
+\chapter{The Idea: A Stamp You Can Check}\label{ch:idea}
+
+\begin{keybox}[In brief]
+What a tracking number does for a parcel, a stamp does for a piece of knowledge: it gives a code, a time, a status and a history that can be looked up. It keeps three questions apart. Does the rule hold on these records? A proof answers. Does the rule mean what its source means? A named expert signs. Are the records true? A ledger weighs the evidence. The stamp also says when it expires and what it does not cover.
+\end{keybox}
+
+\section{From seals to proofs}
+
+Goldsmiths in London have struck a stamp on silver since the fourteenth century to certify its purity. A hallmark is valuable because the assay office is trusted and the test is standard. Its weakness, shared by every seal, diploma and auditor's opinion, is the one Chapter~\ref{ch:verify} described: nobody can look inside it. Proofmark proposes a stamp you can open. The rule is written in Lean, the data are listed, and the check is a proof that any customer, regulator, student or patient with access to the records can rerun.
+
+\section{A tracking number for knowledge}\label{sec:parcel}
+
+You already know how a stamp works, because you have waited for a parcel. A package sent through Amazon, UPS or FedEx carries a code that picks it out from every other package on the road. When the package is handled the code is scanned, and a line is added to its history: picked up, sorted, out for delivery, delivered, each with a time. You do not phone the driver. You look up the number.
+
+A Proofmark stamp would do the same for a piece of knowledge: a proof, a contract rule, a report, a decision. It has the same four parts.
+
+\begin{description}[leftmargin=2.2cm,style=nextline]
+\item[A code] It identifies exactly this item. A parcel has a label. A file has a fingerprint, a short code computed from its contents, so that changing one comma changes the code. The stamp has a number of its own, which is what you look up, and it lists the fingerprints of the files that were checked.
+\item[A time] Every step is time stamped, and once a day a fingerprint of the log is lodged with an outside service, so that from then on nobody can change a date without being seen.
+\item[A status] Anyone with the stamp's number can look it up: valid, due for renewal, amber (the evidence is still short of the threshold), suspended, expired or revoked. Private records stay private: the stamp shows their fingerprints, not the records.
+\item[A history] First the item is received. If the stamp rests on a rule, a named person confirms what the rule means. Then the item is checked and stamped, and later it is rechecked, renewed or withdrawn.
+\end{description}
+
+\begin{figure}[h]
+\centering
+\input{fig/parcel}
+\caption{Two tracks, one for a parcel and one for a piece of knowledge. The times are invented.}
+\label{fig:parcel}
+\end{figure}
+
+The comparison stops at the lid of the box. A delivery scan shows that the parcel arrived. It does not show that the right thing is inside, or that it works. A stamp goes further on one question: this exact file passed this exact check. Where the check is a proof, anyone given the records can repeat it and get the same answer. Where it is a ledger of evidence, anyone can redo the sum. On the other questions the stamp cannot decide for you. Is the formal statement the one that was intended? A named person has to say so. Are the records true? A ledger can make that more or less likely, but no check on a file can settle it.
+
+\section{What a stamp contains}
+
+A stamp is a dated certificate that a named rule holds on named records (a proof stamp), that a fact about the world is supported to a stated confidence (an evidence stamp), or that a rule holds given facts supported by evidence (a hybrid stamp). It is kept as a small structured record. In Lean, a proof stamp or a hybrid stamp looks like this; an evidence stamp has no rule or proof field.
+
+\pmcodespace{10}
+\begin{lstlisting}
+structure Stamp where
+  claim    : String
+  rule     : Prop
+  proof    : rule
+  sources  : List Doc
+  data     : List Fingerprint
+  evidence : Ledger
+  signoff  : Expert
+  issued   : Date
+  expires  : Date
+\end{lstlisting}
+
+
+Each field answers a question a skeptical reader would ask.
+
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[claim] What exactly is being certified? For example: ``Every security deposit held by Lakeview Property LLC for a tenant who moved out in 2027 was returned within the statutory deadline, with an itemized statement of any deductions.''
+\item[rule] What rule does the claim rest on? The rule is a Lean proposition, so its formal meaning is fixed and machine readable.
+\item[proof] Why does the rule hold? The proof is checked by the Lean kernel. A proof stamp or a hybrid stamp cannot be issued without one.
+\item[sources] Where did the rule come from? Each rule links to the statute section, contract clause or policy paragraph it encodes.
+\item[data] Which records were checked? Fingerprints of the records are stored, so anyone who holds the records can confirm that the same data were used.
+\item[evidence] What uncertain facts does the claim depend on? The ledger records each check and its weight, the likelihood ratio explained in Section~\ref{ch:evidence_plain}.
+\item[signoff] Does the Lean rule mean what its source means? A named expert confirms the translation and grades it (Section~\ref{ch:product}): a licensed lawyer where the source is a statute or regulation, a clinician for a clinical guideline, the customer's own team for its contract.
+\item[issued, expires] When was this true? Rules change and data age, so every stamp has a shelf life and is rechecked.
+\end{description}
+
+In a proof stamp the evidence field is empty: such a stamp says that the rule holds on the records supplied, and nothing about whether they are true. The published record adds the stamp's number, its kind and status, the version and grade of any rule, a list of known exceptions, which may be empty, and a list of what the stamp does not cover. A record that lacks either list is not valid (Appendix~\ref{app:api}).
+
+\subsection{Three kinds of stamp}
+
+Not every claim can be proven from rules alone. The design has three kinds of stamp, and the difference is printed on the stamp itself. A stamp may also report a recorded run of a program or a signed declaration, each labeled as such and not as a proof (Chapter~\ref{ch:books}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.6cm}X>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\hd{Kind} & \hd{What it certifies} & \hd{Example} \\
+\midrule
+Proof stamp & A rule holds for all the records supplied. The Lean kernel checked every case. & Every invoice line matches contract price. \\
+Evidence stamp & A fact about the world is supported by evidence to a stated confidence. & Supplier on time delivery rate exceeds 95 percent with 99 percent confidence. \\
+Hybrid stamp & A rule holds, given facts that are themselves supported by evidence. & Facility meets staff training rule, given training records verified by spot audit. \\
+\bottomrule
+\end{tabularx}
+\caption{The three kinds of Proofmark stamp.}
+\end{table}
+
+Many useful stamps are hybrids. The rule (for illustration, ``every direct care worker completes eight hours of dementia training within 30 days of hire'') is proven in Lean. The facts (``these training records are genuine'') are supported by a ledger that combines document checks, audit samples and system logs. Appendix~\ref{ch:bayes} explains how the ledger works.
+
+\section{How a stamp is made}
+
+\begin{figure}[h]
+\centering
+\input{fig/life-cycle}
+\caption{The life cycle of a stamp. A recheck, nightly for live business data, repeats the checks on the current data; the cycle returns to the source text only when the source has changed.}
+\end{figure}
+
+The cycle has eight steps.
+
+\begin{enumerate}
+\item Collect the source text: the statute, regulation, contract or policy.
+\pmkeep\item Write the rule in Lean. The rule author pastes the source text into Claude, asks for a Lean definition, and reviews it. Claude drafts, Lean checks the syntax and types, and the author reads the result line by line. A second AI session then tries to break the rule, and the cases it finds become tests that the rule must pass before anyone signs it (Section~\ref{sec:fidelity}).
+\item Ask a named expert to confirm the Lean rule means what the source means. This is the step machines cannot do alone, and it is where most errors would otherwise hide.
+\item Connect the customer's data, confirm that each column is mapped to the right field, and run the check. For a rule that can be decided by computation, record by record, the check either yields a proof or finds the record that breaks the rule. For other rules, a failed proof attempt shows only that no proof was found.
+\item Add evidence for uncertain facts to the Bayes ledger.
+\item Issue the stamp with an expiry date.
+\item Publish the stamp to the registry, where anyone with the stamp identifier can look it up, and anyone who also has the records can rerun the check.
+\pmkeep\item Recheck on the stamp's schedule, nightly for live business data. If the data change and the check fails, the stamp is suspended and the customer is told which record broke it. A new version of the rule does not by itself alter a stamp already issued; it applies when the customer upgrades or renews. The exception is a version that corrects a serious error: the stamps that rest on the old version are then revoked (Section~\ref{sec:signer}).
+\end{enumerate}
+
+\subsection{Why a counterexample is as valuable as a proof}
+
+When a rule that can be decided record by record fails, the checker does not just say no. It points to the exact case, the counterexample. For a deposit rule, it names the tenant, the move out date, the return date and the missing itemized statement. For an invoice rule, it names the line, the contract price and the billed price. For a training rule, it names the worker and the missing hours.
+
+That changes the economics of compliance. Today a compliance officer learns about a problem from an inspector, a lawsuit or a customer complaint, usually months after the fact. With nightly rechecks, the problem surfaces the morning after it is recorded, with the record attached. Most of the value for early customers would come from counterexamples, not stamps. The stamp is what they show the world; the counterexample is what they use internally.
+
+\section{What a stamp is not}
+
+A Proofmark stamp is narrow on purpose. It is not a general seal of approval. It never says ``this facility is good'' or ``this landlord is honest.'' It says which rule was proven, or which fact was supported and how strongly, on which data and on which date. That narrowness is a feature. It makes the stamp honest, makes it hard to misuse in marketing, and makes it defensible if challenged.
+
+A stamp is also not legal advice. The expert signoff confirms that a Lean rule faithfully encodes a source text. It does not certify that the source text is the only law that applies. Every stamp page lists what was checked and, in plain language, what was not.
+
+\subsection{The name}
+
+Proofmark is a working name. It joins two ideas: a proof, which a machine can check, and a hallmark. Others already use the name, or one close to it, for products of their own, including the authentication of photographs and video and the time stamping of documents. Neither the authors nor this book has any connection with them. Proof mark is also a standard term in firearms testing. A company founded on this plan would need a trademark search and legal advice before it chose a name, and might well choose a different one.
+
+\section{Evidence in plain English}\label{ch:evidence_plain}
+
+Proofs settle whether a rule holds on the records. They cannot settle whether the records are true. For that, every Proofmark stamp that depends on uncertain facts carries a Bayes ledger. This section explains the idea without mathematics; the appendices hold the details.
+
+\subsection{The ledger as a bank statement}
+
+Think of a ledger as a bank statement for belief. It opens with a balance, the starting confidence based on history: most suppliers have no open recall, most training logs are accurate. Each check is a deposit or a withdrawal. A clean result from a reliable database is a deposit. A complaint that might be related is a small withdrawal. A match in a recall database is a large withdrawal. The size of each entry comes from its likelihood ratio: how many times more likely that result is if the claim is true than if it is false. A ratio above one is a deposit and a ratio below one is a withdrawal, each written on a scale on which entries add up (Appendix~\ref{ch:bayes}). The closing balance, turned back into a percentage, is the stamp's confidence. The stamp also states the threshold this confidence must reach, for example 99 percent; below it the stamp is amber at best, not valid.
+
+The point of the ledger is that the confidence on a stamp is a calculation anyone can redo, from weights anyone can question.
+
+\pmroom{76pt}\runin{Rules for an honest ledger.}\par\nobreak
+
+\begin{enumerate}
+\item Never start at certainty. A claim treated as certain can never be overturned, which is the failure a stamp must avoid.
+\pmkeep\item Do not count the same evidence twice. Two databases that copy each other are one check, not two.
+\pmkeep\item Show the arithmetic. Every entry, its source and its weight are on the stamp page.
+\end{enumerate}
+
+\subsection{Where to look next}
+
+Checks cost money. The ledger also tells Proofmark which check to run next: the one that adds the most confidence per dollar. Cheap database lookups come first; on site audits come last, only when cheaper checks leave the confidence short. The same idea guided the searches for a lost submarine and for a lost city of gold, and it is meant to keep the cost of nightly rechecks down.
+
+\runin{How sure is the rule itself?}A second kind of uncertainty is whether a rule says what its source says. Proofmark would treat errors in rules as data: it would count how many each review stage finds, estimate how many remain, and publish the estimate with each library. A company that does this earns more trust than one that claims to have no errors.
+
+\runin{Where to read more.}The mathematics is in the appendices: the ledger in Appendix~\ref{ch:bayes} and Appendix~\ref{app:prob}, search in Appendix~\ref{ch:search} and Appendix~\ref{app:search}, and remaining errors in Appendix~\ref{ch:errors} and Appendix~\ref{app:errors}. The kernel, axioms and trust model are in Appendix~\ref{ch:trust}, Lean itself in Appendix~\ref{ch:lean}, and the twenty rule patterns in Appendix~\ref{ch:patterns}.

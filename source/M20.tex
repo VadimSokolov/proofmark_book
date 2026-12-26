@@ -1,0 +1,99 @@
+\section{Teams, developers and troubleshooting}\label{ch:ug_teams}
+
+\pmroom{62pt}
+\subsection{Roles}
+
+Organization workspaces have six roles. A person can hold several.
+
+\begin{longtable}{>{\raggedright}p{2.40cm}>{\raggedright\arraybackslash}p{10.91cm}}
+\toprule
+\hd{Role} & \hd{Can} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+Owner & Everything, including billing, deleting the workspace and transferring ownership. \\*
+Admin & Manage people, roles, sources, connectors and settings. \\
+Editor & Create projects, connect sources, run Verify, fix and assign counterexamples, mark known exceptions. \\
+Policy author & Write and edit private policies; run drafts, attacks and tests. \\
+Signer & Sign off policies, accept known exceptions and issue stamps. Usually a lawyer, compliance officer, clinician or editor. \\*
+Viewer & See projects, results and stamps; comment. \\
+\end{longtable}
+
+Separation of duties applies to Proofmark itself: the person who writes a policy cannot be its only signer, and a stamp cannot be issued by the person whose work it certifies except in an Author workspace, where authors may issue stamps on their own book and the stamp page says so.
+
+\runin{Inviting people.}Admins invite people by email. Invitations expire after seven days. Enterprise plans can require single sign on through the company's identity provider, in which case people join automatically when they first sign in.
+
+\runin{Outside signers.}Many signers are outside the organization: an outside counsel, a consulting clinician, a technical reviewer for a book. Invite them as Signers limited to specific policies or projects. They see only what they need to sign, and their signoffs carry their name, role and qualification.
+
+\runin{Audit log.}Every action is logged: who connected a source, changed a mapping, edited a policy, signed, issued, marked an exception, suspended or revoked. The log is append only and can be exported. Auditors and regulators can be given read access to the log for a specific project.
+
+\runin{Billing.}Plans are described on the pricing page. Usage appears on the Billing tab: projects, active stamps, checks run, signers, storage. Owners can set alerts and caps. Verification by the public is always free and never counts toward usage.
+
+\subsection{For developers}\label{ch:ug_dev}
+
+This section is a practical guide to integrating Proofmark. The full reference is in Appendix~\ref{app:api}.
+
+\runin{Keys and environments.}Create API keys in the Developer workspace. Each key belongs to an environment, test or live, and has scopes (read stamps, run checks, manage projects). Test keys run against test policies and never issue public stamps. Store keys in your secrets manager, never in code.
+
+\subsubsection*{The SDK}
+
+Official SDKs are planned for Python, TypeScript and Java. Each wraps the HTTP API.
+
+\leanref{163}
+
+\subsubsection*{Recipe: gate an AI agent's actions}
+
+\begin{enumerate}
+\item Write the policy in the policy editor and get it signed.
+\pmkeep\item In the agent's tool calling loop, before any tool that changes the world (pay, order, refund, send, approve), call \texttt{check} with the proposed action as a record. Fill in the facts the policy tests, such as the agent's identity, the budget and the approver, from your own systems, never from the agent.
+\item If the check passes, execute and attach the stamp identifier to the transaction.
+\item If the result is amber, do what the policy says: go ahead, or wait for a person. If the check fails, return the counterexample to the agent as the tool's result. The agent revises and proposes again.
+\pmkeep\item Log every outcome. Review blocked actions weekly to see whether the policy or the agent needs changing.
+\end{enumerate}
+
+\runin{Recipe: verify on every commit.}For a manuscript, a rule library or a data pipeline in a repository, connect the repository and turn on Verify on push. The result appears as a status check on each commit and pull request. A failed check links to the counterexamples. Teams usually require a passing check before merging to the main branch.
+
+\runin{Recipe: stamp every invoice.}Connect the procurement system with its connector, or send each invoice to \texttt{POST /v1/check} with the contract policy. Store the stamp identifier with the invoice. Failed invoices create tickets through a webhook. At month end, press Verify on the procurement project and issue a summary stamp for the month.
+
+\runin{Recipe: stamp an image pipeline.}For a website's product photographs, connect the image folder with the images template. Set the specifications (size, format, color profile), the rights rule (every file has a license record) and the accessibility rule (every image has alternative text). New images are checked as they arrive. The HTML snippet on each product page shows the image stamp's live status.
+
+\input{x_recipe}
+
+\runin{Writing your own templates.}Advanced users can define templates in Lean: a record structure, a parser from their data format, and a set of rules. Custom templates live in the organization's private policy library, follow the same signoff process, and appear in the New project menu for that workspace.
+
+\runin{Running privately.}Enterprise plans can run the checker inside the customer's cloud account. The deployment pulls signed policy versions from Proofmark, runs checks locally and sends only stamps and fingerprints to the registry; proofs about private records stay in the customer's account. The registry can also be private, visible only to named counterparties, for stamps that should not be public.
+
+\pmroom{148pt}
+\subsection{Troubleshooting}\label{ch:ug_trouble}
+
+\subsubsection*{Common problems}
+
+\begin{longtable}{>{\raggedright}p{4.79cm}>{\raggedright\arraybackslash}p{8.52cm}}
+\toprule
+\hd{Symptom} & \hd{What to check} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+Many failures on the first run & Column mappings, especially dates; the policy version's effective dates; time zones. \\*
+An item is ``not checkable'' & The inventory screen gives the reason: usually a missing data file, an unsupported format or a field the template needs. \\
+A citation fails but the reference is correct & The metadata service may list a different title form. Open the counterexample to compare; mark a known exception if the match is right. \\
+Counting fails on a flat image & The vision count disagrees with the text. Check the image; if correct, add a reviewer count to the ledger. \\
+A stamp was suspended overnight & A source changed. Open the suspension notice for the counterexample or, if the evidence fell below the floor, for the ledger entry that caused it. \\
+Verify is slow & Large first runs take longer; later runs check only what changed. Schedule big runs overnight. \\
+A signer cannot see a policy & Their invitation may be limited to other policies. An admin can widen it. \\*
+Replay fails on someone else's computer & They may not have the records, or may have a different Lean version. The replay command installs the pinned toolchain; ask them to use it. \\
+\end{longtable}
+
+\subsubsection*{When you think a rule is wrong}
+
+If you believe a public policy misreads its source, open the policy and choose Report. Describe the record and why you think the rule is wrong. Reports go to the library's maintainers and the signer, and are visible publicly once triaged. If the report is confirmed, the policy gets a new version, affected owners are notified, stamps that depend on a serious error are revoked, and the reliability report is updated. Confirmed reports are credited.
+
+\runin{When you think a stamp is wrong.}If you are a reader and you believe a stamp misrepresents its subject, choose Report on the stamp page. Proofmark reviews the report, contacts the owner, and if the stamp is wrong, suspends or revokes it with a published reason.
+
+\runin{Getting your data out.}Owners can export everything at any time: sources as uploaded, mappings, policies, runs, counterexamples, stamps and proofs. The export format is documented and uses open formats, so stamps remain verifiable even without Proofmark: the proofs replay with standard Lean tools.

@@ -1,0 +1,141 @@
+\section{API and stamp format}\label{app:api}
+
+This section describes the public interface that Proofmark would have: the stamp format, the main API endpoints, webhooks and the command line tool. It is a design reference for the website and integrations, and details would change before any service is offered.
+
+\subsection{The stamp record}
+
+Every stamp is published as a JSON document, signed by Proofmark. The example is shortened to one of the rules behind the stamp of Section~\ref{ch:children}; the full record also has the issuer, the subject, the source and the assumption record of the rule, the fingerprints of the data, the ledger, the axioms used and the versions of the tools. A proof or hybrid stamp also has a proof bundle, which is public when the records are public and is otherwise released only with the owner's permission.
+
+\pmcodespace{16}
+\begin{lstlisting}[language={}]
+{
+  "stamp_id": "PM2027CB0031",
+  "kind": "proof",
+  "claim": "Text and pictures agree on all 10 spreads",
+  "rules": [ { "id": "proofmark/books/counting", "version": "2027.02",
+               "grade": "A", "signoffs": ["name, role, date"] } ],
+  "audit": { "sorry": false, "comparator": "pass" },
+  "issued": "14 Mar 2027", "expires": "14 Mar 2028",
+  "exceptions": [],
+  "not_covered": ["whether each layer is named for what it shows",
+                  "product safety testing",
+                  "whether the story is good"],
+  "status": "valid"
+}
+\end{lstlisting}
+\snippetfrom{165}
+
+The fields \texttt{exceptions} (an empty list if there are none) and \texttt{not\_covered} are mandatory on every stamp, and \texttt{audit} on every proof or hybrid stamp: a stamp that lacks a required field is not valid. An evidence stamp has no proof to audit.
+
+\pmroom{225pt}
+\subsection{Status values}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\hd{Status} & \hd{Meaning} \\
+\midrule
+valid & All rules proved, if the stamp has any; ledger, if any, above threshold; not expired \\
+due & Valid, expires within 30 days \\
+amber & Rules proved, if any; ledger below threshold but above floor \\
+suspended & A recheck failed, or the ledger fell below the floor; details sent to owner \\
+expired & Past expiry; if the stamp was renewed, its page links to the new one \\
+revoked & Withdrawn, with a published reason \\
+\bottomrule
+\end{tabularx}
+\caption{Stamp status values.}
+\end{table}
+
+\pmroom{136pt}
+\subsection{Endpoints}
+
+\begin{longtable}{>{\raggedright}p{4.89cm}>{\raggedright\arraybackslash}p{8.42cm}}
+\toprule
+\hd{Endpoint} & \hd{Purpose} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{GET /v1/stamps/\{id\}} & Public. Returns the stamp record. \\*
+\texttt{GET /v1/stamps/\{id\}/proof} & Public for stamps on public data; otherwise needs the owner's permission. Returns the proof bundle for replay. \\
+\texttt{POST /v1/stamps/\{id\}/replay} & Same access as the proof bundle. Replays the proof on Proofmark's servers and returns the result. Not offered for health records. \\
+\texttt{POST /v1/projects} & Creates a project from a template. \\
+\texttt{POST /v1/projects/\{id\}/sources} & Connects a source: upload, repository, or system connector. \\
+\texttt{POST /v1/projects/\{id\}/verify} & One click verification: runs every selected stamp. \\
+\texttt{GET /v1/runs/\{id\}} & Returns a run's results and counterexamples. \\
+\texttt{POST /v1/runs/\{id\}/issue} & Issues stamps from a run without open failures once signoffs are complete. \\
+\texttt{POST /v1/check} & AI stamps. Checks one record against a policy version and returns pass with a stamp, amber with a stamp in that status if the rule holds but the ledger lies between the threshold and the floor, or fail with a counterexample. \\
+\texttt{POST /v1/decisions/check} & Decision stamps. Checks a model's output before release and returns status pass or fail, the stamp identifier and any failed checks. \\ \texttt{POST /v1/stamps/\{id\}/attach} & Links a stamp to a receipt or transaction. \\ \texttt{GET /v1/policies} & Lists policies and versions available to the organization. \\*
+\texttt{POST /v1/policies/draft} & Drafts a Lean policy from plain language for review. \\
+\end{longtable}
+
+\subsection{The check call for AI stamps}
+
+\runin{Request.}The caller names the policy and sends the record of one proposed purchase.
+
+\pmcodespace{11}
+\begin{lstlisting}[language={}]
+POST /v1/check
+{
+  "policy": "acme/procurement@2027.03",
+  "record": {
+    "agent": "buyer_bot_2", "vendor": "Northwind",
+    "sku": "CH-3105",
+    "qty": 40, "unitCost": "312.50", "budgetLeft": "50000",
+    "approvedVendors": ["Northwind", "Contoso"],
+    "secondApprover": "buyer_bot_2"
+  }
+}
+\end{lstlisting}
+
+\runin{Response.}The check fails, and the answer names the clause and the two fields that agree when they must not.
+
+\pmcodespace{10}
+\begin{lstlisting}[language={}]
+{
+  "ok": false, "status": "fail",
+  "counterexample": {
+    "rule": "policyOk", "clause": 4,
+    "message": "second approver equals proposing agent",
+    "fields": ["secondApprover", "agent"]
+  },
+  "policy_version": "2027.03",
+  "latency_ms": 38
+}
+\end{lstlisting}
+
+The latency shown is a placeholder, not a measurement. Money is passed as decimal strings and converted to exact rationals, so no rounding occurs in floating point.
+
+\runin{Webhooks.}\pmragged{}Organizations can register webhooks for events: \texttt{run.completed}, \texttt{check.failed}, \texttt{stamp.issued}, \texttt{stamp.due}, \texttt{stamp.suspended}, \texttt{stamp.revoked}, \texttt{policy.updated}. A suspension webhook carries the counterexample, or the ledger entry that brought the evidence below the floor, so a customer's own systems can open a ticket automatically. Each delivery is signed; verify the signature before acting on it. Deliveries retry with backoff for 24 hours.
+
+\pmroom{182pt}
+\subsection{Command line tool}
+
+\begin{longtable}{>{\raggedright}p{4.20cm}>{\raggedright\arraybackslash}p{9.11cm}}
+\toprule
+\hd{Command} & \hd{Action} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{proofmark login} & Signs in through the browser. \\*
+\texttt{proofmark init \{template\}} & Creates a configuration file from one of the templates, such as book, childrens\_book, images, product or policy. \\
+\texttt{proofmark scan} & Lists what was found in the source. \\
+\texttt{proofmark verify} & One click verification from the terminal: runs every selected stamp. \\
+\texttt{proofmark check \{stamps\}} & Runs only the named stamps. \\
+\texttt{proofmark report} & Writes a summary of the last run. \\
+\texttt{proofmark stamp sign} & Signs off and issues stamps from a run without open failures. \\*
+\texttt{proofmark replay \{id\}} & Downloads and replays a stamp's proof locally. \\
+\end{longtable}
+
+The tool runs checks locally by default and sends only fingerprints and results, with proofs only if the user chooses to share them. The configuration file uses plain keys without dashes in names, so that it reads the same in every language binding.
+
+\subsection{Rate limits and privacy}
+
+Public lookups and replays are free and rate limited per address. Organization calls are limited by plan. Stamp pages never show private data; fields marked private in a policy are redacted on the public page and shown only to the owner's team. The public bundle for a stamp on private records contains the rules (for a private rule, as much of it as the owner makes public), the result and the fingerprints, not the records. A third party can confirm that these match the stamp; replaying the proof itself needs the records, which the owner can share under its own terms.

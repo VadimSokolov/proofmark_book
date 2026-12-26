@@ -1,0 +1,13 @@
+% net-audits: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\begin{scope}[shift={(3.15,0)}]
+\foreach \i in {1,...,8} \node[pm/dot] (a\i) at ({90-45*(\i-1)}:2.5) {F\i};
+\begin{scope}[on background layer]\foreach \i in {1,...,8}{\foreach \j in {1,...,8}{\ifnum\i<\j \draw[dsorange,line width=0.75pt] (a\i) -- (a\j);\fi}}\end{scope}
+\node[pm/head] at (0,-3.55) {Pairwise audits\\ 28 relationships};
+\end{scope}
+\begin{scope}[shift={(10.7,0)}]
+\node[pm/key,minimum width=2.1cm,minimum height=1.05cm] (p) at (0,0) {Proofmark\\ checks};
+\foreach \i in {1,...,8}{\node[pm/dot] (b\i) at ({90-45*(\i-1)}:2.5) {F\i}; \draw[dsblue,line width=0.75pt] (p) -- (b\i);}
+\node[pm/head] at (0,-3.55) {One check each, open to all\\ 8 relationships};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,88 @@
+\section{Market sizing and growth models}\label{app:market}
+
+This section sets out the arithmetic behind Chapter~\ref{ch:tam}: the bottom up market estimate with uncertainty, the channel assumption, and customer lifetime value.
+
+\subsection{Bottom up sizing with uncertainty}
+
+The serviceable market is a sum over segments of buyers times price,
+\[
+\mathrm{SAM}=\sum_{k} B_k\,P_k.
+\]
+Both factors are uncertain. Model each as lognormal, $\log B_k\sim\mathrm{N}(\log b_k,\sigma_{B,k}^2)$ and $\log P_k\sim\mathrm{N}(\log p_k,\sigma_{P,k}^2)$, independent. Then each segment's market $M_k=B_kP_k$ is lognormal with
+\[
+\log M_k\sim\mathrm{N}\big(\log b_k+\log p_k,\;\sigma_{B,k}^2+\sigma_{P,k}^2\big),
+\]
+mean $b_kp_k\exp\{(\sigma_{B,k}^2+\sigma_{P,k}^2)/2\}$, and variance
+\[
+\mathrm{Var}(M_k)=(\E M_k)^2\big(e^{\sigma_{B,k}^2+\sigma_{P,k}^2}-1\big).
+\]
+The sum of lognormals has no closed form, but its mean and variance add across independent segments, and a Monte Carlo simulation gives its quantiles.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrrrr}
+\toprule
+\hd{Segment} & \hd{Median \$M} & \hd{$\sigma_B$} & \hd{$\sigma_P$} & \hd{Mean \$M} \\
+\midrule
+Senior living & 443 & 0.05 & 0.40 & 480 \\
+Procurement & 1000 & 0.50 & 0.40 & 1228 \\
+Property managers & 600 & 0.30 & 0.50 & 711 \\
+Title and lien & 555 & 0.10 & 0.60 & 668 \\
+Hospitals & 456 & 0.05 & 0.50 & 517 \\
+Health plans & 150 & 0.50 & 0.50 & 193 \\
+Education & 300 & 0.50 & 0.60 & 407 \\
+\midrule
+Sum & 3504 & & & 4204 \\
+\bottomrule
+\end{tabular*}
+\caption{Illustrative uncertainty in the US serviceable market.}
+\end{table}
+
+The medians are the point estimates of Chapter~\ref{ch:tam}, and the spreads $\sigma_B$ and $\sigma_P$ are our assumptions. The means are higher because lognormal uncertainty is skewed upward. The total's standard deviation, adding the segment variances, is about \$1.2 billion. A Monte Carlo simulation with 200,000 draws gives a median of about \$4.0 billion and a 90 percent range of about \$2.6 billion to \$6.4 billion. The point estimate of \$3.5 billion sits toward the low end of that range, which is appropriate for planning.
+
+\subsection{Channel effects}
+
+A channel partner such as Company A exposes thousands of communities at once with a single agreement. If a channel exposes a base $m_c$ and converts a fraction $\kappa$ in the first two to three years, the channel contributes roughly $\kappa m_c$. The base case assumes $\kappa=0.1$ of an exposed base of about 30,000 communities over two to three years, giving the 3,000 communities in Chapter~\ref{ch:tam}.
+
+\subsection{Customer lifetime value}
+
+A customer paying annual revenue $r$ with gross margin $g$ and annual churn $\delta$ contributes expected gross profit
+\[
+\mathrm{LTV}=\sum_{t=0}^{\infty}r\,g\,(1-\delta)^t\,(1+i)^{-t}=\frac{r\,g\,(1+i)}{i+\delta},
+\]
+with discount rate $i$. Ignoring discounting, $\mathrm{LTV}\approx rg/\delta$, the formula used in Chapter~\ref{ch:business}. With $r=\$91{,}000$, $g=0.78$, $\delta=0.08$ and $i=0.10$, the discounted value is $91{,}000\times0.78\times1.1/0.18\approx\$434{,}000$, about half the undiscounted figure, still more than twelve times a customer acquisition cost of \$35,000.
+
+\subsection{Revenue growth with churn}
+
+Annual recurring revenue evolves as
+\[
+R_{t+1}=R_t(1-\delta)(1+e)+N_{t+1}\bar r_{t+1},
+\]
+where $e$ is net expansion within retained customers and $N_{t+1}$ new customers at average revenue $\bar r_{t+1}$. With net revenue retention $(1-\delta)(1+e)$ above one, existing customers alone grow revenue, which we assume for compliance software as customers add modules. The base case assumes net retention of about 110 percent from 2029, consistent with customers adding property and healthcare stamps, and later AI stamps, to an initial~bundle.
+
+\subsection{Sensitivity}
+
+The obtainable revenue in 2030 is most sensitive to three inputs: the channel conversion $\kappa$, the property price per unit, and whether an insurer partnership occurs. A change in $\kappa$ from 0.10 to 0.05 or 0.15 moves 2030 revenue by about \$9 million. A move in property price from \$30 to \$20 or \$40 per unit per year moves it by about \$3 million. An insurer partnership that pays for stamps on 100,000 insured units adds about \$3 million directly and more through referrals. The three favorable changes together take the base case from about \$41 million to about \$56 million, before referrals. The high case of Chapter~\ref{ch:tam}, about \$72 million, assumes a larger channel and a larger insurer partnership than these. The three inputs are the numbers to watch in the first two years.
+
+\subsection{Model assumptions}
+
+\subsubsection{Market}
+\begin{itemize}
+\item Senior living communities: 31,415 residential care communities (CDC NPALS 2025) plus 14,742 CMS certified nursing facilities (KFF, July 2025), rounded down to 46,100.
+\pmkeep\item Hospitals: about 6,000 US hospitals, a round figure for planning.
+\item Professionally managed rental units: 20 million, a planning assumption equal to roughly half of US renter households.
+\item Organizations with negotiated supply contracts: 50,000, a planning assumption.
+\item Title and lien stamps: 3 percent of 2025 title premiums of \$18.5 billion (American Land Title Association).
+\item Health plans: \$150 million a year, a planning assumption.
+\pmkeep\item Education credentials: \$300 million a year, a planning assumption.
+\end{itemize}
+
+\subsubsection{Operations}
+\begin{itemize}
+\item Gross margin rises from 55 percent in 2027 (services heavy) to 80 percent by 2031.
+\pmkeep\item Churn of 8 to 10 percent a year, a planning assumption: customers who must comply have reason to stay.
+\pmkeep\item Customer acquisition cost falls as channel share rises.
+\end{itemize}
+
+The figures marked illustrative in Chapters~\ref{ch:tam} and~\ref{ch:business} rest on these assumptions, together with those stated beside each table, and should be updated as the pilot produces real data.

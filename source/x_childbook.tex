@@ -1,0 +1,171 @@
+\section{A children's book, from manuscript to stamp}\label{ch:children}
+
+The book stamps described so far were designed for books full of citations, numbers and code. A children's book has almost none of those. It has a few hundred words, a picture on every page, and a reader who cannot check anything. That makes it the best test of the idea. If a stamp can say something useful about a picture book, it can say something useful about almost any product. This section works through one children's book from manuscript to stamp, and the next shows how the same method stamps any image and any physical product.
+
+\subsection{The book}
+
+The book, its author and the stamp shown below are invented, and the checks are described as they are designed to work. Suppose an author has written a counting book called \emph{Pip Counts to Ten}. Pip is a small yellow duck who walks to the lake, and on each spread she meets more of something: one frog, two snails, three dragonflies, up to ten fish. Each spread has one or two short sentences and a full bleed illustration. The book is for ages two to five and will be published as a paperback, a board book and an ebook, with a plush Pip toy sold alongside.
+
+More can go wrong than you would think.
+
+\begin{itemize}
+\item The text says ``seven ladybugs'' and the illustration shows six, because the illustrator moved one to make room for the text. Children notice. Parents notice when children point it out.
+\pmkeep\item A word slips in that is too hard for the age group, or a sentence runs too long to read aloud in one breath.
+\item An illustration is delivered at a resolution too low for print, or without bleed, and the printer trims Pip's tail.
+\item White text sits on a pale sky and is hard to read for a child or a parent with low vision.
+\item An image has no description, so the ebook is unusable with a screen reader.
+\item An illustration was made with an AI tool whose license does not permit commercial use, or includes a recognizable character the author has no rights to.
+\pmkeep\item The paperback, the board book or the plush toy, all of them children's products, lacks the safety testing or the certificates the law requires of it.
+\end{itemize}
+
+Each of these is a claim that can be checked. Some can be proved. Some need evidence. Together they make a book stamp.
+
+\subsection{Representing the book in Lean}
+
+Every spread becomes a record.
+
+\leanref{40}
+
+In that record, \texttt{counts} holds what the text claims (``seven ladybugs'' becomes \texttt{("ladybug", 7)}), extracted by a small parser and confirmed by the author. \texttt{scene} holds what the picture contains. Where that comes from is the interesting part, and it is discussed below.
+
+\pmcodespace[95pt]{7}
+\subsection{Rule 1: the counting is right}
+
+For a counting book the central claim is that spread $k$ shows exactly $k$ of the featured thing, and that the text and the picture agree.
+\nopagebreak
+\begin{lstlisting}
+def countOf (xs : List (String (*$\times$*) (*$\mathbb{N}$*))) (name : String) : (*$\mathbb{N}$*) :=
+  (xs.filter (fun p => p.1 = name)).map (fun p => p.2) |>.sum
+
+def countingOk (s : Spread) : Prop :=
+  (*$\forall$*) c (*$\in$*) s.counts, countOf s.scene c.1 = c.2
+\end{lstlisting}
+\snippetfrom{41}
+
+Here \texttt{countOf} adds up everything in the scene that has a given name, and \texttt{countingOk} asks that the sum match the text for each thing the text counts. The full rule adds that the spreads are numbered in order and that each shows its own number of something. Lean proves it by evaluating it over the ten spreads. If spread seven fails, the counterexample is precise: text claims 7 ladybugs, scene contains 6.
+
+\subsection{Where the scene comes from}
+
+Lean cannot look at a picture. It can only check records. So the question is how the \texttt{scene} record is produced, and how much to trust it. There are three ways, and the stamp page labels them differently: proof, evidence or declaration.
+
+\runin{From the illustration file itself: a proof.}Most professional illustration is layered. In a layered file (a Procreate, Photoshop or Affinity document, or an SVG), each ladybug can be its own named layer or object: \texttt{ladybug 1}, \texttt{ladybug 2}, and so on. If the illustrator follows a simple naming convention, a script reads the layer names and builds the scene record directly from the file. The count is then a fact about the file, fingerprinted on the stamp, and the counting rule is a proof stamp. Two risks remain. A layer may be hidden or fully covered by another, which the script checks: only visible layers with nonzero visible area are counted. And a layer may be misnamed, which only a person looking at the picture can catch.
+
+\runin{From a vision model: evidence.}If the illustration is flat, a vision model counts the objects. A model is an oracle in the sense of Chapter~\ref{ch:aistamps}: useful, not infallible. Its count enters a Bayes ledger. Suppose the model's counts on similar illustrations have been correct 97 percent of the time, and wrong but within one 3 percent of the time. A match between the model's count and the text gives a likelihood ratio of roughly 30 in favor of the picture being right, about 15 decibans in the units of Appendix~\ref{ch:bayes}. A human reviewer who counts and agrees adds more. Starting from even odds, two independent confirmations of that strength take the count on one spread to about 99.89 percent. For all ten spreads to be right, treating the spreads as independent, the figure is about 98.9 percent.
+
+\runin{From a person: declaration plus audit.}The simplest route is for the author or illustrator to count and sign. That is a declaration, labeled as such, and Proofmark can audit a random sample of spreads with a second person.
+
+The stamp page states which route was used for each spread. A reader who sees ``Counting: proved from layered artwork, 10 of 10 spreads'' knows something stronger than ``Counting: checked by vision model and one reviewer, 99.9 percent for each spread''. Both are honest. Neither is overstated.
+
+\subsection{Rule 2: the words suit the age}
+
+Reading level for picture books is mostly about vocabulary and sentence length. A simple, transparent rule: every word is either on a recognized early reader vocabulary list or is introduced with a picture (``dragonfly'' appears in the scene record on the same spread), and every sentence has at most eight words.
+
+\leanref{42}
+
+These are proofs over the text. A familiar formula such as the Flesch Kincaid grade level can be computed too, but syllable counts depend on a pronunciation dictionary, which is an external oracle, and grade formulas were designed for older readers. The vocabulary and sentence rules are more meaningful for a two year old and can be proved exactly. A stamp can report both, labeling which is proved.
+
+A rhyming book adds a rhyme rule: lines that should rhyme end in words whose final stressed vowel and following sounds match in a pronunciation dictionary. The dictionary lookup is an oracle; the rhyme scheme check over its output is a proof.
+
+\subsection{Rule 3: the pictures will print}
+
+Print specifications are pure arithmetic, so they are proof stamps. For a square book with an 8.5 inch trim and 0.125 inch bleed on each edge, a full bleed image must cover ${8.5+2\times0.125=8.75}$ inches each way. At 300 dots per inch that is $8.75\times300=2625$ pixels.
+
+\leanref{43}
+
+The rule for this book asks for twice that width, because each illustration is a two page spread, treated here as two pages that each carry their own bleed (5250 pixels); a printer that takes one wide image needs $17+2\times0.125=17.25$ inches, or 5175 pixels. The printer's exact requirements, including whether it wants CMYK or RGB files and its gutter allowance, go into the rule as parameters, signed off by the production editor. Image metadata (dimensions, resolution, color profile) are read from the files themselves and fingerprinted.
+
+\subsection{Rule 4: everyone can read it}
+
+Accessibility has two checkable parts. First, every image in the ebook has a description of reasonable length.
+
+\leanref{44}
+
+Whether the description is good is a judgment, so a reviewer signs it. That it exists and is of sensible length is a proof.
+
+Second, text placed over an illustration must contrast enough with what is behind it. The Web Content Accessibility Guidelines define a contrast ratio between two colors, computed from their red, green and blue values.
+The guidelines ask for at least 4.5 to 1 for normal text and 3 to 1 for large text. Picture book text is large, but young readers and parents reading in dim light benefit from more, so the house rule for \emph{Pip} is 4.5 to 1. The background color is sampled from the image under the text box, every sampled point is checked, and the arithmetic is proved in Lean using rational approximations, with certified error bounds, of the power function in the guidelines' formula. White text on Pip's pale morning sky fails the rule on spread two. Moving the text onto the darker green of the reeds fixes it.
+
+\subsection{Rule 5: the pictures are ours to use}
+
+Every image needs a clear right to publish it. The rights record lists, for each image, its creator, the license or contract under which the publisher may use it, and, if an AI tool was used, the tool and whether its terms permit commercial publication.
+
+\leanref{45}
+
+The proof covers only that each image has a recorded license from an approved list, and that any AI tool recorded for it is on a list of permitted tools. That the recorded license is genuine is evidence (a signed contract on file), and that the picture does not reproduce someone else's character is a judgment for a reviewer. Images can also carry content credentials, the C2PA standard for cryptographically signed provenance that records how an image was made and edited. When an image carries them, Proofmark verifies the signature outside Lean, records the result as a high weight ledger entry, and prints the provenance chain on the stamp page.
+
+\subsection{Rule 6: the physical book and the toy have passed their safety tests}
+
+Safety law looks first at who a book is for, not at whether it is a paperback or a board book. In the United States, books and toys intended primarily for children twelve and under are children's products under the Consumer Product Safety Improvement Act, and depending on the product they may need testing by an accepted third party laboratory, a children's product certificate, and permanent tracking labels. The law exempts ordinary paper books from the third party testing, but the exemption leaves out books intended for children three or younger, books with inherent play value, and toys sold with a book. \emph{Pip} is for ages two to five, so even the paperback cannot assume it is exempt. The details change, and the rules for each edition should be confirmed with a laboratory and counsel. The plush Pip, which a two year old will chew, must also pass toy safety standards, including the small parts test: no detachable part may fit entirely inside a standard test cylinder that approximates a young child's throat.
+
+A product stamp for the toy looks like every other hybrid stamp.
+
+\leanref{46}
+
+The list of required standards for a plush toy for ages two and up is the rule, signed off by a product safety specialist and, for the standards set by law, a licensed lawyer. The test reports are evidence: Proofmark checks that each laboratory is on the regulator's list of accepted laboratories (a lookup recorded in the ledger). The proof certifies that every required standard has a passing report from a laboratory recorded as accepted, and that the certificate and labels are recorded. The rule also requires each report's batch to equal the batch sold, which catches a report reused from an earlier run.
+
+\subsection{Stamping the book}
+
+The first run reports four failures: spread seven shows six ladybugs; spread two's text contrast is 1.75 to 1; spread nine's image is 2400 pixels tall, short of 2625; the word ``iridescent'' on spread three is not on the vocabulary list and not in the scene.
+
+The illustrator restores the seventh ladybug, the text moves onto the reeds, spread nine is exported again at full size, and ``iridescent'' becomes ``shiny''. The author then signs off, the illustrator signs off on the image rights, and the production editor signs off on print specifications. A reviewer signs that the image descriptions are good and that no picture reproduces someone else's character.
+
+The paperback, the board book, the ebook and the plush toy each get a stamp, all linked from one page on the registry. The stamps of the board book and the toy include the safety tests of rule 6; the paperback's stamp, shown below, does not and says so.
+
+With the command line tool the book's settings are a short file: the template, the trim size, the bleed, the stamps to run with their settings, and each product's test reports.
+
+\leanref{47}
+
+\subsection{What the stamp page says}
+
+A parent scans the QR code on the back of the book and sees, on one phone screen:
+
+\begin{keybox}[Pip Counts to Ten, paperback, stamp PM2027CB0031]
+Valid. Issued by the author on 14 March 2027, expires 14 March 2028. Counting: text and pictures agree on all 10 spreads, proved from layered artwork. Words: every word on the early reader list or pictured on its page; longest sentence 7 words. Print: all images at 300 dpi with full bleed. Accessibility: text contrast at least 4.5 to 1. Rights: every image has a recorded license to the publisher; no AI tool is recorded for any image. Not covered: whether each layer is named for what it shows, whether the licenses are genuine, product safety testing, and whether the story is good. The last is up to you and your child.
+\end{keybox}
+
+
+
+\section{Any image, any product}\label{sec:anyproduct}
+
+\pmroom{91pt}
+\subsection{Any image}
+
+Strip away the book and the same method stamps any image a business uses: a product photograph on a website, an illustration in an advertisement, a chart in an annual report, a medical image in a record.
+
+\begin{longtable}{>{\raggedright}p{3.89cm}>{\raggedright}p{5.98cm}>{\raggedright\arraybackslash}p{3.15cm}}
+\toprule
+\hd{Claim about an image} & \hd{How it is checked} & \hd{Kind} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+It is the same file that was approved & Cryptographic fingerprint & Proof \\*
+It meets size, resolution and format specifications & Arithmetic on file metadata & Proof \\
+It has a description for screen readers & Field present, length within bounds & Proof \\
+Text on it has enough contrast & Contrast ratio on sampled colors & Proof \\
+We have the right to use it & License record from an approved list & Proof plus evidence \\
+It was made the way we say & Content credentials signature, process log & Evidence \\
+It shows what the caption says & Layer structure, or vision model plus reviewer & Proof or evidence \\*
+A chart's bars match its data & Recompute bar heights from the data file & Proof \\
+\end{longtable}
+
+Some misleading charts are not lies about the data but errors or tricks in drawing them: a truncated axis, a bar drawn at the wrong height, a pie whose slices do not sum to the whole. When a chart is generated from data by code, Proofmark can check the drawing instructions against the data and the house style rules (axis starts at zero for bar charts, slices sum to 100 percent) and stamp the chart. A reader of an annual report could then see which charts are stamped.
+
+\subsection{Any product}
+
+The toy is a special case of a general pattern. Any product can carry a stamp built from four ingredients.
+
+\begin{enumerate}
+\item A product record: the specification, the bill of materials, the batch or lot, the intended user.
+\pmkeep\item The rules that apply to products of that kind for that user in that market: safety standards, labeling rules, material restrictions, performance claims, sustainability~claims.
+\item Evidence: test reports, certificates, supplier declarations, inspection records, each with its source and likelihood ratio in the ledger.
+\pmkeep\item Fingerprints that tie the stamp to the records of one batch, and a rule that the batch on the reports is the batch being sold, so that a stamp for one production run is not reused for another.
+\end{enumerate}
+
+The rules make the stamp precise, the evidence makes it honest, and the fingerprints make it specific. A food label claim (``gluten free'', ``no added sugar''), a building material's fire rating, a medical device's labeling, a used car's inspection, a piece of furniture's compliance with flammability rules, a garment's fiber content: each follows the same pattern, and each is a claim that a buyer today can seldom check directly.
+
+\subsection{Why a children's book is a good test}
+
+A picture book is small enough to stamp in an afternoon. It touches most of the kinds of check in this chapter: proof over text, proof over file structure, evidence from a model, declarations and product safety. And its readers are the people least able to check anything for themselves. If a stamp can earn the trust of a parent reading to a two year old, it will be easier to earn the trust of a purchasing manager.

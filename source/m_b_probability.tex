@@ -1,0 +1,130 @@
+\section{Probability for the ledger}\label{app:prob}
+
+This section gives the mathematics behind the Bayes ledger of Appendix~\ref{ch:bayes}: the odds form of Bayes' rule, weight of evidence, dependence, sequential testing and calibration.
+
+\runin{Bayes' rule in odds form.}Let $H$ be a hypothesis and $E$ evidence with $\P(E)>0$. Bayes' rule gives
+\[
+\P(H\mid E)=\frac{\P(E\mid H)\,\P(H)}{\P(E)},\qquad
+\P(\neg H\mid E)=\frac{\P(E\mid \neg H)\,\P(\neg H)}{\P(E)}.
+\]
+Dividing,
+\[
+\underbrace{\frac{\P(H\mid E)}{\P(\neg H\mid E)}}_{\text{posterior odds}}
+=\underbrace{\frac{\P(E\mid H)}{\P(E\mid \neg H)}}_{\text{likelihood ratio}}
+\times
+\underbrace{\frac{\P(H)}{\P(\neg H)}}_{\text{prior odds}}.
+\]
+The unknown normalizing constant $\P(E)$ cancels, which is why the odds form is convenient: each piece of evidence needs only its likelihood ratio.
+
+\subsection{Sequential evidence}
+
+For evidence $E_1,\dots,E_n$ observed in sequence, apply the rule repeatedly, conditioning each likelihood on what came before:
+\[
+O(H\mid E_{1:n})=O(H)\prod_{i=1}^{n}\LR_i,
+\]
+where
+\[
+\LR_i=\frac{\P(E_i\mid H,E_{1:i-1})}{\P(E_i\mid \neg H,E_{1:i-1})}.
+\]
+This identity is exact, with no independence assumption. Independence enters only when one replaces the conditional ratio $\LR_i$ by the marginal ratio $\P(E_i\mid H)/\P(E_i\mid\neg H)$, which is valid if the $E_i$ are conditionally independent given $H$ and given $\neg H$.
+
+\subsection{Weight of evidence}
+
+Following Good, define the weight of evidence of $E$ for $H$ as $W(H:E)=\log\LR$. In decibans,
+\[
+W_{\mathrm{dB}}=10\log_{10}\LR.
+\]
+Weights add across conditionally independent evidence. Useful reference points:
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}rrr}
+\toprule
+\hd{LR} & \hd{Decibans} & \hd{Probability, from even odds} \\
+\midrule
+1 & 0 & 50\% \\
+2 & 3.0 & 67\% \\
+10 & 10 & 91\% \\
+100 & 20 & 99\% \\
+1000 & 30 & 99.9\% \\
+\bottomrule
+\end{tabular*}
+\caption{The deciban scale.}
+\end{table}
+
+Turing and Good regarded one deciban as about the smallest change in belief a person can perceive.
+
+\begin{proposition}
+The expected weight of evidence for the true hypothesis is nonnegative. If $E$ has density $f$ under $H$ and $g$ under $\neg H$, then
+\[
+\E_H\!\left[\log\frac{f(E)}{g(E)}\right]=D(f\,\|\,g)\ge 0,
+\]
+with equality if and only if $f=g$ almost everywhere.
+\end{proposition}
+
+\begin{proof}\pmloose
+By Jensen's inequality applied to the concave logarithm,
+$-D(f\|g)=\E_H[\log(g/f)]\le\log\E_H[g/f]=\log\int_{f>0}g\le 0$. Since the logarithm is strictly concave, equality throughout forces $g/f$ to be constant and $\int_{f>0}g=1$, hence $f=g$ almost everywhere.
+\end{proof}
+
+The proposition says that, on average, evidence moves belief toward the truth. Individual pieces of evidence can mislead, but a ledger built from honest likelihood ratios drifts in the right direction.
+
+\subsection{Dependence and double counting}
+
+Suppose two checks $E_1,E_2$ draw on the same underlying source. Treating them as independent multiplies their marginal ratios $\LR_1\LR_2$, while the correct combined ratio is $\LR_1\LR_{2\mid 1}$. The ratio of the two,
+\[
+\kappa=\frac{\LR_1\LR_2}{\LR_1\LR_{2\mid1}}=\frac{\LR_2}{\LR_{2\mid 1}},
+\]
+measures the overstatement. If $E_2$ is a copy of $E_1$, then $\LR_{2\mid1}=1$ and $\kappa=\LR_2$: the evidence is counted twice.
+
+A practical correction for a group of $k$ checks with pairwise correlation $\rho$ in their log likelihood ratios, each with weight $w$, uses an effective number of independent checks,
+\[
+k_{\mathrm{eff}}=\frac{k}{1+(k-1)\rho},
+\]
+and assigns the group total weight $k_{\mathrm{eff}}\,w$. With $k=3$ and $\rho=0.5$, $k_{\mathrm{eff}}=1.5$, so three correlated checks count as one and a half. Proofmark would estimate $\rho$ from past cases whose truth is known, taking those where the claim was true and those where it was false separately, because two accurate databases agree most of the time even when they are independent.
+
+\subsection{Wald's sequential probability ratio test}
+
+When checks arrive one at a time and each costs money, Abraham Wald's sequential probability ratio test gives the optimal stopping rule for deciding between two simple hypotheses. Let $\Lambda_n=\prod_{i\le n}\LR_i$. Choose thresholds $A>1>B$ and
+\begin{itemize}
+\item stop and accept $H$ if $\Lambda_n\ge A$,
+\pmkeep\item stop and accept $\neg H$ if $\Lambda_n\le B$,
+\pmkeep\item otherwise take another check.
+\end{itemize}
+To achieve error probabilities of about $\alpha$ (accepting $H$ when false) and $\beta$ (accepting $\neg H$ when true), Wald's approximations are
+\[
+A\approx\frac{1-\beta}{\alpha},\qquad B\approx\frac{\beta}{1-\alpha}.
+\]
+With $\alpha=0.001$ and $\beta=0.01$, $A\approx 990$ (about 30 decibans) and $B\approx 0.01$ (about $-20$ decibans).
+
+\begin{theorem}[Wald and Wolfowitz]
+Let the observations be independent and identically distributed under each simple hypothesis. Among all sequential tests whose error probabilities are no larger than those of a given sequential probability ratio test, that test minimizes the expected number of observations under both $H$ and $\neg H$.
+\end{theorem}
+
+The expected number of checks under $H$ is approximately
+\[
+\E_H[N]\approx\frac{(1-\beta)\log A+\beta\log B}{\E_H[\log\LR_1]},
+\]
+by Wald's identity, which states that for a random walk $S_N=\sum_{i\le N}X_i$ with independent identically distributed steps and a stopping time $N$ with finite mean, $\E[S_N]=\E[N]\,\E[X_1]$. The denominator is the Kullback Leibler divergence of the proposition above, so stronger checks mean fewer of them.
+
+A stamp's threshold and budget work like a sequential test. The confidence threshold is on the posterior odds, so the prior odds must be divided out to get the threshold on $\Lambda_n$, and because the checks differ from one another the optimality theorem is a guide and not a guarantee. The ledger is the prior log odds plus the running log likelihood ratio, and according to where it stands the stamp is valid, is suspended, or is amber and waits for more checks.
+
+\subsection{Cromwell's rule}
+
+Dennis Lindley named Cromwell's rule after Oliver Cromwell's plea to the Church of Scotland: ``I beseech you, in the bowels of Christ, think it possible you may be mistaken.'' If $\P(H)=0$ then $\P(H\mid E)=0$ for every $E$ with $\P(E)>0$, and similarly for 1. No evidence can move a prior of 0 or 1. Proofmark therefore bounds every prior in $[\epsilon,1-\epsilon]$ with $\epsilon$ small but positive, typically $10^{-6}$.
+
+\subsection{Calibration and scoring}
+
+A ledger's stated confidences should be calibrated: among stamps issued at 99 percent confidence, about 99 percent should be correct. Forecasts are scored with proper scoring rules, which reward both calibration and sharpness. The logarithmic score for a forecast $p$ of an event that occurs is $\log p$, and $\log(1-p)$ if it does not. The Brier score is $(p-y)^2$ for outcome $y\in\{0,1\}$. A scoring rule is proper if the expected score is optimized by reporting one's true probability.
+
+\begin{proposition}
+The logarithmic score is strictly proper: if the true probability is $q$, the expected score $q\log p+(1-q)\log(1-p)$ is uniquely maximized at $p=q$.
+\end{proposition}
+
+\begin{proof}
+For $0<q<1$, setting the derivative $q/p-(1-q)/(1-p)$ to zero gives $p=q$, and the second derivative $-q/p^2-(1-q)/(1-p)^2$ is negative, so the maximum is unique. For $q=1$ the score is $\log p$, largest at $p=1$, and for $q=0$ it is $\log(1-p)$, largest at $p=0$.
+\end{proof}
+
+The plan is for Proofmark to audit a random sample of evidence and hybrid stamps each quarter against independent ground truth and to publish the calibration curve and the average log score. If the stamps prove systematically overconfident, the likelihood ratios are shrunk toward 1, a correction separate from the pooling of detection rates in Appendix~\ref{app:pooling}.
+

@@ -1,0 +1,105 @@
+\chapter{Evidence, Search and Errors}\label{app:evidence}
+
+A proof settles whether a rule holds on the records. Three questions remain: are the records true, which check should come next, and how many of the rules are wrong? Each is taken up here first in words and then in its mathematics.
+
+\section{The Bayes ledger: evidence a proof cannot settle}\label{ch:bayes}
+
+\subsection{Why proofs are not enough}
+
+Lean can prove that a rule holds for the records supplied. It cannot prove that the records are true. A training log can be backfilled. A delivery date can be entered wrong. A recall can be missing from a feed. For every evidence stamp and every hybrid stamp, Proofmark needs a disciplined way to say how confident it is in the facts. The tool is a Bayes ledger.
+
+The idea comes from Bayesian search, the method behind the searches for the Palomares bomb, the submarine \emph{Scorpion}, Air France 447 and the lost city of gold, which Appendix~\ref{ch:search} describes. A stamp is a search for the truth about a claim, and the ledger is its map.
+
+\subsection{The arithmetic}
+
+Let $H$ be the claim, for example ``this supplier has no open recall'', and let $E_1,E_2,\dots,E_n$ be the checks. Bayes' rule in odds form says
+\[
+\frac{P(H\mid E_1,\dots,E_n)}{P(\neg H\mid E_1,\dots,E_n)}
+= \frac{P(H)}{P(\neg H)}\times\prod_{i=1}^{n}\LR_i,
+\]
+where
+\[
+\LR_i=\frac{P(E_i\mid H,E_1,\dots,E_{i-1})}{P(E_i\mid \neg H,E_1,\dots,E_{i-1})}.
+\]
+Taking logarithms turns the product into a sum, which is why it is called a ledger:
+\[
+\log\text{odds}_{\text{posterior}}=\log\text{odds}_{\text{prior}}+\sum_{i=1}^{n}\log\LR_i .
+\]
+Following Turing and Good at Bletchley Park, it is convenient to measure evidence in decibans, ten times the base ten logarithm of the likelihood ratio. A likelihood ratio of 10 is 10 decibans; a ratio of 2 is about 3 decibans; a ratio of 1, which tells you nothing, is 0. Evidence against the claim has negative decibans. Customers can read a ledger as a bank statement: opening balance, credits, debits, closing balance.
+
+\subsection{A worked ledger}
+
+Take the supplier standing stamp from Section~\ref{ch:examples}. The claim $H$ is that the supplier has no open recall on any active product. The prior comes from history: say 2 percent of suppliers in this category have an open recall at any time, so the prior odds are $98/2=49$, or about 16.9 decibans in favor.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lrrr}
+\toprule
+\hd{Check} & \hd{LR} & \hd{Decibans} & \hd{Running total} \\
+\midrule
+Prior (98 percent clean) & & & 16.9 \\
+FDA recall database: no match & 4.0 & 6.0 & 22.9 \\
+CPSC recall database: no match & 2.5 & 4.0 & 26.9 \\
+Manufacturer notice feed: no match & 2.0 & 3.0 & 29.9 \\
+Customer complaint log: one unrelated complaint & 0.8 & $-1.0$ & 28.9 \\
+\midrule
+Posterior odds $49\times 4\times 2.5\times 2\times 0.8=784$ & & & 99.87 percent \\
+\bottomrule
+\end{tabular*}
+\caption{An illustrative ledger for a supplier standing stamp.}
+\end{table}
+
+The stamp would read: ``No open recall, 99.9 percent confidence, four checks, last updated 2 April 2027.'' If a later recheck of one feed then shows a match, with a likelihood ratio of 0.01 given everything already recorded ($-20$ decibans), the total falls to about 9 decibans, the confidence to about 89 percent, and the stamp is suspended pending review.
+
+\subsection{Dependence}
+
+The danger in any ledger is double counting. If the CPSC database and the manufacturer feed draw on the same underlying notices, the two checks are not independent, and multiplying their separate likelihood ratios overstates the evidence. The formula above handles this correctly because each $\LR_i$ is conditional on the earlier checks, but in practice someone has to estimate those conditional ratios. Proofmark's rule is simple: checks that share a source are grouped and given one combined ratio, estimated from past cases: how often that set of results came up when the claim was true, and how often when it was false.
+
+\subsection{Where the likelihood ratios come from}
+
+A ledger is only as good as its ratios. The design has Proofmark estimate them in three ways.
+
+\begin{enumerate}
+\item From history. If past recalls appeared in the FDA database 95 percent of the time, and the database falsely shows a match for a clean supplier 0.5 percent of the time, the ratio for ``no match'' is $(1-0.005)/(1-0.95)\approx 20$. Conservative choices lower this, as the 4.0 in the worked ledger does.
+\pmkeep\item From audits. Staff training stamps would sample a fraction of records each quarter and check them against independent evidence such as payroll hours. The share of real problems the audit finds and its rate of false alarms would together give the~ratio.
+\pmkeep\item From hierarchical pooling. New customers have little history, so their ratios borrow strength from similar customers. A hierarchical prior shrinks each facility's estimate toward the group average until its own data accumulate.
+\end{enumerate}
+
+\subsection{Cromwell's rule, stopping and open arithmetic}
+
+\begin{description}[leftmargin=3cm,style=nextline]
+\item[Cromwell's rule] No prior is ever set to 0 or 1. A claim treated as certain can never be overturned by evidence, which is the failure a stamp must avoid.
+\item[Stopping rule] Each stamp type has a threshold, for example 99 percent, and a maximum number of checks. The scheduled checks always run. Further checks stop when the threshold is crossed or the budget is spent, and the stamp states which.
+\item[Open arithmetic] Every ratio, its source and its date are shown on the stamp page. Anyone can recompute the total. Disagreement is welcome; it is how the ratios improve.
+\end{description}
+
+\runin{Where to check next.}When checks cost money, the ledger also orders them: the check with the largest expected gain per dollar comes first. Appendix~\ref{ch:search} and Appendix~\ref{app:search} give the theory.
+
+\runin{What customers see.}Customers never need to read the formulas. They see a confidence level, a list of checks in plain language, and a color: green above the threshold, amber between the threshold and the stamp's floor (five points lower, say), red below the floor. The arithmetic is there for regulators, insurers and skeptics, and its openness is what makes the stamp trustworthy.
+
+\subsection{The ledger in Lean}
+
+The ledger itself is code, and Lean can prove facts about it, for example that adding a check with a ratio above one never lowers the posterior.
+\pmcodespace{17}
+\begin{lstlisting}
+structure Entry where
+  check  : String
+  source : String
+  lr     : (*$\mathbb{Q}$*)
+  date   : Date
+
+structure Ledger where
+  priorOdds : (*$\mathbb{Q}$*)
+  entries   : List Entry
+
+def posteriorOdds (l : Ledger) : (*$\mathbb{Q}$*) :=
+  l.entries.foldl (fun acc e => acc * e.lr) l.priorOdds
+
+theorem more_support_helps (l : Ledger) (e : Entry)
+    (hp : 0 < posteriorOdds l) (he : 1 (*$\le$*) e.lr) :
+    posteriorOdds l (*$\le$*) posteriorOdds (*$\langle$*)l.priorOdds, l.entries ++ [e](*$\rangle$*) := by
+  sorry
+\end{lstlisting}
+
+In the design each entry has one more field, a group for checks that depend on one another. The \texttt{sorry} marks a proof left for the engineering phase; a shipped library would contain none, and Comparator would reject any stamp that depends on one.

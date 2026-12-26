@@ -1,0 +1,106 @@
+\section{Exercises with solutions}\label{app:exercises}
+
+These fourteen exercises practice the mathematics and the rule writing in the book. Each is followed by its solution. The mathematics is in Appendices~\ref{app:evidence} and~\ref{app:economics}.
+
+\let\example\exercise\let\endexample\endexercise
+
+\subsection{Ledgers}
+
+\begin{example}
+A recall ledger starts at 95 percent prior confidence that a supplier has no open recall. Two independent database checks each return no match, with likelihood ratios 5 and 3. A complaint log shows one possibly related complaint, with likelihood ratio 0.5. What is the posterior probability, and what is the total in decibans?
+\end{example}
+\emph{Solution.} Prior odds $0.95/0.05=19$. Posterior odds $19\times5\times3\times0.5=142.5$. Probability $142.5/143.5\approx0.9930$. Decibans: $10\log_{10}142.5\approx21.5$, made up of $12.8$ prior, $7.0$, $4.8$ and $-3.0$.
+
+\begin{example}
+Three checks of a training record all draw on the same payroll system. Each alone has likelihood ratio 4, and the pairwise correlation of their log ratios is 0.6. What weight should the group receive?
+\end{example}
+\emph{Solution.} $k_{\mathrm{eff}}=3/(1+2\times0.6)=3/2.2\approx1.36$. Each check is worth $10\log_{10}4\approx6.0$ decibans, so the group receives about $8.2$ decibans, not $18.1$.
+
+\begin{example}
+A stamp may be issued to a noncompliant subject with probability at most 0.5 percent, and a compliant subject may be wrongly suspended with probability at most 1 percent. Using Wald's approximations, what are the upper and lower thresholds in decibans?
+\end{example}
+\emph{Solution.} Let $H$ be ``compliant''. Accepting $H$ when false should have probability at most $\alpha=0.005$, and rejecting it when true at most $\beta=0.01$. Then $A\approx(1-\beta)/\alpha=198$, about $23.0$ decibans, and $B\approx\beta/(1-\alpha)\approx0.01005$, about $-20.0$ decibans.
+
+\subsection{Pooling}
+
+\begin{example}
+Across facilities, an audit's detection probability has a Beta prior with mean 0.75 and concentration 12. A new facility has had 3 audits of known violations, detecting all 3. With false positive rate 0.05, what likelihood ratio should a clean audit receive?
+\end{example}
+\emph{Solution.} Prior Beta$(9,3)$. Posterior Beta$(12,3)$, mean $12/15=0.8$. Likelihood ratio $(1-0.05)/(1-0.8)=4.75$, about $6.8$ decibans. The raw estimate of 1 would have given an infinite ratio.
+
+\subsection{Search}
+
+\begin{example}
+Three categories of possible violation have probabilities 0.5, 0.3 and 0.2. A check in each costs \$1, \$1 and \$5 and detects a violation there with probability 0.4, 0.9 and 0.9. Which check comes first? If it finds nothing, which comes second?
+\end{example}
+\emph{Solution.} Indices $p_iq_i/c_i$: $0.20$, $0.27$, $0.036$. Check category 2 first. If it fails, the posterior is proportional to $0.5$, $0.3\times0.1=0.03$, $0.2$, normalized by $0.73$: $0.685$, $0.041$, $0.274$. New indices: $0.274$, $0.037$, $0.049$. Check category 1 next.
+
+\begin{example}
+Show that under exponential detection, after optimal search with Lagrange multiplier $\lambda$, every searched cell has posterior probability proportional to $\lambda/\alpha_i$.
+\end{example}
+\emph{Solution.} At the optimum $p_i\alpha_ie^{-\alpha_iz_i}=\lambda$, so $p_ie^{-\alpha_iz_i}=\lambda/\alpha_i$. The posterior is proportional to $p_ie^{-\alpha_iz_i}$, hence to $\lambda/\alpha_i$.
+
+\subsection{Remaining errors}
+
+\begin{example}
+Two reviewers examine a healthcare module. One finds 14 errors, the other 9, and 7 are common. Estimate the total and the number remaining using Chapman's estimator.
+\end{example}
+\emph{Solution.} $\hat N=(15\times10)/8-1=17.75$. Distinct found: $14+9-7=16$. About two remain.
+
+\begin{example}
+Review stages found 12, 6 and 3 errors. Assuming a constant stage detection probability, estimate it, the initial number of errors and the number remaining.
+\end{example}
+\emph{Solution.} Successive ratios are $0.5$, so $q\approx0.5$ and $\hat N=12/0.5=24$. Found $21$, so about 3 remain, with the next stage expected to find about 1.5.
+
+\begin{example}
+Validation on 400 cases revealed failure types seen once (5 types), twice (2 types) and more often. Estimate the probability that the next case reveals a new type of failure.
+\end{example}
+\emph{Solution.} Good Turing: $n_1/n=5/400=1.25$ percent.
+
+\subsection{Economics}
+
+\begin{example}
+A buyer gains 20 from a compliant supplier and loses 100 from a noncompliant one, relative to rejecting. The prior probability of compliance is 0.9. What is a perfect stamp worth per decision?
+\end{example}
+\emph{Solution.} Without the stamp, accepting yields $0.9\times20-0.1\times100=8>0$, so $V_0=8$. With a perfect stamp, $V_S=0.9\times20=18$. The stamp is worth $10$.
+
+\begin{example}
+In Akerlof's model with verification cost $c=0.1$, what share of the potential gains from trade is recovered?
+\end{example}
+\emph{Solution.} Full gains are $\int_0^1\tfrac12\theta\,d\theta=\tfrac14$. Recovered gains are $\tfrac14(1-2c)^2=\tfrac14\times0.64$. The share recovered is $64$ percent. Halving $c$ to $0.05$ raises it to $81$ percent.
+
+\pmroom{165pt}
+\subsection{Rules}
+
+\begin{example}
+Write a Lean proposition for: a worker hired on day $h$ must complete 8 hours of dementia training within 30 days of hire and 4 hours in every later 365 day~period.
+\end{example}
+\pmcodespace[18pt]{6}
+\emph{Solution.} One faithful version:
+\nopagebreak
+\begin{lstlisting}
+def trainedToDate (w : Worker) (today : Date) : Prop :=
+  let due := w.hired.addDays 30
+  (due (*$\le$*) today (*$\to$*) hoursOf w "dementia" due (*$\ge$*) 8) (*$\wedge$*)
+  (*$\forall$*) k : (*$\mathbb{N}$*), due.addDays (365 * (k + 1)) (*$\le$*) today (*$\to$*)
+    hoursOf w "dementia" (due.addDays (365 * (k + 1))) (*$\ge$*)
+      hoursOf w "dementia" (due.addDays (365 * k)) + 4
+\end{lstlisting}
+\texttt{Worker} is the record of one employee; \texttt{hired} is the day of hire, \texttt{addDays} counts days forward, and \texttt{hoursOf} adds up the hours recorded on a topic up to and including a day, so the hours of a period are a difference of two totals. Note the choices: the rule is read at the end of the day \texttt{today}, hours recorded before the hire date count toward the first 8, and periods start after the initial 30 days and are counted in fixed 365 day blocks. The source text might instead mean calendar years, or periods running from the anniversary of hire. Each reading is a different rule, and the signoff must choose one.
+
+\begin{example}
+For a children's counting book, add to \texttt{countingOk} (Section~\ref{ch:children}) a rule that no object other than the featured one appears in a number equal to the page number, to avoid confusing a child. The record of a spread also holds its number, \texttt{s.number}.
+\end{example}
+\pmcodespace[33pt]{2}
+\emph{Solution.} The rule compares the count of every other object with the page number:
+\nopagebreak
+\begin{lstlisting}
+def noDistractor (s : Spread) (featured : String) : Prop :=
+  (*$\forall$*) p (*$\in$*) s.scene, p.1 (*$\neq$*) featured (*$\to$*) countOf s.scene p.1 (*$\neq$*) s.number
+\end{lstlisting}
+\texttt{Spread} is the record of one two page picture, and \texttt{s.number} is the number it teaches. On the page with seven ladybugs, there must not also be seven flowers. The rule counts with \texttt{countOf}, as \texttt{countingOk} does, because a scene may list the same object twice: three flowers on one layer and four on another are seven flowers. Read literally, the rule also rejects any second object that appears once on page one, Pip herself included, so the signer has to decide whether page one is an exception.
+
+\begin{example}
+The contrast ratio of two colors is $(L_1+0.05)/(L_2+0.05)$, where $L_1$ is the relative luminance of the lighter color and $L_2$ that of the darker. Compute it for white text on a sky color with relative luminance 0.55. Does it meet 4.5 to 1?
+\end{example}
+\emph{Solution.} White has luminance 1. Ratio $(1+0.05)/(0.55+0.05)=1.75$. It fails badly. A background with luminance at most $(1.05/4.5)-0.05\approx0.183$ is needed.

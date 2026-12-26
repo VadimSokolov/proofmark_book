@@ -1,0 +1,75 @@
+\section{A first week, day by day}\label{sec:firstweek}
+
+What does a first week look like? Follow an imagined benefits manager at a company of 5,000 employees who wants to check its pharmacy contract, the case from the Prologue. The same rhythm fits any contract.
+
+\subsection{Monday: gather the sources}
+
+Create a project from the procurement template and tick the Contract terms stamp. Upload three things: the signed agreement with all amendments, twelve months of claims in the format the vendor provides, and any quarterly reports the vendor has sent. Proofmark fingerprints each file on upload, so that every later result names exactly the documents it used. The claims are health records of your colleagues, so for this project the checker runs in an environment the health plan controls, and the file stays there (Section~\ref{ch:product}). Before you ask for the file, settle with counsel who may see it, and whether that includes your broker.
+
+Open the inventory. This is a fuller form of the step Mark Cuban recommends: the AI reads the contract and lists every clause that moves money, in plain words, with page references. A contract of this kind may have dozens of such clauses. Nothing has been verified yet. The list is a map.
+
+\subsection{Tuesday: confirm the definitions}
+
+Open the Definitions tab. For each defined term the contract uses (brand, generic, specialty, rebate, average wholesale price, paid claim) Proofmark shows the contract's wording, its draft Lean definition and a plain English reading of that definition. Your job is to answer one question for each: is this what the contract says?
+
+Three outcomes are possible. You accept. You correct, by editing the plain English and letting Proofmark redraft. Or you mark the term as ambiguous, which is itself a finding: an ambiguous definition in a pricing contract is a negotiating point. The terms you mark as ambiguous become the first page of the report.
+
+\subsection{Wednesday: map the data and run Verify}
+
+Open the column mapping screen and map the columns of the claims file to the fields the rules need. Proofmark proposes a mapping. It also lists the fields the rules need that the file lacks. For a pharmacy contract the missing field is often the amount paid to the pharmacy. Record it as missing; do not guess.
+
+Press Verify. Each guarantee in the contract is checked against the whole claims file. The results screen shows Passed, Failed, Amber or Not run, as for any project. For a contract, opening the row sorts the guarantees into four finer states.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{2.20cm}>{\raggedright\arraybackslash}p{11.10cm}}
+\toprule
+\hd{State} & \hd{Meaning} \\
+\midrule
+Holds & Proved on the whole claims file. A stamp can be issued once an expert, such as a benefits lawyer, has signed off the rules (Section~\ref{sec:signer}). \\
+Fails & At least one record breaks the rule or, for a guarantee on a yearly total, the total does. What failed is listed with amounts. \\
+Not checkable & The rule needs a field you do not have. The missing fields are named. \\
+Ambiguous & The rule depends on a definition you marked as ambiguous. Both readings are computed. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Thursday: read the assumption record}
+
+Every result comes with an assumption record, in the format described in Section~\ref{ch:formalecon}. Open the one for the discount guarantee. It will look like this.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{4.55cm}>{\raggedright}p{6.07cm}>{\raggedright\arraybackslash}p{2.40cm}}
+\toprule
+\hd{Hypothesis} & \hd{Source} & \hd{Status} \\
+\midrule
+Discount is measured against average wholesale price & Section 4.1, ``AWP less the applicable discount'' & Stated \\
+AWP is taken on the date of fill & Exhibit B, ``as of the date dispensed'' & Stated \\
+Guarantee is measured in aggregate across the year & Section 4.3, ``on an annual aggregate basis'' & Stated \\
+Specialty drugs are excluded & Section 4.4, by reference to a list ``as updated'' & Partly stated \\
+Claims with zero quantity are dropped & Not in the contract & Added \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the last two rows first. ``Partly stated'' means the contract points to something outside itself, here a list the vendor can change. ``Added'' means Proofmark needed a condition the contract does not contain. You decide whether each is acceptable. If you are not comfortable, the result is not yours to rely on, and the report will say so.
+
+\subsection{Friday: the report and the counteroffer}
+
+Choose Report. Behind the first page, Tuesday's list of ambiguous terms, Proofmark assembles four more: what the contract costs you by source, as far as your files show it, with every figure traceable to claims; the guarantees that hold, fail or cannot be checked; the loopholes, each stated as a property of the contract with its proof; and a set of proposed replacement clauses, each with a proof of what it guarantees and an estimate of what it would have saved on your data.
+
+Send the report to your broker or counsel. They will want the replay link and, if counsel has agreed that they may see it, access to the claims file. The two together let them run the proofs themselves. Do not send the report to the vendor yet.
+
+\subsection{The following week}
+
+\begin{itemize}[itemsep=2pt]
+\item Request the missing fields in writing, citing the audit clause.
+\pmkeep\item Ask two other vendors to bid, and run their bids through the same claims.
+\item Decide your three demands in order: data rights, the definition changes, the price.
+\pmkeep\item Turn on nightly verification, so that whatever you sign is checked from the first claim.
+\end{itemize}
+
+\begin{keybox}[What a week does not give you]
+A week gives you exact arithmetic and proved properties of the contract, under the definitions you accepted on Tuesday. It does not tell you whether a term is lawful, what a court would make of an ambiguity, or what the vendor's true costs are. Bring counsel in before any letter goes out.
+\end{keybox}

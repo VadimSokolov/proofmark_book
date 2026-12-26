@@ -1,0 +1,141 @@
+\section{Verify and its results}\label{ch:ug_verify}
+
+\subsection{What happens when you press Verify}
+
+One click runs the whole pipeline.
+
+\begin{enumerate}
+\item Pull the latest version of every source, or the pinned version.
+\pmkeep\item Fingerprint every file and record.
+\item Parse each item into a typed Lean record. Items that cannot be parsed are reported, not skipped.
+\item Run every selected rule through the Lean kernel using the verified checker.
+\item Run the oracle checks (citation lookups, recall feeds, vision counts, content credentials) and update each ledger.
+\item Audit the axioms of every proof, confirm there is no sorry and no native code evaluation, and replay the proofs in Comparator.
+\pmkeep\item Show the verdict.
+\end{enumerate}
+
+The design targets are under a minute for a small book and a few minutes for a rent roll of ten thousand tenancies. Very large organizations would run overnight on a schedule, and the Verify button runs only what has changed since the last run.
+
+\subsection{The results screen}
+
+The results screen has a banner and a list.
+
+The banner gives one of five verdicts: Ready to verify (nothing run yet), Failures found, Evidence incomplete (an amber result), All checks passed, or Stamp issued. It also shows how many items were checked and how long the run took.
+
+The list shows one row per stamp in the project, failures first. Each row has a status (Passed, Failed, Amber, Not run), the stamp's name, and a one line summary. Opening a row shows every counterexample for that stamp.
+
+\subsection{Reading a counterexample}
+
+Every counterexample has the same parts.
+
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[Rule] The rule's name, version and clause, in plain English, with a link to its Lean source and its signoff.
+\item[Record] The item that failed, with the failing fields highlighted.
+\item[Expected] What the rule requires.
+\item[Actual] What the record contains.
+\item[Suggested fix] Where one is obvious, such as ``return date must be on or before 16 July''.
+\item[Actions] Assign, mark fixed and verify again, or mark as a known exception.
+\end{description}
+
+Read the rule first. Many apparent failures turn out to be mapping errors (Appendix~\ref{ch:ug_sources}) or a rule version that does not apply to the record's date. Fixing those is quicker than fixing the record.
+
+\subsection{Amber results}
+
+Amber means the rules, if any, were proved, but the evidence for some fact lies between the stamp's threshold and its floor (Appendix~\ref{ch:bayes}). Below the floor the row is Failed, and no stamp can be issued. Opening an amber row shows the ledger: every check, its likelihood ratio, its source and the running total. The screen also suggests the next check that would add the most evidence per dollar, following the search rule of Appendix~\ref{ch:search}. Common remedies are attaching a document (a mailing receipt, a test report, a signed declaration) or allowing an additional check (a second reviewer, an audit sample).
+
+\subsection{Known exceptions}
+
+Sometimes a failure is correct but acceptable: an invoice line billed above the contract price with the customer's written agreement, an image that intentionally falls short of print resolution because it will only appear in the ebook. Mark it as a known exception with a reason. The exception counts only once someone with the Signer role (Appendix~\ref{ch:ug_teams}) accepts it. Accepted exceptions are listed on the stamp page under ``Exceptions'', with their reasons, so readers can judge them. An exception never turns a failure into a pass silently: the stamp's claim is restated to leave out the listed records, because the proof does not cover them.
+
+\runin{Verifying again.}After fixing, press Verify again. Only changed items and items that depend on them are rechecked, so the second run is fast. The run history keeps every run with its results, so you can show an auditor how a problem was found and fixed.
+
+\subsection{Automatic verification}
+
+Projects can verify themselves.
+
+\begin{itemize}
+\item On every push to a connected repository.
+\pmkeep\item On a schedule: hourly, nightly or weekly.
+\pmkeep\item On an event: a new invoice, a new move out, a new purchase order, through a system connector or webhook.
+\end{itemize}
+
+Issued stamps on live business data are rechecked nightly against their sources, whatever the project's schedule; other stamps follow their own recheck schedule. If a recheck fails, the stamp is suspended and its owners are notified (Appendix~\ref{ch:ug_issue}).
+
+\runin{Exporting results.}Any run can be exported as a PDF report for a meeting, a CSV of counterexamples for a ticketing system, or a JSON file for your own tools. Reports include the rule versions, the source fingerprints and the date, so they can be reproduced later.
+
+\section{Writing and managing policies}\label{ch:ug_policies}
+
+A policy is a set of Lean rules with their sources, signoffs and versions. Most users start with Proofmark's public policies, such as the Chicago deposit rule or the book citation rule. Organizations add private policies for their own contracts, manuals and AI agents. This section explains both.
+
+\subsection{Public policies}
+
+The Policies tab lists every policy your workspace uses. Public policies come from Proofmark's open libraries and carry their reliability reports (Appendix~\ref{ch:errors}). You can read any public policy's plain English text, Lean source, signoffs and history, and you can see which of your stamps depend on it.
+
+When a public policy gets a new version, for example because an ordinance changed, the Policies tab marks it. Opening it shows what changed, in plain English and in Lean, and which of your stamps would be affected. Choose Upgrade to move your projects to the new version, or keep the old version for records dated before the change. Upgrades never happen silently.
+
+\subsection{The policy editor}
+
+Private policies are written in the policy editor, which has three panes.
+
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[Source] The text the policy comes from: a contract clause, a manual section, a statute. Paste it or link it.
+\item[Plain English] The rule as a reader will see it on stamp pages.
+\item[Lean] The rule itself. Each clause in the source is linked to the Lean lines that encode it, so clicking a sentence highlights its code.
+\end{description}
+
+\subsection{Drafting with AI}
+
+Choose Draft to have Proofmark propose a Lean rule from the source text, using Claude or another engine your plan allows. The draft arrives with three lists: assumptions it made, phrases it could not translate exactly, and questions for the person who will sign off. Read all three before reading the code. The questions are usually the ones in the pattern checklist of Appendix~\ref{ch:patterns}: inclusive or exclusive, calendar or business days, when the clock starts, what happens to pending items.
+
+\subsection{The adversarial check}
+
+Choose Attack to run the adversarial check. A separate AI session, which has not seen the drafting conversation, looks for records that satisfy the Lean rule but violate the plain meaning of the source, and records that violate the rule but would be considered compliant. Each finding is shown as a test record you can add to the policy's tests with one click. Repeat until the attack finds nothing new.
+
+\subsection{Tests}
+
+Every policy has a test set: records that should pass and records that should fail, each with a reason. Tests run on every edit. A policy cannot be submitted for signoff unless every test behaves as expected. Good test sets include the edge cases from the attack, typical records from real data (with private fields removed), and records from past disputes or inspections.
+
+\subsection{Signoff}
+
+Submit the policy for signoff. The signer, someone with the Signer role (Appendix~\ref{ch:ug_teams}), sees the source, the plain English, the Lean, the assumptions, the attack findings and the test results. They grade the policy A, B, C or D (Section~\ref{ch:product}), add any interpretation or exclusion to be printed on stamps, and sign. A grade D policy cannot be used for stamps.
+
+\runin{Versions.}Every change to a signed policy creates a new version that needs signoff again. Versions carry effective dates. Stamps cite the version they were checked against. You can compare versions side by side and see which stamps used each.
+
+\runin{Sharing policies.}An organization can publish a private policy to the open libraries, after review, so that others can use and improve it. It can also share a policy privately with a partner: a supplier and a customer, for example, can both check invoices against the same contract policy, so that they agree in advance on what counts as an error.
+
+\section{Issuing, embedding and renewing stamps}\label{ch:ug_issue}
+
+\subsection{Issuing}
+
+When a run has no failures, or none beyond the accepted exceptions, the Issue stamp button appears. If the evidence is still amber, the stamp is issued with the status Amber, and it becomes Valid when further checks bring the ledger above the threshold. Issuing requires that every required signoff is in place. The issuer chooses:
+
+\begin{itemize}
+\item the claim, in plain English, which defaults to a summary of the stamps applied;
+\pmkeep\item the expiry, within the maximum allowed for the template;
+\item what is public and what is private on the stamp page;
+\pmkeep\item the text of the ``Not covered by this stamp'' section, which is required and cannot be~empty.
+\end{itemize}
+
+Issuing signs the stamp with Proofmark's key, publishes its page, publishes the proof bundle when the data are public, and creates its badge and QR code.
+
+\subsection{Embedding}
+
+Every stamp page has an Embed tab with four formats.
+
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Badge] An image with the Proofmark mark and the stamp identifier, for book covers, websites and packaging.
+\item[QR code] A code that opens the stamp page, with the identifier printed beneath it in text.
+\item[HTML snippet] A small block for a website that shows live status (such as Valid, Due, Suspended, Expired or Revoked) and links to the page.
+\item[\LaTeX] The command \verb|\proofmarkstamp{ID}| from the \texttt{proofmark} package.
+\end{description}
+
+Put the stamp where the people who need it will see it: on the copyright page and back cover of a book, on a deposit return letter, on a purchase order, on a product's tag, in a website's footer.
+
+\runin{Renewal.}Stamps expire. Thirty days before expiry the stamp's status becomes Due and its owners are notified. Renewal runs Verify on the current sources with the current policy versions and, if everything passes, issues a new stamp linked to the old one. The old stamp's page shows that it was renewed and links forward.
+
+\subsection{Suspension}
+
+If a recheck leaves the evidence below the threshold but above the stamp's floor (Appendix~\ref{ch:bayes}), the status becomes Amber. If a recheck fails, or the evidence falls below the floor, the stamp is suspended at once. Its public page shows Suspended with the date; private details of the failure go only to the owner. The owner fixes the problem, presses Verify, and if it passes the stamp is reinstated, with the suspension period visible in its history. A stamp that stays suspended for 30 days is revoked.
+
+\runin{Revocation.}An owner can revoke a stamp at any time, with a reason that is published. Proofmark revokes stamps when a policy they depend on is found to contain a serious error. In that case every affected stamp page shows the reason and the corrected policy version, and owners are invited to verify again.
+

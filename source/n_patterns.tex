@@ -1,0 +1,202 @@
+\section{Twenty patterns for writing rules}\label{ch:patterns}
+
+After a few dozen rules, the same shapes recur. A deposit deadline and a prior authorization deadline are the same pattern with different numbers. A staffing ratio and a sample size requirement are the same pattern. This section collects twenty patterns that cover most business rules, each with a short Lean sketch, and most with a typical use or a question for the expert who signs it off. Three types are used without their definitions: \texttt{Date} is a calendar day; \texttt{Facility} is a kind of care facility, such as \texttt{assisted} or \texttt{memoryCare}; and \texttt{Dated} is a \texttt{value} with the first day on which it applies, \texttt{from\_}, and, if there is one, the last, \texttt{until\_}. A rule library built from patterns is easier to read, review and test.
+
+\pmcodespace[80pt]{1}
+\subsection{Thresholds and limits}
+
+\subsubsection{1. Simple threshold}
+A quantity must be at most, or at least, a fixed value.
+\nopagebreak
+\begin{lstlisting}
+def underLimit (x limit : (*$\mathbb{Q}$*)) : Prop := x (*$\le$*) limit
+\end{lstlisting}
+Ask: is the limit inclusive or exclusive? ``Not more than'' and ``less than'' differ by exactly one case.
+
+\pmcodespace[62pt]{6}
+\subsubsection{2. Threshold that depends on a category}
+\begin{lstlisting}
+def limitFor : Facility (*$\to$*) (*$\mathbb{Q}$*)
+  | .assisted => 1 / 15
+  | .memoryCare => 1 / 8
+  | _ => 1 / 20
+def ratioOk (f : Facility) (staff residents : (*$\mathbb{N}$*)) : Prop :=
+  (residents : (*$\mathbb{Q}$*)) * limitFor f (*$\le$*) staff
+\end{lstlisting}
+Ask: which category applies when a record fits two? (The numbers here are placeholders.)
+
+\pmcodespace[80pt]{1}
+\subsubsection{3. Cumulative cap}
+A total over a period may not exceed a cap.
+\nopagebreak
+\begin{lstlisting}
+def capOk (amounts : List (*$\mathbb{Q}$*)) (cap : (*$\mathbb{Q}$*)) : Prop := amounts.sum (*$\le$*) cap
+\end{lstlisting}
+Ask: which period, and is it calendar or rolling?
+
+\pmcodespace[62pt]{5}
+\subsubsection{4. Rolling window}
+\begin{lstlisting}
+def inWindow (start len d : (*$\mathbb{N}$*)) : Bool := start (*$\le$*) d && d < start + len
+def rollingOk (events : List ((*$\mathbb{N}$*) (*$\times$*) (*$\mathbb{Q}$*))) (len : (*$\mathbb{N}$*)) (cap : (*$\mathbb{Q}$*)) : Prop :=
+  (*$\forall$*) e (*$\in$*) events,
+    ((events.filter (fun x => inWindow e.1 len x.1)).map
+      (fun x => x.2)).sum (*$\le$*) cap
+\end{lstlisting}
+Ask: does the window look back or forward from each event?
+
+\pmcodespace[62pt]{1}
+\subsection{Time}
+
+\subsubsection{5. Deadline from an event}
+\begin{lstlisting}
+def byDeadline (event done : (*$\mathbb{N}$*)) (days : (*$\mathbb{N}$*)) : Prop := done (*$\le$*) event + days
+\end{lstlisting}
+Ask: calendar or business days, does day zero count, and what if the last day is a holiday (Section~\ref{sec:statute})?
+
+\pmcodespace[80pt]{4}
+\subsubsection{6. Deadline for an action still pending}
+An action due later than today should not make the rule fail while it is pending.
+\nopagebreak
+\begin{lstlisting}
+def onTimeOrPending (event today : (*$\mathbb{N}$*)) (done : Option (*$\mathbb{N}$*)) (days : (*$\mathbb{N}$*)) : Prop :=
+  match done with
+  | some d => d (*$\le$*) event + days
+  | none   => today (*$\le$*) event + days
+\end{lstlisting}
+Ask: should a pending item count as compliant on the stamp, or be shown separately?
+
+\pmcodespace[80pt]{3}
+\subsubsection{7. Recurring obligation}
+Something must happen every period, such as an annual inspection.
+\nopagebreak
+\begin{lstlisting}
+def everyPeriod (dates : List (*$\mathbb{N}$*)) (start today period : (*$\mathbb{N}$*)) : Prop :=
+  (*$\forall$*) k, start + period * (k + 1) (*$\le$*) today (*$\to$*)
+    (*$\exists$*) d (*$\in$*) dates, start + period * k (*$\le$*) d (*$\wedge$*) d < start + period * (k + 1)
+\end{lstlisting}
+Ask: fixed blocks or anniversary based, and is there a grace period? (To let Lean decide this rule, the number of periods \texttt{k} must be bounded, for instance by \texttt{today}.)
+
+\pmcodespace[62pt]{4}
+\subsubsection{8. Effective dates}
+\begin{lstlisting}
+def valueOn (hist : List (Dated (*$\mathbb{Q}$*))) (d : Date) : Option (*$\mathbb{Q}$*) :=
+  (hist.find? (fun v =>
+      v.from_ (*$\le$*) d && v.until_.all (fun u => d (*$\le$*) u))).map
+    (fun v => v.value)
+\end{lstlisting}
+Ask: when the rule changes mid period, which version governs a transaction that spans the change?
+
+\subsection{Quantifiers}
+
+In these four patterns $\alpha$ stands for any type of record.
+
+\pmcodespace[62pt]{1}
+\subsubsection{9. Every record}
+\begin{lstlisting}
+def every {(*$\alpha$*)} (P : (*$\alpha$*) (*$\to$*) Prop) (xs : List (*$\alpha$*)) : Prop := (*$\forall$*) x (*$\in$*) xs, P x
+\end{lstlisting}
+The workhorse. Checked with a verified checking function (Appendix~\ref{ch:lean}).
+
+\pmcodespace[62pt]{1}
+\subsubsection{10. At least one}
+\begin{lstlisting}
+def some_ {(*$\alpha$*)} (P : (*$\alpha$*) (*$\to$*) Prop) (xs : List (*$\alpha$*)) : Prop := (*$\exists$*) x (*$\in$*) xs, P x
+\end{lstlisting}
+Typical use: at least one licensed nurse on every shift.
+
+\pmcodespace[62pt]{2}
+\subsubsection{11. Exactly one}
+\begin{lstlisting}
+def exactlyOne {(*$\alpha$*)} (P : (*$\alpha$*) (*$\to$*) Bool) (xs : List (*$\alpha$*)) : Prop :=
+  (xs.filter P).length = 1
+\end{lstlisting}
+Typical use: exactly one owner of record per parcel.
+
+\pmcodespace[62pt]{2}
+\subsubsection{12. Uniqueness of keys}
+\begin{lstlisting}
+def keysUnique {(*$\alpha$*)} (key : (*$\alpha$*) (*$\to$*) String) (xs : List (*$\alpha$*)) : Prop :=
+  (xs.map key).Nodup
+\end{lstlisting}
+\texttt{Nodup} says that nothing in the list occurs twice. Typical use: no invoice number used twice. Duplicate keys are a common sign of data problems, and this rule catches them before others run.
+
+\pmcodespace[62pt]{2}
+\subsection{Structure}
+
+\subsubsection{13. Required fields}
+\begin{lstlisting}
+def hasAll (doc : List String) (required : List String) : Prop :=
+  (*$\forall$*) r (*$\in$*) required, r (*$\in$*) doc
+\end{lstlisting}
+Typical use: a lease contains every required disclosure.
+
+\pmcodespace[62pt]{2}
+\subsubsection{14. Prohibited content}
+\begin{lstlisting}
+def hasNone (doc : List String) (banned : List String) : Prop :=
+  (*$\forall$*) b (*$\in$*) banned, b (*$\notin$*) doc
+\end{lstlisting}
+Typical use: a lease contains no clause the ordinance prohibits; a children's book contains no word on a banned list.
+
+\pmcodespace[62pt]{2}
+\subsubsection{15. Consistency between two documents}
+\begin{lstlisting}
+def agree (orderForm body : String (*$\to$*) Option (*$\mathbb{Q}$*)) (keys : List String) : Prop :=
+  (*$\forall$*) k (*$\in$*) keys, orderForm k = body k
+\end{lstlisting}
+Typical use: the price in a contract's order form equals the price in its schedule. Two missing prices also count as equal here, so use it together with pattern 13.
+
+\pmcodespace[62pt]{1}
+\subsubsection{16. Cross references resolve}
+\begin{lstlisting}
+def refsResolve (refs targets : List String) : Prop := (*$\forall$*) r (*$\in$*) refs, r (*$\in$*) targets
+\end{lstlisting}
+Typical use: every section a contract cites exists; every figure a book cites exists.
+
+\pmcodespace[62pt]{3}
+\subsection{Authority}
+
+\subsubsection{17. Approval above a threshold}
+\begin{lstlisting}
+def approvedIfLarge (amount threshold : (*$\mathbb{Q}$*))
+    (approver : Option String) : Prop :=
+  amount > threshold (*$\to$*) approver.isSome
+\end{lstlisting}
+
+\pmcodespace[62pt]{2}
+\subsubsection{18. Separation of duties}
+\begin{lstlisting}
+def separated (requester : String) (approver : Option String) : Prop :=
+  approver (*$\neq$*) some requester
+\end{lstlisting}
+Together, patterns 17 and 18 are the core of AI action stamps (Chapter~\ref{ch:aistamps}).
+
+\pmcodespace[62pt]{1}
+\subsection{Arithmetic}
+
+\subsubsection{19. Totals tie}
+\begin{lstlisting}
+def ties (lines : List (*$\mathbb{Q}$*)) (tax total : (*$\mathbb{Q}$*)) : Prop := lines.sum + tax = total
+\end{lstlisting}
+Use exact rationals, never floating point. Ask: at which step does rounding happen, and to how many places?
+
+\pmcodespace[95pt]{4}
+\subsubsection{20. Rounded equality}
+When a printed number is rounded, check that it is the correct rounding of the exact value.
+\nopagebreak
+\begin{lstlisting}
+def roundsTo (exact : (*$\mathbb{Q}$*)) (printed : (*$\mathbb{Q}$*)) (places : (*$\mathbb{N}$*)) : Prop :=
+  let s : (*$\mathbb{Q}$*) := 10 ^ places
+  ((*$\exists$*) n : (*$\mathbb{Z}$*), printed * s = n) (*$\wedge$*)
+  (printed * s - 1/2 (*$\le$*) exact * s) (*$\wedge$*) (exact * s < printed * s + 1/2)
+\end{lstlisting}
+This is the pattern behind the Numbers stamp for books. The sketch rounds a half up. Ask: round half up, half even, or truncate?
+
+\subsection{Using the patterns}
+
+Each pattern hides one or two questions that the source text often does not answer. Writing a rule from a pattern forces those questions into the open, where the expert can answer them once and the answer is recorded in the signoff. Over time, a rule library becomes a catalog of answered questions, which is worth as much as the code.
+
+\begin{keybox}[The pattern checklist]
+For every rule: inclusive or exclusive; calendar or business days; when does the clock start; what if pending; which version applies; which category wins a tie; how is rounding done; who may approve; and what is explicitly not covered.
+\end{keybox}

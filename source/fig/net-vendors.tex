@@ -1,0 +1,17 @@
+% net-vendors: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[n/.style={minimum width=1.75cm,minimum height=1.0cm}]
+\foreach \n/\x/\s in {V1/0.9/{pm/node},V2/3.3/{pm/node},V3/5.7/{pm/leak},V4/8.1/{pm/leak},V5/10.5/{pm/leak},V6/12.9/{pm/node}} \node[\s,n] (\n) at (\x,2.05) {Vendor\\ \n};
+\node[pm/node,minimum width=2.3cm] (b1) at (3.3,0) {Bank acct\\ ending 1183};
+\node[pm/leak,minimum width=2.3cm] (b2) at (6.9,0) {Bank acct\\ ending 7702};
+\node[pm/node,minimum width=2.3cm] (b3) at (12.6,0) {Bank acct\\ ending 4410};
+\node[pm/node,minimum width=2.0cm] (ad1) at (1.0,-1.85) {Address\\ Elm St};
+\node[pm/leak,minimum width=2.0cm] (ad2) at (8.0,-1.85) {Address\\ Oak Ave};
+\node[pm/leak,minimum width=2.0cm] (emp) at (12.75,-1.85) {Approver\\ employee};
+\draw[pm/link] ([xshift=6pt]V1.south) -- ([xshift=-14pt]b1.north); \draw[pm/link] ([xshift=6pt]V2.south) -- ([xshift=6pt]b1.north);
+\draw[pm/leakflow] (V3) -- ([xshift=-20pt]b2.north); \draw[pm/leakflow] (V4) -- (b2.north); \draw[pm/leakflow] (V5) -- ([xshift=22pt]b2.north);
+\draw[pm/link] (V6) -- (b3);
+\draw[pm/link] ([xshift=-10pt]V1.south) -- ([xshift=-7pt]ad1.north); \draw[pm/link] ([xshift=-18pt]V2.south) to[bend right=24] ([xshift=14pt]ad1.north);
+\draw[pm/leakflow] ([xshift=6pt]V5.south) to[bend left=12] ([xshift=12pt]ad2.north);
+\draw[pm/leakflow] (emp) -- node[pm/label,above,text=pmorange,fill=none]{home address} (ad2);
+\pmillusnote{south west}{2.7,-2.33}
+\end{tikzpicture}

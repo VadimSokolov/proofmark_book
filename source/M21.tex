@@ -1,0 +1,199 @@
+\chapter{A Gallery of Examples}\label{ch:gallery_business}
+
+\begin{keybox}[In brief]
+More than a hundred short examples in a common format: a rule and a stamp, usually with a counterexample. Fifteen contract clauses worked as negotiations come first, since they find money. Then everyday business rules; lending, insurance and pay; consumer promises; examples by industry; public and working life; stamps for Company A's customers; property and education; books, images and products; royalties, advertising and software; and research, reports and testimony.
+\end{keybox}
+
+This appendix collects short examples to be read quickly and adapted to your own rules. Every company, person, record, count and stamp text in them is invented to show the format, except where Amazon, Apple or Mark Cuban is named for something published; none reports a stamp that has been issued. Thresholds marked as placeholders must be confirmed against the current source. Most of the rules were also sketched in Lean; those sketches are not printed. With the ten worked examples of Section~\ref{ch:examples} and the twenty patterns of Appendix~\ref{ch:patterns}, these examples are meant to cover what a first year of customers is likely to ask for.
+
+\input{x_negotiate}
+
+\section{Everyday business rules}\label{ch:gallery_business2}
+\subsection{Overtime pay}\label{ex:gx1:0}
+
+\runin{The rule.}Under the federal Fair Labor Standards Act, a nonexempt employee who works more than 40 hours in a workweek must in general be paid at least one and a half times the regular rate for the extra hours. Hospitals and residential care facilities may instead agree to a fourteen day period with overtime after 8 hours in a day or 80 in the period, and other exceptions exist. Some states add daily overtime rules.
+
+\leanref{77}
+
+\runin{Counterexample.}``Worker 2210, week of 8 March: 46.5 hours at \$21.00, paid \$976.50, owed \$1,044.75.'' The usual cause is overtime computed per pay period instead of per workweek.
+
+\runin{Stamp.}``Overtime: every nonexempt worker paid at least the federal minimum for hours over 40 in each workweek, 26 pay periods, 312 workers.'' Not covered: whether each worker is correctly classified as exempt, and whether the regular rate includes every payment the law counts, which are legal judgments.
+
+\subsection{Expense reports}\label{ex:gx1:1}
+
+\runin{The rule.}Each expense must be within the policy limit for its category and city, have a receipt above a threshold, be approved by the employee's manager, and not be approved by the employee.
+
+\leanref{78}
+
+\runin{Counterexample.}``Expense 7731, hotel, Chicago, \$412 against a \$325 limit, approved by the employee's peer, not the manager.''
+
+\runin{Stamp.}``Expenses: all 4,812 claims in the quarter within policy limits, receipted where required, approved by the right manager.''
+
+\subsection{Sales commissions}\label{ex:gx1:2}
+
+\runin{The rule.}Commission is a tiered percentage of collected revenue: a base rate up to quota, an accelerated rate above it, and no commission on deals cancelled within the clawback period.
+
+\leanref{79}
+
+\runin{Counterexample.}``Rep 14, Q2: paid \$31,200; plan gives \$29,850. Accelerated rate applied to booked rather than collected revenue.''
+
+\runin{Stamp.}``Commissions: every payment in Q2 equals the plan formula on collected revenue. Plan version 2027.1, signed by the controller.'' Disputes over commissions are a familiar source of friction in sales teams; a stamp each quarter settles the ones that turn on arithmetic.
+
+\subsection{Loan payment schedule}\label{ex:gx1:3}
+
+\runin{The rule.}For a fixed rate amortizing loan with principal $P$, monthly rate $r$ and $n$ payments, the payment is
+\[
+A=P\,\frac{r(1+r)^n}{(1+r)^n-1},
+\]
+and each payment's interest is the rate times the opening balance.
+
+\leanref{80}
+In practice the payment is rounded to cents and the last payment absorbs the rounding; the rule encodes the lender's stated rounding convention (pattern 20 of Appendix~\ref{ch:patterns}).
+
+\runin{Counterexample.}``Payment 37: interest computed on the scheduled balance, not the actual balance after an extra payment in month 30.''
+
+\runin{Stamp.}``Schedule: all 360 rows consistent with the note's rate, term and rounding rule; balances chain; final balance zero.''
+
+\subsection{Insurance coverage meets contract requirements}\label{ex:gx1:4}
+
+\runin{The rule.}A supplier's contract requires general liability coverage of at least a stated amount per occurrence and in aggregate, the customer named as additional insured, and the policy in force for the contract term.
+
+\leanref{81}
+
+\runin{Counterexample.}``Supplier Northwind: certificate ends 30 June, contract runs to 31 December; customer not listed as additional insured.''
+
+\runin{Stamp.}A hybrid stamp: the proof covers the certificate's terms; a ledger entry records that the certificate was confirmed with the issuing agent.
+
+\subsection{Restaurant cold holding}\label{ex:gx1:5}
+
+\runin{The rule.}The FDA Food Code, adopted with variations by most states, requires time and temperature control foods held cold to be kept at 41\textdegree F or below and held hot at 135\textdegree F or above. Restaurants log temperatures several times a day.
+
+\leanref{82}
+
+\runin{Counterexample.}``Walk in cooler 2, 14 May, 15:10: 44\textdegree F. Corrective action not logged.''
+
+\runin{Stamp.}``Food temperatures: every logged reading in range, at least four readings per unit per day, 90 days.'' Wireless sensors with signed, time stamped readings strengthen the evidence, because such a log is much harder to backfill than a paper one.
+
+\subsection{Gluten free label claim}\label{ex:gx1:6}
+
+\runin{The rule.}Under FDA rules, a food labeled gluten free must contain less than 20 parts per million of gluten, among other conditions. The FDA does not require the maker to test; this stamp adds that requirement, with an accredited test for every lot.
+
+\leanref{83}
+
+\runin{Counterexample.}``Lot 2027 0412: no accredited test on file; last test was for lot 2027 0311.''
+
+\runin{Stamp.}A product stamp per lot, like the plush toy of Section~\ref{ch:children}. Not covered: cross contact after the product leaves the plant.
+
+\subsection{Fire extinguisher inspections}\label{ex:gx1:7}
+
+\runin{The rule.}Portable extinguishers must be visually inspected at regular intervals and receive annual maintenance by a qualified person, with tags recording each. The code adopted locally sets the intervals.
+
+\leanref{84}
+
+\runin{Counterexample.}``Extinguisher B3 12, east stairwell: last visual inspection 47 days ago.''
+
+\runin{Stamp.}Part of a facility's survey readiness bundle, rechecked daily.
+
+\subsection{Customer refund by an AI agent}\label{ex:gx1:8}
+
+\runin{The rule.}The support agent may refund an order if it was delivered within the refund window, the amount is within the agent's authority, the reason is on the approved list, a photograph is attached for damage claims, and the customer has not exceeded the refund count for the year.
+
+\leanref{85}
+
+\runin{Counterexample.}``Order A1907: reason damaged, no photograph. Agent asked the customer for one; refund issued after resubmission.''
+
+\runin{Stamp.}An action stamp on every refund, as in Chapter~\ref{ch:aistamps}. Monthly, a summary stamp certifies that every refund the agent issued passed.
+
+\subsection{Scheduling by an AI agent}\label{ex:gx1:9}
+
+\runin{The rule.}A scheduling agent assigning nurses to shifts must respect maximum consecutive hours, a minimum rest period between shifts, required credentials for each unit, and a minimum count of qualified staff per shift. The numbers come from the employer's policy and any applicable law or contract.
+
+\leanref{86}
+
+\runin{Counterexample.}``Nurse 118: shift ends 07:00, next begins 15:00, rest 8 hours, policy requires 10.''
+
+\runin{Stamp.}``Schedule for the week of 3 May: every shift staffed to policy minimums with credentialed staff; every rest period at least the policy minimum.''
+
+\subsection{Clinical trial eligibility}\label{ex:gx1:10}
+
+\runin{The rule.}Each enrolled participant meets every inclusion criterion and no exclusion criterion in the protocol version in force on the enrollment date.
+
+\leanref{87}
+
+\runin{Counterexample.}``Participant 0447: enrolled under protocol version 3, whose renal function threshold changed; lab value meets version 2 but not version 3.''
+
+\runin{Stamp.}A stamp per enrollment, visible to the sponsor and monitors, never public. Eligibility errors are a common finding in trial monitoring; catching them at enrollment saves participants from exposure and data from exclusion. Chapter~\ref{ch:trials} treats clinical trials at length.
+
+\subsection{Used car inspection}\label{ex:gx1:11}
+
+\runin{The rule.}A dealer's certified used car program requires an inspection checklist completed and signed, mileage below a limit, no open recalls, a clean title, and service records for scheduled maintenance.
+
+\leanref{88}
+
+\runin{Counterexample.}``VIN ending 4471: open airbag recall in the federal recall database.''
+
+\runin{Stamp.}A product stamp on the window sticker, with a QR code a buyer can scan on the lot. Recall status is rechecked nightly until the car is sold.
+
+\subsection{Group purchasing contract tiers}\label{ex:gx4:2}
+
+\runin{The rule.}Under a group purchasing agreement, each member's price depends on its committed tier, and a member that falls below its tier's volume moves to the next lower tier at the next review.
+
+\runin{Stamp.}For Company A's customers, many of whom buy through group purchasing organizations, a stamp that each invoice carries the right tier price, and each quarter's tier assignment follows the volume rule, removes a recurring source of disputes. A Lean sketch would start from patterns 2 and 3 of Appendix~\ref{ch:patterns}.
+
+\subsection{Subscription billing}\label{ex:gx4:4}
+
+\runin{The rule.}A customer on a usage tiered plan is billed the base fee plus usage above the included amount at the tier rate, prorated for mid cycle upgrades, with credits for documented outages under the service level agreement.
+
+\leanref{89}
+
+\runin{Stamp.}A stamp on every invoice a software company sends. Given the usage records, this proves each bill follows the plan and that the service credits were applied.
+
+\subsection{Vendor onboarding}\label{ex:gx4:5}
+
+\runin{The rule.}Before a vendor is paid, it must have a tax form on file, a bank account verified by a callback, a passing sanctions screen within the last 90 days, a signed code of conduct, and, above a spend threshold, a certificate of insurance.
+
+\leanref{90}
+The sanctions screen and bank callback are evidence entries; their results feed the record.
+
+\runin{Counterexample.}``Vendor 3381: bank details changed on 2 June; no callback verification since.'' This is the classic payment fraud pattern, and the stamp catches it the night it happens.
+
+\subsection{Delegation of authority}\label{ex:gx4:6}
+
+\runin{The rule.}Every contract, purchase order and payment above a threshold is approved by someone whose role carries authority for that amount and category under the delegation of authority matrix in force on the approval date.
+
+\leanref{91}
+
+\runin{Stamp.}Auditors test delegation of authority by sampling. A stamp tests every transaction and hands the auditor the counterexamples.
+
+\subsection{Minimum advertised price}\label{ex:gx4:10}
+
+\runin{The rule.}A retailer's advertised price for a product is not below the manufacturer's minimum advertised price policy in force on the date of the advertisement, except during approved promotion windows.
+
+\leanref{92}
+
+\runin{Stamp.}Manufacturers monitor thousands of listings; a retailer that stamps its own listings nightly avoids being cut off for a mistake it would gladly have fixed.
+
+\subsection{Carbon and sustainability claims}\label{ex:gx4:11}
+
+\runin{The rule.}A claim such as ``30 percent lower emissions than our 2022 baseline'' must recompute from the declared activity data and emission factors, use the same boundary and method as the baseline, and cite the factor tables by version.
+
+\leanref{93}
+
+\runin{Stamp.}Regulators in several jurisdictions are tightening rules on environmental claims. A stamp that the arithmetic and method are consistent does not prove the activity data are complete, and says so, but it removes errors of arithmetic and method.
+
+\subsection{Board and governance minutes}\label{ex:gx4:13}
+
+\runin{The rule.}Every board meeting had a quorum, required notices went out in time, conflicted directors recused from votes on matters in which they had declared an interest, and every resolution was passed by the required majority.
+
+\leanref{94}
+
+\runin{Stamp.}For nonprofits, cooperatives and condominium associations, a governance stamp on each year's minutes shows members and funders that, according to the minutes, the rules on quorum, notice, recusal and majority were followed. It cannot reveal an interest that a director did not declare.
+
+\subsection{Choosing a first business stamp}
+
+For a company new to Proofmark, the best first stamp is the one that finds money: early payment discounts, rebates, invoice accuracy, freight audit or subscription billing. These are the stamps most likely to turn up counterexamples worth more than the subscription. Control stamps (delegation of authority, access review, vendor onboarding) come second, and we expect the auditors who see the first to ask for them. Public facing stamps (sustainability claims, governance, product claims) come third, once the company trusts the process enough to show it to the world.
+
+\input{x_apps_finance}
+
+\input{x_apps_consumer}
+

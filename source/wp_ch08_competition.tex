@@ -1,0 +1,85 @@
+\section{The competitive map}\label{ch:competition}
+
+The real competitor is the way the work is done today: consultants, title examiners and compliance teams, in each vertical. Section~\ref{sec:others} returns to them. Most of the companies and projects fall into four groups: proof engines (Harmonic, Axiom, Math Inc.), compliance automation platforms (Vanta, Drata and the large GRC suites), law formalization projects (Lexifina and the open repositories), and the incumbents of each vertical (compliance consultants, title companies, survey readiness firms). The map below places them on two axes: whether they rely on machine checked proofs, and whether they are horizontal tools or vertical products.
+
+\begin{figure}[h]
+\centering
+\input{fig/competitive-map}
+\caption{Competitive map, positions judged by the authors. Proofmark is shown where it plans to be; Imandra and Amazon Bedrock (Section~\ref{sec:others}) are not plotted.}
+\end{figure}
+
+The upper left is crowded and expensive: three companies, two of which alone have raised more than \$550 million, are building general proof engines. Lexifina sits near the middle: its subject is law, but its public repository holds statutes and regulations, not customers' records. The lower left is crowded and mature: governance, risk and compliance software, an estimated \$6.5 to \$21 billion market in 2025, has large incumbents. The upper right, verified rules for specific industries with customer data connected, is thinly occupied: Imandra works there in finance, and the automated reasoning checks in Amazon Bedrock approach it for AI outputs. That is where Proofmark should live.
+
+\section{Harmonic and Axiom}\label{sec:engines}
+
+\subsection{Harmonic in detail}
+
+Harmonic is the San Francisco Bay Area startup founded in 2023 by Tudor Achim, its chief executive, and Vlad Tenev, chief executive of Robinhood. Its system, Aristotle, combines a Lean proof search engine, an informal reasoning system that generates and formalizes lemmas, and a geometry solver. It reached gold medal level at the 2025 International Mathematical Olympiad with machine verified solutions to five of six problems, four of them in Lean. After a \$75 million Series A, Harmonic raised a \$100 million Series B at about \$900 million in July 2025 and a \$120 million Series C at \$1.45 billion in November 2025, with Nvidia joining in January 2026. It donated \$300,000 to the Lean FRO, the nonprofit organization that develops Lean.
+
+In 2026 Harmonic moved decisively from mathematics into code. On 27 October 2026 it brought Aristotle to C and Verilog verification, and on 16 November 2026 to Rust, including unsafe code; in December 2026 its site also listed C++. Aristotle now proposes properties of existing code, reports which ones it proved, and can run automatically each time a programmer saves a change to the shared code. Pricing is usage based; detailed rates, service levels and compliance guarantees have not been published. Harmonic aims it at software and hardware teams, and names cloud computing, cybersecurity, automotive, aerospace and financial services among the industries.
+
+\begin{longtable}{>{\raggedright}p{2.90cm}>{\raggedright}p{5.06cm}>{\raggedright\arraybackslash}p{5.06cm}}
+\toprule
+\hd{Dimension} & \hd{Harmonic} & \hd{Proofmark (planned)} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+What is verified & Mathematics, C, C++, Rust and Verilog code & Business rules applied to records: leases, invoices, licensing, training, credentials \\*
+Source of truth & The theorem statement or code specification & Statutes, contracts and policies, translated and signed off by an expert \\
+Role of uncertainty & None; a proof is accepted or rejected & Central; Bayes ledger for facts the proof depends on \\
+Customer & Engineers & Operators, compliance officers, landlords, schools, insurers \\
+Output & A proof file and explanation & A public stamp with registry lookup, expiry and scheduled rechecks, nightly for live business data \\
+Data & Code repositories & Customer systems (procurement, HR, rent roll), public records \\
+Product shape & Horizontal engine, API and app & Vertical rule libraries plus a registry \\
+Pricing & Usage based & Subscription per site, unit or transaction, plus pilots \\
+Capital & \$295M raised, \$1.45B valuation & Planned: an angel round in 2027; capital efficient by design \\
+Moat & Model quality, compute, talent & Rule libraries, expert signoffs, data connections, registry network effects \\*
+Geography & Global & Illinois first, then Midwest, then national \\
+\end{longtable}
+
+\subsubsection{Is Harmonic a threat?}
+In the short run, no. Harmonic's roadmap points toward software and hardware, where engineers already think in specifications and the market is enormous. Encoding Chicago's landlord ordinance or Illinois dementia training rules is unglamorous work that a company valued at \$1.45 billion has little reason to do.
+
+In the long run, possibly. If Aristotle's autoformalization becomes good enough to translate statutes reliably with no human in the loop, the cost of building rule libraries falls and the barrier to entry falls with it. Proofmark's defense is that the valuable assets are not the Lean files but the expert signoffs, the customer data connections, the registry and the trust of regulators and insurers. Those take years to accumulate.
+
+\subsubsection{Harmonic as a supplier}
+The better framing is that Harmonic is a supplier. When a rule requires a nontrivial proof, for instance that a lien ordering procedure always produces a valid payoff, Proofmark can send the goal to Aristotle's API and receive a checked proof. Proofmark should design its checker so that the proof engine is replaceable: Claude for drafting, Lean's own tactics for routine goals, and Aristotle or AxiomProver for hard ones.
+
+\subsection{Axiom Math}
+
+Axiom was founded in March 2025 by Carina Hong, a Stanford PhD student, and Shubho Sengupta, formerly of Meta. It raised a \$64 million seed in October 2025 and a \$200 million Series A at \$1.6 billion in March 2026. Its AxiomProver solved all twelve Putnam 2025 problems in Lean, and its AXLE engine offers Lean verification as a cloud service. Axiom has announced an expansion into verified code, cryptography and quantitative finance, and is building an economics library. Axiom is closer to Proofmark than Harmonic in one way, because it talks about building reusable libraries of verified results. It is still a horizontal engine.
+
+\runin{Math Inc.}Math Inc.'s Gauss agent helped formalize the 24 dimensional sphere packing proof. Its investors describe applications to zero knowledge circuits, bridges and blockchain node clients. Like Harmonic and Axiom, it is a proof engine company aimed at mathematics and code.
+
+\section{Other competitors}\label{sec:others}
+
+\subsection{Lexifina}
+
+Lexifina is the most direct overlap. Its public repository encodes US law in Lean, and its tax formalization shows it can validate models and find loopholes. If Lexifina chose to sell compliance stamps, it would be a direct competitor. Today it appears focused on formalizing law itself. Proofmark should treat Lexifina as a potential partner first: contribute fixes to \repo{lean-us-law}, credit it in every stamp that uses its encodings, and explore a commercial arrangement in which Lexifina maintains the statutes and Proofmark connects them to customers.
+
+\subsection{Imandra and Amazon Bedrock}
+
+We know of two companies that already sell formal checking of industry rules, each to its own market. Imandra, whose reasoning engine is not Lean, models trading systems so that banks and trading venues can prove properties of them such as fairness and correctness. Automated Reasoning checks in Amazon Bedrock, generally available since August 2025, turn a policy document into logical rules and test the answers of an AI model against them. We have not found that either offers rule libraries for leases, invoices or care licensing, or a public registry where an outsider can look up a result.
+
+\subsection{Vanta, Drata and the GRC suites}
+
+Vanta and Drata proved that continuous compliance sells. Vanta's path from SOC 2 to a multi module trust platform is the template for Proofmark's path from three stamps in one pilot to a multi vertical registry. Vanta also sells Trust Center pages where prospects can see a company's security measures, which is a version of the registry Proofmark proposes, without proofs.
+
+These companies are not likely to add Lean proofs soon, because their frameworks (SOC 2, ISO 27001, HIPAA security) are about controls and evidence rather than calculable rules. But they could add senior living or property modules. Proofmark's advantage would be that its stamps can be replayed by anyone with access to the records; its disadvantage is that Vanta has more than 20,000 customers and a sales machine. The right move is to stay in verticals Vanta does not serve and to integrate with Vanta's Trust Center rather than fight it.
+
+The large GRC suites (IBM OpenPages, Oracle, ServiceNow, Archer and others) sell policy management to large enterprises. They are potential channels for Proofmark stamps rather than competitors.
+
+\subsection{Vertical incumbents}
+
+In each vertical, the real competitor is the status quo: survey readiness consultants in senior living, title examiners in property, revenue cycle and compliance teams in hospitals, registrars in education. Proofmark would win against them by being continuous rather than periodic, cheaper per check, and able to name the exact record that fails. It should also hire from them, because they know the rules better than anyone.
+
+\pmroom{76pt}\runin{Proposed positioning statement.}\par\nobreak
+
+\begin{keybox}[Positioning]
+For operators who must prove they follow written rules, Proofmark is a verification service that issues public stamps backed by Lean proofs and Bayes ledgers. Unlike proof engines, it encodes industry rules and connects customer data. Unlike compliance software, its stamps can be checked by anyone with access to the records, not just trusted.
+\end{keybox}
+
+\clearpage

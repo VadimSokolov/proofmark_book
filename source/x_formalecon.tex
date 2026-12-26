@@ -1,0 +1,96 @@
+\chapter{Economics, Law and Argument in Lean}\label{ch:lawecon}
+
+\begin{keybox}[In brief]
+In December 2026 economic theory was checked at scale. More than one printed result in five failed as the system read it, usually for want of a condition the author left unstated. The record that shows which conditions were added is the part Proofmark should copy. Law comes next. Statutes and contracts are built from definitions, conditions, deadlines, exceptions and amounts. Most of it translates; the hard parts are exceptions, day counting and vague terms, which a stamp must state rather than hide. Arguments between people work the same way: most turn on premises and meanings, not on logic.
+\end{keybox}
+
+\section{FormalEcon: economic theory, machine checked}\label{ch:formalecon}
+
+Statutes, tax rules, financial models and economic theory are already being written in Lean, in public. Appendix~\ref{app:repos} lists the code, with licenses. One project deserves a close look, because it shows what happens when careful prose meets a machine.
+
+On 15 December 2026, as this book was being finished, a group from Duke, MIT, Harvard and Yale (Ruibo Song, Ce Li, Ethan Fang, Junwei Lu, Zhuoran Yang and Dirk Bergemann) released FormalEcon, published as a Cowles Foundation discussion paper. It is a large test of the idea at the center of this book: that Lean can check reasoning written in prose, by people who were not writing for a machine, in a field outside pure mathematics.
+
+\subsection{What they did}
+
+The team pointed a system of AI agents at published economic theory and asked Lean to check it. The sources were nine lectures of Ariel Rubinstein's graduate text \emph{Lecture Notes in Microeconomic Theory} and four research papers: Kahneman and Tversky on prospect theory (1979), Holmstr\"om on moral hazard (1979), Kamenica and Gentzkow on Bayesian persuasion (2011) and Richter and Rubinstein on convex preferences (2019). Together these contain 110 stated results.
+
+\begin{center}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lr}
+\toprule
+\hd{Outcome for the 110 printed results} & \hd{Count} \\
+\midrule
+Proved in Lean as printed & 83 \\
+Refuted as read, with a counterexample and a proved companion & 22 \\
+Refuted as read, companion stated but not yet proved & 3 \\
+Left unproved & 2 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+More than one result in five did not survive as printed. That does not mean a fifth of economic theory is wrong. In most of the 25 refuted cases the result holds once a condition is added that the author took for granted: a set is nonempty, a function is differentiable, a range is restricted. The repository's own tally shows where the gaps cluster. The textbook is cleaner, with 58 of 66 results proved as printed. The prospect theory paper needed an added condition for 9 of its 20 results, and in the moral hazard paper 7 of 9 failed as read, 4 with a proved companion and 3 with the companion still open, while 1 more was left unproved.
+
+The system also solved problems with no answer key. On 98 problems drawn from the textbook's own problem sets, six sets from MIT's first year course in microeconomic theory and one doctoral examination, it answered all 213 parts that can be stated formally. The library is large: the revised paper (version 2, 17 December) reports 3,883 theorems, 1,295 definitions and 5,668 rows of assumption records. The public release, under the Apache 2.0 license at \repo{formal-economics/formal-economics}, holds 2,116 theorems and 742 definitions, leaving out the textbook problem sets and the examination.
+
+\subsection{The three ideas worth copying}
+
+\textbf{The assumption record.} Before any proof is attempted, a reader agent and a statement writer agent translate the source into Lean and produce a table with one row for each hypothesis and one for the conclusion. Each row quotes the words of the source and carries a status: stated in the source, partly stated, needed only so that Lean can express the statement, or an issue with the source itself, such as a condition that had to be added. An assumption that slipped in during translation is much harder to miss. This is statement fidelity (Section~\ref{sec:fidelity}) turned into a document that a domain expert can read without knowing Lean.
+
+\textbf{Separation of roles.} Nine agents work in three stages: stating, proving and checking. Only two of them, the statement writer and the prover, may write Lean. The rest read and report, and an independent auditor checks the result against Lean. The agent that wants the proof to go through is never the one who decides what was proved. Auditors and accountants will recognize the principle.
+
+\textbf{Printed and companion.} When a printed result fails, the library does not quietly repair it. It keeps the statement exactly as printed, proves that it fails by exhibiting a counterexample, and then proves a companion statement with the missing condition made explicit. The reader sees all three: what was claimed, why it fails, and what is true.
+
+\subsection{The same pattern in a price list}
+
+\begin{leanresult}Economic theory is far from a purchasing contract, but the pattern transfers directly.\label{ex:priceclaim} Suppose a supplier's sales deck says that ``the more you order, the more you pay in total,'' and the price list has a volume tier: 10 dollars a unit below 100 units, 8 dollars a unit at 100 or more.\leanname{claim_printed_fails}\label{res:claim_printed_fails}\leanname{claim_within_tier}\label{res:claim_within_tier}
+
+\pmcodespace{13}
+\begin{lstlisting}
+def unitPrice (q : (*$\mathbb{N}$*)) : (*$\mathbb{Q}$*) := if q < 100 then 10 else 8
+def total (q : (*$\mathbb{N}$*)) : (*$\mathbb{Q}$*) := q * unitPrice q
+
+-- the claim as printed, kept on file and never used
+def claim_printed : Prop :=
+  (*$\forall$*) a b : (*$\mathbb{N}$*), a (*$\le$*) b (*$\to$*) total a (*$\le$*) total b
+
+-- both proved; the proofs are not printed
+theorem claim_printed_fails : (*$\neg$*) claim_printed
+theorem claim_within_tier (a b : (*$\mathbb{N}$*)) (hab : a (*$\le$*) b) (hb : b < 100) :
+    total a (*$\le$*) total b
+\end{lstlisting}
+\snippetfrom{6}
+\end{leanresult}
+
+We compiled both proofs with Lean 4.25.0. Both facts can also be checked by hand.
+
+The claim as printed is false: 99 units cost 990 dollars and 100 units cost 800. The companion, which Lean proves, says that the total does not fall when an order grows from $a$ to $b$ units, as long as $b$ is below 100. Its assumption record has three rows for its hypotheses (the row for the conclusion is omitted here).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{3.72cm}>{\raggedright}p{6.00cm}>{\raggedright\arraybackslash}p{3.31cm}}
+\toprule
+\hd{Hypothesis} & \hd{Source} & \hd{Status} \\
+\midrule
+$a \le b$ & ``the more you order'' & Stated \\
+$b < 100$ & Not in the deck; price list, tier one & Added condition \\
+Quantities are whole numbers & Not in the deck & Needed only for Lean \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The buyer learns something useful from the counterexample: an order of 81 to 99 units is cheaper if rounded up to 100. A stamp built this way says more than ``checked''. It says what was claimed, what was proved, and which conditions the claim left out.
+
+\subsection{Why it matters for Proofmark}
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{The thesis gains support beyond pure mathematics.} Careful, published, famous prose, taught to graduate students, still yields a gap in more than one result in five when a machine checks it. Contracts, policies and price lists are often written with less care than a journal article.
+\pmkeep\item \textbf{The stamp should carry the record.} Proofmark's graded signoff (Chapter~\ref{ch:website}) is designed to ask an expert to compare the Lean rule with its source. In the design, every rule behind a proof or hybrid stamp also carries an assumption record in this format, so the expert compares and signs a table of quoted clauses, not only a page of~Lean.
+\item \textbf{Counterexamples are a product.} Twenty five counterexamples were among the most valuable outputs of the project. The Prologue does similar work: the theorem that the discount guarantee is blind to spread refutes what the buyer believed the contract~said.
+\pmkeep\item \textbf{A new market: verified research.} Journals, working paper series, consulting reports and expert testimony all contain stated results. A stamp that says ``proved as printed'' or ``proved with these two added conditions'' is a service a journal, a law firm or a litigation consultancy might pay for.
+\end{itemize}
+
+\begin{keybox}[A caution from the authors of FormalEcon]
+Lean checks that the proof proves the statement. It does not check that the statement is the one the author meant. The assumption record narrows that gap and makes it auditable; it does not close it. The public release still marks 14 declarations as unproved: nine keep a failed printed statement on file by design, and five are open. The authors' advice is to run Lean's axiom report on any theorem before relying on it; the report shows whether the proof rests on a gap or on an added axiom. This book asks for the same audit of every stamp (Appendix~\ref{ch:trust}).
+\end{keybox}
+
+\input{x_formalecon_example}

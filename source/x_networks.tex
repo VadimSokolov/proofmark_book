@@ -1,0 +1,67 @@
+\begingroup\raggedbottom
+\section{The problems as networks}\label{sec:networks}
+
+Most of the money in these stories is lost in the connections between businesses, not inside any one of them. A contract links a buyer to a seller; a shipment links a port to a warehouse; a rebate links a manufacturer to a plan through a middleman. Drawn as a network, each problem shows where the rule sits and where a check belongs. The five figures that follow are further illustrations, not the twelve stories redrawn; in the second, third and fourth, the heavier lines mark where money or trust leaks.
+
+\tikzset{
+  nd/.style={draw=dsblue,fill=dslight,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,minimum width=1.9cm,inner sep=3pt},
+  hub/.style={draw=dsblue,fill=dsblue,text=white,rounded corners=3pt,align=center,font=\small\bfseries,minimum height=1.0cm,minimum width=2.2cm},
+  bad/.style={draw=dsorange,fill=dsorange!15,thick,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,minimum width=1.9cm,inner sep=3pt},
+  dot/.style={circle,draw=dsblue,fill=dslight,minimum size=0.75cm,font=\scriptsize,inner sep=0pt},
+  ed/.style={-{Stealth[length=2mm]},thick,gray!65!black},
+  edb/.style={-{Stealth[length=2mm]},very thick,dsblue},
+  edo/.style={-{Stealth[length=2mm]},very thick,dsorange},
+  el/.style={font=\scriptsize,fill=white,inner sep=1.5pt}
+}
+
+\subsection*{Why one checker beats many audits}
+
+When eight companies trade with one another and each wants assurance about the others, every pair needs its own audit, in which each side checks the other: twenty eight relationships, each with its own questionnaires and visits. When each company is checked once against published rules and the result is a stamp all the others can open, and can replay if they are given the records, eight checks replace twenty eight. With a hundred companies the count falls from 4,950 to 100. This is the economic argument for Proofmark in one picture.
+
+\begin{figure}[H]
+\centering
+\input{fig/net-audits}
+\caption{Trust among eight firms: twenty eight audits, or eight stamps.}
+\end{figure}
+
+\subsection*{Contracts that contradict each other}
+
+A large customer rarely has one contract with a supplier. It has a master agreement, amendments, yearly price schedules and purchase orders, each signed at a different time by different people. Invoices are matched to the purchase order, but the purchase order may conflict with an amendment above it. Proofmark reads the whole tree, works out which document governs each term, and either proves that no two governing terms contradict or shows the two that do.
+
+\begin{figure}[H]
+\centering
+\input{fig/net-contracts}
+\caption{A contract tree with a conflict two levels above the invoice.}
+\end{figure}
+
+\subsection*{Hidden links between vendors}
+
+Payment fraud often hides in the vendor master file. Three suppliers with different names may share a bank account, and one of them may share an address with an employee who approves invoices. Checked one at a time, every record passes. Drawn as a network of vendors and the attributes they hold, the cluster stands out. A stamp rule can state it plainly: no two active vendors share a bank account unless both are recorded as members of one group, and no vendor address matches an approver's address.
+
+\begin{figure}[H]
+\centering
+\input{fig/net-vendors}
+\caption{Three vendors share one account, and one shares an address with an approver. (V1 and V2 are a legitimate parent and subsidiary.)}
+\end{figure}
+
+\subsection*{A supplier network and a lapsed certificate}
+
+A food distributor buys from 40 first tier suppliers, which buy from a smaller set of second tier processors. When one processor's food safety certificate lapses, the question is which products are exposed. Without a network the answer takes days of phone calls. With every supplier's certificate stamped and linked, the exposure is a query: follow every edge out of the lapsed node.
+
+\begin{figure}[H]
+\centering
+\input{fig/net-suppliers}
+\caption{One lapsed certificate two tiers up reaches four of the seven suppliers shown.}
+\end{figure}
+
+\subsection*{Group accounts that do not eliminate}
+
+A parent company consolidates subsidiaries in four countries. Intercompany sales and loans must cancel out: what one subsidiary records as a sale, another must record as a purchase of the same amount. Mismatches are common and usually small, from timing or exchange rates, but they move reported revenue. A stamp proves that every intercompany pair eliminates within a stated tolerance.
+
+\begin{figure}[H]
+\centering
+\input{fig/net-intercompany}
+\caption{Intercompany pairs. One pair fails to eliminate (figures in \$ millions).}
+\end{figure}
+
+\endgroup

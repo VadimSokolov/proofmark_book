@@ -1,0 +1,255 @@
+\chapter{User's Guide and Reference}\label{ch:ug_start}
+
+\begin{keybox}[In brief]
+A guide to a proposed service. Create an account, choose a workspace and connect a source. Quick starts by role come next. Then press Verify and read the counterexamples; write and sign off policies; issue, embed and renew stamps. Team roles, the developer SDK, troubleshooting, the API and the stamp format close the appendix.
+\end{keybox}
+
+This appendix is a user's guide for the people who would use Proofmark every day: compliance managers, authors, developers, property managers, procurement teams and reviewers. It describes a design, not a service you can sign up for: the website, registry, command line tool and API are written in the present tense for ease of reading, but at the time of writing there is at most a prototype, and screens, names, timings and plans may change. The people, companies and figures in the examples are invented. Each section can be read on its own.
+
+\section{Getting started}
+
+\subsection{What you need}
+
+To look up a stamp you need nothing: no account, no software, no fee. Replaying its proof also needs the records, when they are private. Scan the QR code or open the stamp link on any device.
+
+To create stamps you need:
+\begin{itemize}
+\item an account, created with an email address, a Google account or an ORCID identifier;
+\pmkeep\item a phone or authenticator app for two factor authentication, which is required for any account that issues stamps;
+\item the source you want to check: a manuscript, a folder of images, a spreadsheet of records, a repository, or access to a business system;
+\pmkeep\item for organizations, someone with authority to sign off on the rules you will use.
+\end{itemize}
+
+\subsection{Creating an account}
+
+\begin{enumerate}
+\item Open the Proofmark website and choose Get started.
+\pmkeep\item Choose Sign up, then Continue with Google, Continue with ORCID, or enter an email address and password.
+\item Confirm your email address from the message Proofmark sends.
+\item Set up two factor authentication. Scan the code shown with an authenticator app and enter the six digit number it displays. Save the recovery codes somewhere safe; they are the only way back in if you lose your phone.
+\pmkeep\item Choose a workspace type (described below).
+\end{enumerate}
+
+Authors who sign up with ORCID link their account to their publication record, which helps readers check that the person who stamped a book is its author. Businesses usually sign up with a company email address so that colleagues can be invited later.
+
+\pmroom{62pt}
+\subsection{Choosing a workspace}
+
+A workspace holds projects, policies, stamps and people. There are four types.
+
+\begin{longtable}{>{\raggedright}p{3.15cm}>{\raggedright\arraybackslash}p{10.16cm}}
+\toprule
+\hd{Workspace} & \hd{Use it for} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+Author & Stamping books: citations, numbers, code, mathematics, children's picture books and their art. One person or a small group of coauthors. \\
+Organization & Business compliance stamps: procurement, property, healthcare, education. Team roles, shared policies, billing, nightly rechecks. \\
+Developer & AI stamps: API keys, the policy editor, the test console and check logs. \\
+Products and images & Image sets and physical products: specifications, rights, provenance and test reports tied to batches. \\
+\end{longtable}
+
+You can belong to several workspaces and switch between them from the menu at the top left. A developer at a company typically belongs to the company's Organization workspace and to a Developer workspace linked to it.
+
+\subsection{The home screen}
+
+After signing in you see the dashboard for your current workspace. It has three parts.
+
+\begin{description}[leftmargin=2.65cm,style=nextline]
+\item[Summary strip] Four numbers: active stamps, stamps due for renewal in the next 30 days, open counterexamples, and policies changed since you last reviewed~them.
+\item[Projects] Every project in the workspace, with its status. Projects with failures are listed first.
+\item[Activity] Recent runs, issued stamps, suspensions and signoffs, newest first.
+\end{description}
+
+The large orange button at the top of each project is Verify. Everything in this guide leads up to pressing it.
+
+\subsection{A first project in ten minutes}
+
+The quickest way to learn the product is to stamp something small. The book template's Structure stamp needs nothing but a manuscript.
+
+\begin{enumerate}
+\item In an Author workspace, choose New project, then Book.
+\pmkeep\item Enter a title. Leave the other fields for now.
+\item Choose Upload and drop in a zip of a \LaTeX\ project, a Word document or a folder of Markdown files.
+\item Review the inventory Proofmark shows: references, cross references, figures, tables, code listings.
+\item Tick Structure and Citations. Untick the rest.
+\pmkeep\item Press Verify.
+\end{enumerate}
+
+The design target is a result within a minute. Look first for broken cross references and for references whose year or title does not match the published record. Fix them, upload again, press Verify again. When everything passes, you can issue a stamp, or keep the project as a private checker.
+
+\runin{Getting help.}Every screen has a question mark at the top right that opens help for that screen. The documentation site has the full guide and the API reference. Paid plans include email support, and enterprise plans a named contact. Bugs in the open rule libraries are reported in the libraries' public repository, where anyone can see and comment on them.
+
+\subsection{Privacy at a glance}
+
+\begin{itemize}
+\item Verifying a stamp sends nothing about you beyond what any web page request sends.
+\pmkeep\item Uploaded manuscripts and data are visible only to your workspace.
+\item With the command line tool or a private deployment, your files stay on your computer or in your cloud: Proofmark receives fingerprints and results. A proof about private records contains those records, so it stays with you unless you choose to share it.
+\pmkeep\item Public stamp pages show only what the stamp's policy marks as public. Private fields are redacted.
+\end{itemize}
+
+Appendix~\ref{ch:ug_teams} covers roles and permissions, and what to do if something goes wrong.
+
+\section{Projects and sources}\label{ch:ug_sources}
+
+A project is one thing you want to stamp: a book, a set of facilities, a rent roll, an AI policy, a product line. A source is where the project's material comes from. This section explains how to create projects and connect sources.
+
+\pmroom{77pt}
+\subsection{Creating a project}
+
+Choose New project and pick a template. The template sets the default stamps, settings and inventory screen. You can change all of them later.
+
+\begin{longtable}{>{\raggedright}p{3.00cm}>{\raggedright\arraybackslash}p{10.31cm}}
+\toprule
+\hd{Template} & \hd{Default stamps} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+book & Citations, Structure; optional Quotations, Numbers, Code, Mathematics, Claims ledger, Process disclosure \\*
+childrens\_book & Counting or Alphabet, Words, Print, Accessibility, Rights, Product safety per edition \\
+images & Fingerprint, Specifications, Rights, Provenance, Accessibility, Content claims \\
+product & Product rules for the category, Test reports by batch, Labels, Certificates \\
+procurement & Invoice accuracy, Contract terms, Supplier standing \\
+property & Deposit return, Lease terms, Title chain, Lien order \\
+senior\_living & Product compliance, Training, Equipment, Survey readiness, Resident agreements \\
+healthcare & Licensing readiness, Prior authorization, Denials, Price transparency \\
+education & Credentials, Grading, Transfer credit, Continuing education \\*
+policy & An AI policy for the check endpoint (Appendix~\ref{ch:ug_dev}) \\
+\end{longtable}
+
+Give the project a name your colleagues will recognize. For books, add the ISBN when you have it; for products, the SKU; for facilities, the license number. These identifiers appear on stamp pages and help people find the stamp.
+
+\subsection{Kinds of source}
+
+\begin{description}[leftmargin=3.15cm,style=nextline]
+\item[Upload] A file or a zip. Good for a first run or a one time check. Each upload is a new version, fingerprinted.
+\item[Repository] A GitHub or GitLab repository. Proofmark reads the branch you choose and can verify on every push. Best for manuscripts, code and Lean projects.
+\item[Overleaf] A \LaTeX\ project on Overleaf, linked through its integration.
+\item[Folder] A cloud storage folder (for example Google Drive, Dropbox or SharePoint) watched for changes. Good for illustration files and photographs.
+\item[Spreadsheet] A CSV or Excel file with one row per record: tenancies, invoices, workers, claims. A column mapping screen ties each column to a field in the template's records.
+\item[System connector] A direct connection to a business system: a procurement platform, an HR or learning management system, a property management system, a utilization management system. Connectors pull records on a schedule.
+\item[Public data] Feeds Proofmark maintains: recall databases, county recorder data where available, metadata services for DOIs and ISBNs. These are added automatically when a stamp needs them.
+\item[Local] The command line tool reads files on your own computer and sends only fingerprints and results, with proofs only if you choose to share~them.
+\end{description}
+
+\subsection{Mapping columns to records}
+
+When a spreadsheet or connector is added, Proofmark shows each column beside the field it thinks it matches, with a sample of values. Check every mapping. A wrong mapping is the most common cause of false failures: a move out date mapped to the lease end date, for example, will make returns look late. Mappings are saved with the project and versioned, so a change is visible in the history.
+
+\begin{keybox}[Mapping checklist]
+Dates: which event each date records, and its time zone. Money: currency, and whether amounts include tax. Identifiers: whether they are unique. Blanks: whether a blank means zero, unknown or not applicable.
+\end{keybox}
+
+\subsection{The inventory}
+
+After a source is connected, the inventory screen lists what Proofmark found, grouped by kind: for a book, references, quotations, tables, listings, theorems and cross references; for a rent roll, tenancies, move outs and deposits; for an image set, files by format and size. Each item is marked checkable, checkable with more information, or not checkable, with a reason. Items that need more information link to the setting or file that would make them checkable.
+
+The inventory is worth reading carefully on a project's first run. It is often the first time anyone has seen a complete list of, say, every quotation in a manuscript or every supplier certificate in a catalog.
+
+\subsection{Versions}
+
+Every change to a source creates a new version with its fingerprint. Runs record which version they checked, and stamps record which version they certify. You can compare any two versions to see which items changed, and you can pin a project to a version (for example, the version sent to the printer) so that later changes do not affect its stamp.
+
+\subsection{Archiving and deleting}
+
+Archiving a project hides it from the dashboard and stops its scheduled runs; its issued stamps remain on the registry, and are still rechecked, until they expire. Deleting a project removes its sources and private data from Proofmark after a retention period stated in your plan. Issued stamps are never silently deleted: if a project is deleted, its stamps are marked revoked on the registry, with the date and the reason ``project deleted'', so that anyone who relied on them can see what happened.
+
+\section{Quick starts by role}\label{ch:ug_roles}
+
+Different people come to Proofmark with different jobs. This section gives each a one page start: what to set up, what to press, and what to do in the first week.
+
+\subsection{Compliance manager at a senior living operator}
+
+\begin{enumerate}
+\item Create an Organization workspace and invite your administrators as Editors and your counsel as a Signer.
+\pmkeep\item Create a senior\_living project for one community.
+\item Connect sources: the staff training records from your learning system, the equipment list from your Company A account, temperature logs and fire drill logs.
+\item Review mappings, especially hire dates and training dates.
+\item Press Verify. Expect counterexamples on training deadlines and equipment certifications on the first run.
+\item Assign each counterexample to the person who can fix it. Verify again on Friday.
+\pmkeep\item When the community is green, add the others. Turn on nightly verification.
+\end{enumerate}
+
+First week goal: a readiness view for one community that you trust more than your binder.
+
+\subsection{Property manager}
+
+\begin{enumerate}
+\item Create a property project and upload the rent roll and move out records as a spreadsheet, or connect your property management system.
+\pmkeep\item Map move out date, deposit, deductions, return date and itemized statement date carefully.
+\item Choose the public policy for your jurisdiction, for example the Chicago deposit rule.
+\item Press Verify. Read every amber result: they usually mean missing proof of mailing.
+\item Change your process so statements are sent with a delivery receipt, attached automatically.
+\pmkeep\item Issue a stamp for the portfolio and put the QR code on deposit return letters.
+\end{enumerate}
+
+First week goal: no deposit returned late without anyone knowing.
+
+\subsection{Procurement or accounts payable lead}
+
+\begin{enumerate}
+\item Create a procurement project and connect contracts, purchase orders, receipts and invoices.
+\pmkeep\item Write private policies for your top ten contracts with the policy editor, or upload the price schedules and let the template build them.
+\item Press Verify on six months of history.
+\item Sort counterexamples by dollar value. Recover the largest first.
+\item Add early payment discounts and rebates (Appendix~\ref{sec:negotiate}).
+\pmkeep\item Turn on Verify on every new invoice.
+\end{enumerate}
+
+First week goal: a list of recoverable errors with a total that justifies the subscription.
+
+\subsection{Author}
+
+\begin{enumerate}
+\item Sign up with ORCID and create an Author workspace.
+\pmkeep\item Create a book project and connect your manuscript repository or upload it.
+\item Start with Citations and Structure. Press Verify.
+\item Add Numbers and Code if your book has tables and listings; tag numbers as in Chapter~\ref{ch:books}.
+\item For a picture book, use the childrens\_book template and layered illustration files.
+\pmkeep\item Fix, verify again, sign off, issue, and place the badge on the copyright page.
+\end{enumerate}
+
+First week goal: a manuscript with no broken references and no stale numbers.
+
+\subsection{Developer integrating AI stamps}
+
+\begin{enumerate}
+\item Create a Developer workspace and a test API key.
+\pmkeep\item Paste your agent's policy into the policy editor. Draft, attack, test.
+\item Use the test console with sample actions until the policy behaves as expected.
+\item Ask the policy's owner to sign it off.
+\item Add the \texttt{check} call before every tool that changes the world.
+\pmkeep\item Switch to a live key and watch the check log for a week.
+\end{enumerate}
+
+First week goal: every consequential action your agent takes carries a stamp or is blocked with a reason.
+
+\subsection{Auditor or regulator}
+
+\begin{enumerate}
+\item You do not need an account to verify public stamps. Open the stamp page and press Replay.
+\pmkeep\item For private stamps, ask the owner to grant you read access to the project and its audit log.
+\item Read the rule's plain English and its signoff grade first; then the exceptions; then the counterexample history.
+\item Download the proof bundle and replay it with your own tools if you prefer.
+\pmkeep\item Report any rule you believe is wrong from the policy page.
+\end{enumerate}
+
+First week goal: replace one sample based test of a rule with a review of stamps and their exceptions, and keep the sampling that tests whether the records are true.
+
+\subsection{Reader, tenant, parent or buyer}
+
+\begin{enumerate}
+\item Scan the QR code or open the link.
+\pmkeep\item Read the verdict and the claim.
+\item Read ``Not covered by this stamp''.
+\pmkeep\item If something looks wrong, choose Report.
+\end{enumerate}
+
+That is all. The rest of the page is there if you want it.

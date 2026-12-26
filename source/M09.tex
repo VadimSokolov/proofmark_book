@@ -1,0 +1,159 @@
+\chapter{Stamps for Books, Pictures and Products}\label{ch:books}
+
+\begin{keybox}[In brief]
+Authors can stamp citations, numbers, code and proofs. The stamp lists what was checked and what was not, because that is what earns a reader's trust. Five short examples and illustrative prices follow. Then one counting book, from manuscript to stamp: Lean proves, on records of the book, that the text and the picture agree on every page, that the words and sentences follow a rule for the age, and that the pictures meet the printer's specification. Rights and safety tests need evidence. The same method stamps any image and any physical product.
+\end{keybox}
+
+Books are claims bound together. A textbook claims its examples compute. A history claims its quotations are accurate and its sources exist. A business book claims its numbers are right. A mathematics book claims its theorems are true. Readers have always taken these claims on trust in the author, the editor and the publisher. That trust is under strain. Self publishing platforms receive large volumes of books written partly or wholly with AI, and AI systems invent citations that look real. Readers, reviewers and publishers want to tell a careful book from a careless one without checking every page. The book stamp is Proofmark's answer.
+
+\section{What a book stamp certifies}
+
+A book stamp is a bundle of narrow stamps, each covering one kind of claim. The author chooses which to apply from the table that follows. The stamp page lists every check, what it covered and what it did not.
+
+\begin{longtable}{>{\raggedright}p{2.99cm}>{\raggedright}p{6.88cm}>{\raggedright\arraybackslash}p{3.15cm}}
+\toprule
+\hd{Stamp} & \hd{What it certifies} & \hd{Kind} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+Citations & Every reference resolves to a real work (by DOI, ISBN, arXiv identifier or archived URL) whose title, authors and year match the bibliography entry. & Proof plus evidence \\*
+Quotations & Each quotation marked for checking appears verbatim in the cited source, where the source text is available. & Proof or evidence \\
+Numbers & Every figure in a marked table or sentence recomputes from the declared data files. & Proof \\
+Code & Every marked code listing runs in the declared environment and produces the output printed in the book. & Recorded run \\
+Mathematics & Each marked theorem has a Lean formalization that checks with no sorry and no unapproved axiom. & Proof \\
+Structure & Every cross reference, figure reference and glossary term resolves. & Proof \\
+Claims ledger & Selected factual claims carry sources and a stated confidence. & Evidence \\*
+Process disclosure & The author's declaration of how AI tools were used, with the project log. & Declaration \\
+\end{longtable}
+
+Proofmark cannot prove that a book was or was not written with AI, and we know of no method that can. What it can do is record the author's declaration, signed, with a log of the project's history, and print it on the stamp page labeled as a declaration rather than a proof. Honesty about what is proved and what is declared is the point.
+
+\section{From manuscript to stamp}
+
+The site, the registry and the command line tool described in this chapter are a design, not a service on sale; Chapter~\ref{ch:website} shows the planned screens, and Appendix~\ref{ch:ug_roles} gives the author's quick start. The author creates a project, connects the manuscript and chooses the stamps. What matters is what happens next.
+
+\runin{What Proofmark finds.}Proofmark parses the manuscript and shows an inventory: the number of bibliography entries, quotations, tables, code listings, theorems, cross references and numbers in running text. Each is marked as checkable, checkable with more information (for example, a table whose data file has not been uploaded), or not checkable.
+
+\runin{Data, code and proofs.}For the Numbers stamp, upload the data files and map each table to its source, or mark numbers in the manuscript with a lightweight tag. For the Code stamp, declare the environment: a language version and a list of packages. For the Mathematics stamp, link the Lean project that formalizes the book's theorems and map each theorem in the book to a Lean declaration.
+
+\runin{Fix and rerun.}Fix the manuscript, push or upload again, and rerun. Only changed items are rechecked. This step catches errors that are easy to miss: the reference whose year is wrong, the table whose total was not updated after a revision, the code listing that ran in the first draft and not the last.
+
+\runin{Put the stamp in the book.}Place the badge and identifier on the copyright page or back cover. For \LaTeX\ authors, a small package does it.
+
+\leanref{36}
+
+The package's command prints the badge, the identifier and a QR code linking to the stamp page. For Word and Markdown, the site provides the image and text to paste. Readers scan the code and see what was checked.
+
+\runin{Keep it current.}Links rot and data are revised. Stamps for books have a recheck schedule; citations to web pages, for example, are rechecked monthly, and if a page and its archived copy both disappear the recheck fails and the stamp is suspended until the author supplies a source, and it is revoked if that takes more than 30 days. A new edition gets a new stamp; the old stamp still applies to the old edition until it expires.
+
+\subsection{The command line}
+
+Authors who prefer to work locally use the command line tool. It never uploads the manuscript unless asked; it computes fingerprints, runs the checks on the author's machine, and sends the results and fingerprints to the registry.
+
+\leanref{37}
+
+\texttt{proofmark init book} creates a configuration file in the manuscript folder.
+
+\leanref{38}
+
+\texttt{proofmark scan} lists what it finds in the manuscript. \texttt{proofmark check} runs the stamps you name and prints counterexamples; \texttt{proofmark verify} runs every selected stamp. \texttt{proofmark report} writes a summary for the author and editor. \texttt{proofmark stamp sign} signs and issues the stamp once everything required has passed.
+
+\subsection{Marking numbers in a manuscript}
+
+The Numbers stamp needs to know which numbers to check and how to compute them. In \LaTeX\ an author tags a number with the formula that produces it.
+
+\leanref{39}
+
+The tag has two arguments. The first is the computation over the declared data, say the average of the sales; the second is the number as printed, say \$41.27. The check recomputes the first and confirms it rounds to the second. If a revision to the data changes the average, the check fails and names the sentence. For tables, a single tag maps the whole table to a query.
+
+The extra work is small, and for the tagged numbers it removes a common error in quantitative books: a number that was right for an earlier version of the data.
+
+\begin{keybox}[For authors, in one paragraph]
+Sign up, create a book project, connect your manuscript, pick the stamps you want, attach your data, code and Lean files, run the checks, fix what fails, sign off, and print the badge. Your readers can then check, in one scan, what you checked, and what you did not.
+\end{keybox}
+
+\section{Five books}\label{sec:fivebooks}
+
+\subsection{Example 1: a statistics textbook}
+
+The first four examples are invented to show the method. A professor revises a business statistics textbook whose chapters are built around case studies: an orange juice pricing regression, a hotel occupancy forecast, an A/B test of website designs. Each case has a data file, code that fits a model, and tables and sentences that report the results.
+
+The professor applies the Citations, Structure, Numbers and Code stamps. The first run reports 14 failures: three references with wrong years, one cross reference to a figure that was deleted, six numbers in the orange juice chapter that no longer match after the data were cleaned, and four code listings that fail because a library function was renamed. All are fixed in an afternoon. The stamp is issued, and the badge goes on the back cover with the words ``Every marked number and code listing in this book recomputes. Scan to check.''
+
+Students scan it. More importantly, adopting instructors do, and the stamp becomes a reason to choose the book.
+
+\subsection{Example 2: a mathematics book with Lean}
+
+An author writes a book on a topic in number theory and has formalized its main theorems in Lean, some completely and some only as statements. The Mathematics stamp maps each numbered theorem in the book to a Lean declaration and reports its status.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\hskip\tabcolsep\extracolsep{\fill}}lll}
+\toprule
+\hd{Theorem} & \hd{Lean declaration} & \hd{Status} \\
+\midrule
+2.1 & \texttt{Book.ch2.main} & Proved, no sorry \\
+2.4 & \texttt{Book.ch2.bound} & Proved, no sorry \\
+3.2 & \texttt{Book.ch3.criterion} & Statement only \\
+4.1 & none & Not formalized \\
+\bottomrule
+\end{tabular*}
+\caption{A mathematics stamp status table, illustrative.}
+\end{table}
+
+The stamp covers only the rows marked Proved; it lists the others as not covered. Lean checks the declaration, not whether it says the same as the printed theorem; a person has to compare the two and sign. Readers see which results are machine checked and which rest on the author's argument. The axiom audit of Appendix~\ref{ch:trust} runs on every proved declaration. When the author completes the proof of Theorem 3.2 and verifies again, a new stamp linked to the old one is issued, and the registry page shows the date the theorem moved from statement to proof.
+
+Google DeepMind's formal papers project publishes formalizations at scale for research papers, with notes for each paper on difficulties in translation. For a book, the stamp page plays the role of those notes.
+
+\subsection{Example 3: a business book}
+
+An author writes a book about a growing industry. Its claims are mostly facts about companies: funding rounds, revenue figures, product launches. Few of them can be proved. The Citations stamp confirms every source exists and matches. The Claims ledger covers the twenty claims the author considers most important. For each, the author attaches the sources, and Proofmark records a confidence based on the number and independence of sources and whether they are primary.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.0cm}>{\raggedright}p{2.6cm}X}
+\toprule
+\hd{Claim} & \hd{Sources} & \hd{Confidence} \\
+\midrule
+Firm X passed \$120M in annual recurring revenue in March 2026 & 2 press reports, 1 company blog & High; primary source plus independent reports \\
+Firm Y raised a Series C at a \$1.2B valuation & 2 press reports & High; consistent independent reports \\
+Industry size about \$21B in 2025 & 1 market research report & Moderate; single vendor estimate, definitions vary \\
+\bottomrule
+\end{tabularx}
+\caption{An illustrative claims ledger for a business book.}
+\end{table}
+
+The third row is the important one. The ledger does not hide weak evidence; it labels it. A reader who cares about the market size figure knows to treat it as one vendor's estimate.
+
+\subsection{Example 4: an author who used AI}
+
+An author writes a practical guide with substantial help from an AI assistant and wants to be open about it. The author applies Citations and Structure, and completes the Process disclosure: which tools were used, for what (outlining, drafting, editing, fact checking), and what the author personally verified. The project log, kept automatically by the connected repository, shows the history of revisions.
+
+The Citations check finds two references that do not exist: plausible titles, real journal names, invented articles. This is a well documented failure of AI assistants, and catching it before publication is worth the whole exercise. The author replaces them with real sources. The stamp page says: ``Citations: all 87 references resolve and match. Process: author declares AI assisted drafting and editing; all citations and factual claims checked by the author.'' A reader can decide what that is worth. The page does not present the declaration as a proof.
+
+\subsection{Example 5: this book}
+
+This book carries no stamp, and no book does: none has been issued. The list below is what a stamp page for it would say, and it is a useful model of honesty, because not everything in the book would be stamped.
+
+\begin{itemize}
+\item Citations and Structure: to be stamped once every reference has been shown to resolve and every cross reference to point to a section that exists.
+\pmkeep\item Numbers: the worked arithmetic in Appendix~\ref{ch:bayes} and Chapter~\ref{ch:tam}, to be stamped once each table has been recomputed from the stated assumptions. The assumptions themselves are labeled illustrative and are not stamped.
+\item Code: the authors compiled sixteen theorems, in the Prologue, in Sections~\ref{ch:formalecon}, \ref{sec:reporting} and~\ref{sec:shipping}, and in Appendix~\ref{ch:gallery_business}, and seven more in Chapter~\ref{ch:trials}, with Lean 4.25.0. The files are not published, so readers cannot repeat the whole check from this book: the seven, and two of the sixteen, are printed in full, and the other fourteen rest on the authors' declaration, which is not a stamp. The remaining code is a set of sketches, as the front matter states, and is not stamped. If a future edition publishes the files, or links a companion repository whose rules compile, Code and Mathematics stamps could then apply, once there is somebody to issue them.
+\item Claims ledger: the descriptions of companies, funding and public repositories would be covered, with sources and dates, because they will go out of date.
+\pmkeep\item Process disclosure: the authors used Claude extensively to draft, check and revise, and reviewed every chapter.
+\end{itemize}
+
+A stamp page that says what is not checked earns more trust than one that implies everything is.
+
+\section{Publishers and pricing}
+
+Publishers can stamp at scale. A publisher's organization workspace sets house policies (every nonfiction title must pass Citations and Structure; every textbook must pass Numbers and Code), invites authors into projects, and sees a dashboard of every title's stamp status before it goes to print. A distributor or bookstore can display the badge in a book's listing and link to the registry. Libraries and universities can query the registry by API when choosing course materials.
+
+Illustrative pricing: a free tier covering Citations and Structure for one book; a paid author tier, around \$49 per book or a modest annual subscription, adding Numbers, Code, Mathematics, the claims ledger and rechecks; and publisher pricing per title with volume discounts. The market for book stamps is probably small, and Chapter~\ref{ch:tam} does not size it, but these stamps may be the most visible. Every stamped book is an advertisement for the registry, read by people who may run businesses that need stamps of their own.
+
+

@@ -1,0 +1,156 @@
+\chapter{The Website and the Technology}\label{ch:website}
+
+\begin{keybox}[In brief]
+One button, Verify, runs everything. The site has a public front door, a workspace and a registry where anyone can open a stamp. A first week with a pharmacy contract shows it in use. Underneath are open rule libraries, a checker service and named experts who grade and sign each rule.
+\end{keybox}
+
+A stamp is only as useful as the place where people check it. For Proofmark that place is the website: the front door for customers, the workspace where they create stamps, and the public registry where anyone can look one up, and anyone with the records can replay it. At the time of writing there is at most a prototype of it. This chapter describes a design, in the present tense for ease of reading, and it shows the full product; Section~\ref{ch:timeline} gives the order in which the main parts would be built; stamps for books, images and consumer products are not yet scheduled there.
+
+\section{Opening and checking a stamp}\label{sec:opening}
+
+\subsection{Design principles}
+
+Six principles shape every page.
+
+\begin{enumerate}
+\item One click to verify. Every project, stamp and connected source has a single Verify button that runs everything.
+\pmkeep\item Show the proof, not the promise. Every stamp shown anywhere on the site links to its page, and the page of every stamp that rests on a proof has a Replay button.
+\item Say what was not checked. Every stamp page has a section headed ``Not covered by this stamp''.
+\item Plain English first, Lean second. Rules appear in plain language at the top; the Lean source is one click away.
+\item Counterexamples are the product. In the workspace, failures are shown more prominently than passes, with the exact record and rule.
+\pmkeep\item Quiet confidence. The visual language is calm: Proofmark blue, white space, a single orange accent for the Verify button, and red only for genuine failures.
+\end{enumerate}
+
+\subsection{One click to verify}
+
+The single most important design decision is that verification takes one click. For a customer, setup happens once: connect the source, choose a template, and confirm the rules and signoffs. From then on the project page has one large button, Verify. It fingerprints the records, runs every rule through the kernel, updates the ledger, replays the proofs, and shows a single verdict with counterexamples first. Appendix~\ref{ch:ug_verify} lists the steps.
+
+For a reader, a tenant or a buyer, verification is also one click: scan the QR code or open the stamp link, and the verdict is on the screen. One more click, Replay, reruns the proof on Proofmark's servers (except for health records), or downloads it to rerun anywhere, when the records are public or the owner has shared them.
+
+Connected sources can also verify themselves. A manuscript repository can be set to verify on every push; a procurement system on every purchase order; an AI agent on every proposed action. In those cases the click happens automatically, and people see only the result.
+
+One click does not mean no thought. The thought goes into setup, where rules are chosen, read and signed off; after that, checking takes no human effort, which is what lets it happen nightly instead of yearly.
+
+\subsection{The registry and the stamp page}
+
+The registry is the most important page on the site, because it is where trust is earned. Its search box accepts a stamp identifier, a company name, an ISBN or a QR code scan.
+
+A stamp page has seven parts, in this order.
+
+\begin{enumerate}
+\item The verdict: a large green, amber or red mark, the claim in plain English, the issuer, the subject, the date issued and the expiry date.
+\pmkeep\item The rules, for proof and hybrid stamps: each rule in plain English, its source text with a link, its version, its assumption record, and the expert who signed it off with the grade. For a private rule, such as a contract price, the owner chooses how much of the text is public.
+\item The data: what kind of records were checked, how many, and their fingerprints.
+\item The ledger, for evidence and hybrid stamps: every check, its likelihood ratio, its source and the running total.
+\item Exceptions and limits: any known exceptions, with their reasons, and, under ``Not covered by this stamp'', a plain list of what was not checked.
+\item Replay, for proof and hybrid stamps: a button that downloads the proof bundle and a one line command to rerun the proof locally with Comparator, a public Lean replay tool (Appendix~\ref{ch:trust}), and a second button that runs the replay on Proofmark's servers and shows the result. For a stamp on private records both buttons work only for readers the owner has given access. A stamp on health records has no second button, because those records never go to Proofmark's servers.
+\pmkeep\item History: when the stamp was issued, every recheck, every suspension, every renewal and any revocation, line by line with times, like the tracking page of a parcel (Section~\ref{sec:parcel}).
+\end{enumerate}
+
+For a book stamp, the rules section becomes a table of the stamps applied, with counts: ``Citations: 87 of 87 resolve and match.'' For an AI stamp, it shows the policy name and version and the action or output checked, with private fields redacted.
+
+\subsection{The public verifier journey}
+
+The most common visitor will never sign up. A tenant scans the QR code on a deposit receipt, a supplier receives a purchase order with a stamp identifier, a reader scans the badge on a book, a shopper scans the sticker on a mango or the capsule of a wine bottle (Chapter~\ref{sec:provenance}). Their journey is one page long. The QR code opens the stamp page on their phone, the verdict is visible without scrolling, and the plain English claim tells them what it means. If they want more, everything is there. If not, they have their answer.
+
+For this reason the stamp page is designed mobile first. The verdict, the claim and the expiry fit on the first screen of a phone. Everything else is below.
+
+\subsection{Accessibility and language}
+
+Every page meets current web accessibility guidelines: sufficient contrast, keyboard navigation, screen reader labels on every verdict and button, and no information conveyed by color alone (every green, amber or red mark also has its status in words, such as Valid, Amber or Suspended). Plain English is a design requirement, not a style preference. Stamp pages for consumer facing stamps, such as deposits, are also offered in Spanish from launch, reflecting Chicago's tenants.
+
+\begin{keybox}[The website in one sentence]
+A public front door that makes the idea clear in ten seconds, a workspace where customers turn rules and data into stamps, and a registry where anyone, on any device, can open a stamp, see what was checked, and replay the proof when the records are public or shared.
+\end{keybox}
+
+\input{x_week}
+
+\section{Product and technology}\label{ch:product}
+
+\subsection{Architecture}
+
+Proofmark has five layers. The bottom two are open source; the top three are the product.
+
+\begin{figure}[h]
+\centering
+\input{fig/five-layers}
+\caption{The five layers. Lean4Lean is a second implementation of the Lean kernel (Appendix~\ref{ch:trust}).}
+\end{figure}
+
+Keeping the libraries open is a strategic choice. Open rule libraries invite lawyers and domain experts to find mistakes, which is the best defense against the central risk of the business: a Lean rule that does not mean what the law means. They also make Proofmark the reference implementation that others build on, and they help recruiting. The commercial value lies in what is hard to copy: connectors to customer data, the nightly checker, the expert signoff network, and the registry.
+
+\subsection{Repository layout}
+
+The open libraries live in one repository, with a folder for each library and others for the source texts, the tests and the signoffs.
+
+\leanref{56}
+
+Three conventions keep the repository trustworthy.
+
+\begin{enumerate}
+\item Every rule file starts with a link to its source text in the \texttt{Sources} folder, the section number and the date the text was retrieved.
+\pmkeep\item Every parameter (a deadline, a fee, a threshold) is stored with the date it took effect, following \repo{lawlib}. Old stamps remain valid for their dates when a parameter changes.
+\pmkeep\item No customer data ever enter the repository. Tests use synthetic records.
+\end{enumerate}
+
+\subsection{How a rule is written}
+
+Rules follow the five step workflow of Section~\ref{sec:fidelity}: draft with Claude, compile, attack with an adversarial prompt, test, and send for graded signoff. A second person reviews every pull request, and nothing merges without signoff attached.
+
+\subsection{Statement fidelity}
+
+A proof of the wrong statement is worse than no proof, because it carries false authority (Chapter~\ref{ch:verify}). Proofmark manages this risk with a graded signoff, adapted from the faithfulness audit in \repo{formal-mathfin} and the fidelity artifacts in \repo{EconCSLib}. Each rule also carries an assumption record in the format of FormalEcon (Section~\ref{ch:formalecon}): one row for each hypothesis, quoting the clause it comes from and marked as stated, partly stated, needed only for Lean, or added. The expert signs the table. An added condition is a finding to report to the customer, not a detail to bury.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.2cm}X>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\hd{Grade} & \hd{Meaning} & \hd{Stamp allowed?} \\
+\midrule
+A & The Lean rule matches the source exactly; no interpretation needed. & Yes \\
+B & Matches under a stated, standard interpretation, printed on the stamp. & Yes, with note \\
+C & Matches the common case; edge cases excluded and listed. & Yes, scope limited \\
+D & Requires a judgment, legal or professional, that the rule cannot capture. & No \\
+\bottomrule
+\end{tabularx}
+\caption{The signoff scale.}
+\end{table}
+
+Every stamp shows the grade of every rule it rests on. A stamp built on grade C rules says so in plain words.
+
+\subsection{What a signature commits the signer to}\label{sec:signer}
+
+The kernel cannot be embarrassed. The signer can, and that is the point of asking for a name. Under the design in this book, a signer states three things.
+
+\begin{enumerate}
+\item I have read the source, in the version and on the date given.
+\pmkeep\item The Lean rule, its plain English reading and its assumption record say what the source says, to the grade I have given.
+\pmkeep\item The exclusions I know of are listed.
+\end{enumerate}
+
+A signer does not state that the records are true, which is the ledger's business, or that the proof is correct, which is the kernel's. A signer does not say that the customer complies with the law, or that a court would read the source the same way.
+
+What happens when the signer is wrong? Take an invented case. A property lawyer signs a deposit rule at grade A. Nine months later a tenants' group reports that the rule counts the days from the end of the lease, while the ordinance counts them from the day the tenant leaves. The report is checked and it is right, and the error is serious, since it can move any deadline. The rule gets a new version. Every stamp that rests on the old version is revoked, with the reason on its page, and its owner is invited to verify again. The lawyer's name stays on the old version, next to the correction, where anyone can read both. The module's reliability report counts one more error (Appendix~\ref{ch:errors}).
+
+That is uncomfortable, and it should be. It is also survivable: every careful reader misses something, and a public correction costs less than a silent one found by somebody else. The person who writes a rule can never be its only signer, so no error of this kind belongs to one person alone.
+
+Who pays for the damage is a separate question, and this book does not settle it. Who engages the signer, who insures the signoff and what the signer's own professional rules allow are terms to agree with counsel before the first rule is signed.
+
+\subsection{Validation}
+
+Following Lexifina's tax project, every module is to be validated against independent sources before its stamps are offered beyond pilot customers.
+
+\begin{itemize}
+\item Property: run the deposit rule over published Chicago deposit cases and check that the rule agrees with the court's outcome.
+\pmkeep\item Healthcare: run the licensing rules over past survey deficiency reports and check that each deficiency under a rule in the library would have been flagged.
+\item Business: run the invoice rules over invoices already audited by hand and compare findings.
+\pmkeep\item Education: run the grading rules over past course records and compare with registrar decisions.
+\end{itemize}
+
+Disagreements are the most valuable output of validation. Each one is either a bug in the rule, a gap in the source, or a mistake in the original decision.
+
+\subsection{Security and privacy}
+
+Customer data never leave the customer's control unless the customer chooses. The checker can run inside the customer's cloud account, sending only the stamp and fingerprints of the records to the registry. For healthcare customers, and for employers checking their own health plan's claims, Proofmark will sign business associate agreements and run only in the customer's environment. Stamp pages contain no personal data from the customer's records. A kernel proof about particular records contains those records, so for private data the proof bundle stays with the customer and can be replayed only by someone the customer gives it to. Counterexample reports go only to the customer.
+

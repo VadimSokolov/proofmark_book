@@ -1,0 +1,14 @@
+% stamp-loop: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[st/.style={pm/node,minimum width=2.7cm,minimum height=1.02cm},sub/.style={font=\pmfc,text=pmgrey}]
+\node[st] (r) at (6.75,1.95) {Read\\[-1pt]{\pmfc\color{pmgrey}the rule}};
+\node[st] (f) at (11.5,0.55) {Formalize\\[-1pt]{\pmfc\color{pmgrey}in Lean}};
+\node[st] (c) at (9.5,-1.75) {Check\\[-1pt]{\pmfc\color{pmgrey}every record}};
+\node[pm/key,minimum width=2.7cm,minimum height=1.02cm] (s) at (4.0,-1.75) {Stamp\\[-1pt]{\pmfc\fontseries{m}\selectfont or fix}};
+\node[st] (m) at (2.0,0.55) {Monitor\\[-1pt]{\pmfc\color{pmgrey}every night}};
+\draw[pm/flow] (r) to[bend left=16] (f);
+\draw[pm/flow] (f) to[bend left=16] (c);
+\draw[pm/flow] (c) to[bend left=10] (s);
+\draw[pm/flow] (s) to[bend left=16] (m);
+\draw[pm/flow] (m) to[bend left=16] (r);
+\node[pm/head,text=dsblue,font=\fontsize{12}{14.5}\selectfont\fontseries{sb}\selectfont] at (6.75,0.05) {The stamp\\loop};
+\end{tikzpicture}

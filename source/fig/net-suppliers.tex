@@ -1,0 +1,15 @@
+% net-suppliers: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[t/.style={pm/dot,minimum size=0.95cm}]
+\node[pm/key,minimum width=2.6cm,minimum height=0.95cm] (d) at (6.9,0) {Distributor};
+\foreach \i/\x in {1/0.6,2/2.7,3/4.8,4/6.9,5/9.0,6/11.1,7/13.2} {\ifnum\i>1 \ifnum\i<6 \node[t,draw=dsorange,fill=pmwarm,line width=1.6pt] (t\i) at (\x,1.8) {T1.\i};\else\node[t] (t\i) at (\x,1.8) {T1.\i};\fi\else\node[t] (t\i) at (\x,1.8) {T1.\i};\fi}
+\node[pm/node,minimum width=2.4cm] (p1) at (1.65,3.75) {Processor A};
+\node[pm/leak,minimum width=2.9cm] (p2) at (6.9,3.75) {Processor B\\ certificate lapsed};
+\node[pm/node,minimum width=2.4cm] (p3) at (12.15,3.75) {Processor C};
+\draw[pm/link] (t1) -- ([yshift=-4pt]d.west); \draw[pm/link] (t7) -- ([yshift=-4pt]d.east); \draw[pm/link] (t6) -- (d);
+\foreach \i in {2,...,5} \draw[pm/leakflow] (t\i) -- (d);
+\draw[pm/link] (p1) -- (t1); \draw[pm/link] (p1) -- (t2);
+\draw[pm/leakflow] (p2) -- (t2); \draw[pm/leakflow] (p2) -- (t3); \draw[pm/leakflow] (p2) -- (t4); \draw[pm/leakflow] (p2) -- (t5);
+\draw[pm/link] (p3) -- (t6); \draw[pm/link] (p3) -- (t7); \draw[pm/link] (p3) -- (t5);
+\node[pm/head,text=pmorange] at (6.9,-0.85) {4 of 7 first tier suppliers exposed, 212 product lines};
+\pmillusnote{south east}{13.75,-1.0}
+\end{tikzpicture}

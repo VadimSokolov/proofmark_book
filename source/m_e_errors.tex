@@ -1,0 +1,80 @@
+\section{Models for remaining errors}\label{app:errors}
+
+This section gives the statistical models behind Appendix~\ref{ch:errors}: the Jelinski Moranda model, its Bayesian form, the geometric stage model, capture and recapture, the Good Turing estimate, and the Dalal Mallows stopping rule.
+
+\subsection{The Jelinski Moranda model}
+
+A rule library starts with $N$ statement fidelity errors. During review, errors are found one at a time and fixed immediately. When $i-1$ have been found, the time $T_i$ until the next is exponential with rate $\phi(N-i+1)$. The $T_i$ are independent. Given observed times $t_1,\dots,t_n$, the likelihood is
+\[
+L(N,\phi)=\prod_{i=1}^{n}\phi(N-i+1)\exp\!\big(-\phi(N-i+1)t_i\big).
+\]
+Setting the derivatives of $\log L$ to zero gives
+\[
+\hat\phi=\frac{n}{\sum_{i=1}^{n}(\hat N-i+1)t_i},\qquad
+\sum_{i=1}^{n}\frac{1}{\hat N-i+1}=\frac{n\sum_i t_i}{\sum_i(\hat N-i+1)t_i}.
+\]
+The second equation is solved numerically for $\hat N$. The maximum likelihood estimate can be infinite when the discovery times do not lengthen, which is itself informative: the data show no evidence that the pool is shrinking.
+
+\subsection{A Bayesian version}
+
+Put a Poisson prior on the initial number of errors, $N\sim\mathrm{Poisson}(\mu)$. An equivalent description, due to Langberg and Singpurwalla, is that each of a Poisson number of errors has an independent exponential discovery time with rate $\phi$. The number of errors found by time $t$ is then Poisson with mean $\mu(1-e^{-\phi t})$, and the number still undiscovered at time $t$ is independent of the number found:
+\[
+N-n(t)\mid\text{data}\sim\mathrm{Poisson}\big(\mu e^{-\phi t}\big).
+\]
+This striking result says that, given $\phi$ and $\mu$, the count of remaining errors does not depend on how many have been found, only on how long review has run. With a gamma prior on $\mu$ and a prior on $\phi$, the posterior for the remaining count is a mixture of Poissons computed by simple numerical integration.
+
+\subsection{The geometric stage model}
+
+Review in Proofmark proceeds in stages rather than continuous time: adversarial prompting, expert review, validation, public review. Suppose stage $s$ detects each remaining error independently with probability $q_s$. Starting from $N$ errors, the counts found satisfy
+\[
+X_1\sim\mathrm{Bin}(N,q_1),\quad X_2\mid X_1\sim\mathrm{Bin}(N-X_1,q_2),\ \dots
+\]
+With a common $q$, $\E[X_s]=Nq(1-q)^{s-1}$, a geometric decline. For the illustrative counts $9,4,2,1$ of Appendix~\ref{ch:errors}, the pooled ratio of successive counts, $(4+2+1)/(9+4+2)$, estimates $1-q\approx 0.47$, so $q\approx 0.53$, and $\hat N=9/0.53\approx 17$. With $16$ found, the estimated remaining count is about $1$. With $N\sim\mathrm{Poisson}(\mu)$ and stage probabilities $q_s$, the remaining count after $S$ stages is again Poisson, with mean $\mu\prod_{s=1}^{S}(1-q_s)$, because removing each error independently with a fixed probability leaves a Poisson count.
+
+\subsection{Capture and recapture}
+
+Two reviewers examine the same module independently. Reviewer 1 finds $n_1$ errors, reviewer 2 finds $n_2$, and $m$ are found by both. If every error has the same chance of being found by each reviewer and the reviewers act independently, then $m/n_2$ estimates $n_1/N$, giving the Lincoln Petersen estimator
+\[
+\hat N_{\mathrm{LP}}=\frac{n_1 n_2}{m}.
+\]
+It is biased, and it is undefined when $m=0$. Chapman's modification
+\[
+\hat N_{\mathrm{C}}=\frac{(n_1+1)(n_2+1)}{m+1}-1
+\]
+is nearly unbiased, with approximate variance
+\[
+\widehat{\mathrm{Var}}(\hat N_{\mathrm{C}})=\frac{(n_1+1)(n_2+1)(n_1-m)(n_2-m)}{(m+1)^2(m+2)}.
+\]
+For $n_1=10$, $n_2=8$, $m=6$: $\hat N_{\mathrm{C}}=99/7-1\approx 13.1$, with standard error about $1.4$. The distinct errors found number $12$, so about one remains.
+
+Heterogeneity in findability, where some errors are much harder to see than others, biases these estimates downward: hard errors are missed by both reviewers and so are invisible to the estimator. Using reviewers with different methods (a lawyer, a practitioner, an AI adversary) reduces the correlation and the bias. With three or more reviewers, log linear models can estimate and correct for dependence between them.
+
+\subsection{Good Turing}
+
+Let a sample of $n$ items contain types, and let $n_r$ be the number of types seen exactly $r$ times. Good, building on Turing's wartime work, showed that the total probability of all types seen exactly $r$ times is estimated by
+\[
+\hat\theta_r=\frac{(r+1)\,n_{r+1}}{n},
+\]
+and in particular the probability that the next item is of a type never seen before is
+\[
+\hat\theta_0=\frac{n_1}{n}.
+\]
+A short justification: under a Poisson model for each type's count with rate $\lambda_k$, the expected number of types seen once is $\sum_k\lambda_k e^{-\lambda_k}$, while the expected total rate of unseen types is $\sum_k\lambda_k e^{-\lambda_k}$ as well, since a type is unseen with probability $e^{-\lambda_k}$ and contributes rate $\lambda_k$. The two match, so singletons estimate the unseen mass.
+
+For validation, the items are validation cases and the types are kinds of edge case that cause failures. If $200$ cases have been run and three kinds of failure were each seen once, the probability that the next case reveals a new kind is about $3/200$.
+
+\subsection{When to stop reviewing}
+
+Dalal and Mallows posed the release problem for software: test for time $t$, at a cost per unit time, and then release, paying a cost for each error still present. With remaining errors $R(t)$ and costs $c$ per unit of review and $k$ per remaining error, the expected total cost is
+\[
+C(t)=c\,t+k\,\E[R(t)].
+\]
+In the Poisson model, $\E[R(t)]=\mu e^{-\phi t}$, so
+\[
+C'(t)=c-k\mu\phi e^{-\phi t}=0\quad\Longrightarrow\quad t^{*}=\frac{1}{\phi}\log\frac{k\mu\phi}{c},
+\]
+provided $k\mu\phi>c$ (otherwise do not review at all), and the optimal rule is to stop when the current rate of error discovery, $\mu\phi e^{-\phi t}$, falls to $c/k$, the cost of review per unit time divided by the cost of an error. Dalal and Mallows derived the Bayesian version, in which the stopping decision uses the posterior expected discovery rate given the data so far.
+
+For a rule library the costs are concrete. Review costs expert time. An error costs the expected harm of wrong stamps until it is found, which grows with the number of stamps that depend on the rule. High volume rules, such as a deposit rule used by thousands of landlords, justify much more review than rarely used ones.
+
+\runin{Reporting.}Every module's reliability report gives the errors found by each stage, the posterior mean and a 90 percent interval for the remaining count under the stage model, the Chapman estimate when two independent reviews exist, the Good Turing probability of a new failure type from validation, and the date of the last error found.

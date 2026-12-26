@@ -1,0 +1,187 @@
+\chapter{Lean: A Short Course}\label{app:lean}
+
+Enough Lean to read this book, what a reader of a stamp has to trust, twenty shapes that most business rules take, and, for those who want it, the logic underneath.
+
+\section{Lean in an afternoon}\label{ch:lean}
+
+This section teaches enough Lean to read every listing in the book. It assumes no programming experience. If you have Lean installed you can type the examples as you go; if not, the free online editor at \url{https://live.lean-lang.org} runs Lean in a browser. Readers who already know Lean can skip to Appendix~\ref{ch:trust}.
+
+\subsection{Installing Lean}
+
+Lean is installed through a small program called \texttt{elan}, which manages Lean versions. On a Mac or Linux machine the installation is one command from the Lean website; on Windows there is an installer. The usual editor is Visual Studio Code with the Lean 4 extension, which shows the state of a proof in a side panel as you type. A Lean project is created with Lean's build tool, \texttt{lake}:
+
+\pmcodespace{3}
+\begin{lstlisting}[language={}]
+lake new proofmark
+cd proofmark
+lake build
+\end{lstlisting}
+
+To use Mathlib, the community mathematics library, create the project with \texttt{lake new proofmark math} instead. The command \texttt{lake exe cache get} then downloads precompiled files so that you do not have to build Mathlib yourself, which would take~hours.
+
+Ask Claude to walk you through each step, pasting any error message back into the conversation. It is the fastest way to learn. Claude explains what the error means, suggests a fix, and Lean tells you immediately whether the fix worked.
+
+\pmcodespace[95pt]{4}
+\subsection{Values and types}
+
+Every value in Lean has a type. The command \texttt{\#eval} evaluates an expression and \texttt{\#check} shows its type.
+\nopagebreak
+\begin{lstlisting}
+#eval 2 + 3
+#check 2 + 3
+#eval "deposit" ++ " returned"
+#check true
+\end{lstlisting}
+
+The first line prints \texttt{5}. The second prints \texttt{2 + 3 : Nat} (or \texttt{2 + 3 : $\mathbb{N}$} once Mathlib is imported), meaning the expression has type \texttt{Nat}, the natural numbers $0,1,2,\dots$, which this book writes $\mathbb{N}$. The symbols $\mathbb{N}$ and $\mathbb{Q}$ come from Mathlib: to type the listings, put \texttt{import Mathlib} on the first line, or write \texttt{Nat} and \texttt{Rat} instead. Strings have type \texttt{String} and truth values have type \texttt{Bool}. Rational numbers, which we use for money and prices to avoid rounding errors, have type $\mathbb{Q}$.
+
+Types matter because they rule out nonsense before anything runs. Lean will refuse to add a string to a number, or to compare a date with a price. In a rule library that gives money, dates and day counts their own types, a large class of mistakes, such as passing a deposit amount where a number of days was expected, is caught by the type checker before any proof is attempted. The short examples in this section use plain numbers for all three, so there Lean would not catch it.
+
+\pmcodespace[80pt]{5}
+\subsection{Definitions}
+
+A definition gives a name to a value or a function.
+\nopagebreak
+\begin{lstlisting}
+def returnDays : (*$\mathbb{N}$*) := 45
+
+def deadline (moveOut : (*$\mathbb{N}$*)) : (*$\mathbb{N}$*) := moveOut + returnDays
+
+#eval deadline 100
+\end{lstlisting}
+
+Here \texttt{deadline} is a function taking a day number and returning a day number; \texttt{\#eval deadline 100} prints 145. The notation \texttt{(moveOut : $\mathbb{N}$)} declares an argument and its type. A definition with several arguments lists them one after another.
+
+\pmcodespace{5}
+\begin{lstlisting}
+def onTime (moveOut returned : (*$\mathbb{N}$*)) : Bool :=
+  returned (*$\le$*) deadline moveOut
+
+#eval onTime 100 140
+#eval onTime 100 150
+\end{lstlisting}
+
+The first evaluation prints \texttt{true}, the second \texttt{false}.
+
+\pmcodespace[80pt]{10}
+\subsection{Structures}
+
+Real records have several fields. A \texttt{structure} groups them.
+\nopagebreak
+\begin{lstlisting}
+structure Tenancy where
+  tenant   : String
+  deposit  : (*$\mathbb{N}$*)
+  moveOut  : (*$\mathbb{N}$*)
+  returned : (*$\mathbb{N}$*)
+
+def t1 : Tenancy := { tenant := "Unit 3B", deposit := 1800,
+                      moveOut := 100, returned := 150 }
+
+#eval onTime t1.moveOut t1.returned
+\end{lstlisting}
+
+Fields are read with a dot: \texttt{t1.moveOut}. Structures are how every record in Proofmark (an invoice line, a worker, a deed, a submission) is represented.
+
+\pmcodespace[95pt]{6}
+\subsection{Lists}
+
+Most checks run over many records. Lean's \texttt{List} type holds them, and a handful of functions do most of the work.
+\nopagebreak
+\begin{lstlisting}
+-- t2 and t3 are two more records like t1
+def tenancies : List Tenancy := [t1, t2, t3]
+
+#eval tenancies.length
+#eval tenancies.filter (fun t => (*$\neg$*) onTime t.moveOut t.returned)
+#eval (tenancies.map (fun t => t.deposit)).sum
+\end{lstlisting}
+
+The notation \texttt{fun t => \dots} defines an unnamed function. The second \texttt{\#eval} returns the late tenancies, which are the counterexamples a stamp reports. The third \texttt{\#eval} totals the deposits.
+
+\pmcodespace[95pt]{3}
+\subsection{Propositions}
+
+So far we have computed. Lean's distinctive feature is that it can also state and prove facts. A statement is called a proposition and has type \texttt{Prop}.
+\nopagebreak
+\begin{lstlisting}
+def OnTime (t : Tenancy) : Prop := t.returned (*$\le$*) t.moveOut + 45
+
+def AllOnTime (ts : List Tenancy) : Prop := (*$\forall$*) t (*$\in$*) ts, OnTime t
+\end{lstlisting}
+
+The symbol $\forall$ reads ``for all'' and $\in$ reads ``in''. \texttt{AllOnTime ts} is the proposition that every tenancy in the list was returned on time. A proposition is not true or false in the way a \texttt{Bool} is; it is a claim that may or may not have a proof.
+
+The other logical symbols are $\exists$ (there exists), $\wedge$ (and), $\vee$ (or), $\neg$ (not) and $\to$ (implies). With these, every rule in this book can be written.
+
+\subsection{Proofs}
+
+A proof of a proposition is a value whose type is that proposition. This idea, that propositions are types and proofs are values, is called the Curry Howard correspondence, and Appendix~\ref{app:types} explains it. In practice you write proofs with tactics, commands that transform the goal step by step.
+
+\pmcodespace{6}
+\begin{lstlisting}
+theorem two_plus_two : 2 + 2 = 4 := by
+  decide
+
+theorem deadline_after (m : (*$\mathbb{N}$*)) : m (*$\le$*) deadline m := by
+  unfold deadline
+  omega
+\end{lstlisting}
+
+The tactic \texttt{decide} works for statements a computer can simply evaluate. The tactic \texttt{omega} proves facts of linear arithmetic over integers and natural numbers, which covers most deadline and threshold reasoning. The tactic \texttt{unfold} replaces a name with its definition. Other common tactics are \texttt{simp}, which simplifies using known facts, \texttt{intro}, which introduces a hypothesis, \texttt{exact}, which supplies a term that fits the goal, and \texttt{cases}, which splits a proof into cases.
+
+In VS Code, placing the cursor after each tactic shows the remaining goal. A proof is finished when there are no goals left.
+
+\subsection{Deciding a rule over data}
+
+For a stamp, we usually want Lean to check a rule over a specific list of records. If the rule is decidable, meaning Lean can compute whether it holds, the \texttt{decide} tactic produces a proof automatically.
+
+\pmcodespace{6}
+\begin{lstlisting}
+instance (t : Tenancy) : Decidable (OnTime t) := by
+  unfold OnTime; infer_instance
+
+-- t1' and t2' are two records returned on time
+example : AllOnTime [t1', t2'] := by
+  unfold AllOnTime; decide
+\end{lstlisting}
+
+If any tenancy is late, \texttt{decide} fails, and a short helper function can return the failing record instead. For large datasets, Proofmark would use a verified checking function: one proves once that the function returns \texttt{true} only when the rule holds, and then evaluating the function on the records inside the kernel gives a proof for all of them. 
+
+\pmcodespace[95pt]{2}
+\subsection{sorry}
+
+When a proof is unfinished, Lean accepts the placeholder \texttt{sorry} and prints a warning.
+\nopagebreak
+\begin{lstlisting}
+theorem hard_fact : AllOnTime tenancies := by
+  sorry
+\end{lstlisting}
+
+A file containing \texttt{sorry} compiles, but the theorem is not proved. Here it is even false, since \texttt{t1} was returned on day 150 and the deadline was day 145. Every Proofmark stamp is checked to confirm that no \texttt{sorry}, and no unapproved axiom, appears anywhere in the chain of definitions it depends on. Appendix~\ref{ch:trust} explains how.
+
+\subsection{Namespaces and files}
+
+\pmcodespace[33pt]{8}
+Large projects are organized into files and namespaces. A file \texttt{Proofmark/\allowbreak Property/\allowbreak Deposit.\allowbreak lean} might begin:
+\nopagebreak
+\begin{lstlisting}
+import Mathlib.Data.Rat.Defs
+import Proofmark.Core.Date
+
+namespace Proofmark.Property
+
+def returnDays : (*$\mathbb{N}$*) := 45
+
+end Proofmark.Property
+\end{lstlisting}
+
+Other files then refer to \texttt{Proofmark.Property.returnDays}, or open the namespace to use the short name. This is how a library of thousands of rules stays organized.
+
+\subsection{Reading Lean in this book}
+
+Most listings in this book use mainly the features in this section: definitions, structures, lists, propositions, the logical symbols and a few tactics. Some also use inductive types (a fixed list of alternatives), \texttt{match} (a case for each alternative) and \texttt{Option} (a value that may be missing). When you see a listing, read it in three passes. First read the structure definitions to see what a record contains. Then read the definition of the rule, translating each symbol into English. Finally read the theorem, if there is one, to see what is being claimed. You do not need to understand every tactic to understand what a stamp certifies; you need to understand the proposition.
+
+\begin{keybox}[An exercise]
+Write a Lean definition of the rule: an invoice is acceptable if every line's price is at most the contract price and the total equals the sum of the lines. Then ask Claude to find an invoice that satisfies your definition but that a purchasing manager would reject. If it finds one, your definition does not yet mean what you meant. This is the most important skill in the book.
+\end{keybox}

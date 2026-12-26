@@ -1,0 +1,73 @@
+\section{Goods in motion: shipping and tracking}\label{sec:shipping}
+
+The certificates described so far in this chapter follow one object or one transaction. Shipping is where objects meet the documents that move them, and where much of the money and most of the disputes sit: who owns the cargo, where it is, whether it was kept as promised, and what the late fees should be. Three documents (the bill of lading, the late fee invoice and the origin certificate) and one data stream (the tracking events) carry most of the weight.
+
+\subsection{The bill of lading}\label{ex:sh:bl}
+
+A bill of lading is three things at once: the carrier's receipt for the goods, evidence of the contract of carriage, and a document of title. If the bill is negotiable, whoever lawfully holds the original can claim the cargo, which is why banks lend against it and why it has been carried by courier for centuries. Electronic bills of lading are now in real use. In the FIT Alliance's 2026 survey, more than half of respondents reported using them, mostly alongside paper, and the most cited concern was that platforms do not work well together. Legal recognition is spreading through laws based on a United Nations text, the UNCITRAL Model Law on Electronic Transferable Records.
+
+The property that matters most is uniqueness: at any moment exactly one party controls the record. The classic trade fraud is the same cargo pledged to two banks. 
+
+\leanref{53}
+
+An endorsement is a signature that, with delivery of the bill, passes it to a new holder. The authors proved two theorems about chains of endorsements and compiled them with Lean 4.25.0; the code is not printed. The first says only that such a chain never gives two answers to who holds the bill. The second is the double pledge. Once the shipper has endorsed the bill to Bank A, a second endorsement by the shipper to Bank B is not a transfer of anything, and a chain that contains it reports no valid holder, so it gets no stamp. This works only if every endorsement is entered in one register. Two separate chains, one ending at Bank A and one at Bank B, would each pass alone. A stamp on the bill therefore names the register, states that the chain of endorsements recorded there is unbroken, and names the one current holder. A lender checks the stamp before it advances money.
+
+\subsection{Tracking events}
+
+A container generates a stream of events: empty released, gated in at the origin terminal, loaded on a named vessel, discharged, gated out at destination, empty returned. Industry bodies such as the Digital Container Shipping Association publish standard names and fields for these events, which makes rules over them practical. Some rules a certificate can prove:
+
+\begin{itemize}[itemsep=2pt]
+\item Events occur in a possible order: a container cannot be discharged before it is loaded, or gated out of a terminal it never entered.
+\pmkeep\item Travel is physically possible: the time between two events is at least the shortest sailing or trucking time between their locations. A container that appears on consecutive days in two ports a week's sailing apart has a cloned identity or a data error.
+\item The seal number recorded at loading is the seal number recorded at discharge.
+\item Refrigerated containers report temperature at the stated interval, inside the stated band, as in the fruit example.
+\pmkeep\item The vessel and voyage on the bill match the vessel and voyage on the load event.
+\end{itemize}
+
+\subsection{Demurrage and detention}\label{ex:sh:dd}
+
+Late fees on containers are a common source of dispute in ocean freight. Demurrage is charged when a container stays in the terminal past its free time; detention when the importer keeps the carrier's container too long outside it. In the United States, a Federal Maritime Commission rule that took effect in 2024 requires carriers and terminals to invoice these charges within 30 days of when they last accrued, and to state the free time on the invoice; billed parties have at least 30 days to dispute. One section of the rule, on who may properly be billed, was set aside by a federal court in 2025 and removed; the timing and content requirements remain.
+
+\pmcodespace{10}
+\begin{lstlisting}
+def chargeableDays (outDay backDay freeDays : (*$\mathbb{N}$*)) : (*$\mathbb{N}$*) :=
+  (backDay - outDay) - freeDays
+
+def detention (outDay backDay freeDays : (*$\mathbb{N}$*)) (perDay : (*$\mathbb{Q}$*)) : (*$\mathbb{Q}$*) :=
+  (chargeableDays outDay backDay freeDays : (*$\mathbb{Q}$*)) * perDay
+
+def invoiceTimely (lastAccrued issued : (*$\mathbb{N}$*)) : Prop :=
+  issued (*$\le$*) lastAccrued + 30
+\end{lstlisting}
+\snippetfrom{54}
+
+Days are counted as whole numbers: \texttt{outDay} is the day the container left the terminal and \texttt{backDay} the day it came back. Subtraction of whole numbers in Lean stops at zero, so a container returned within its free time owes nothing. The authors compiled a proof of this too; it is not printed. A checker runs every invoice against the gate events and the contract's free time. Findings to expect: a charge for days when the terminal was closed and the container could not be collected; free time counted from discharge when the contract counts it from the day the container is ready for pickup; an invoice issued 47 days after the charges stopped. The stamp reads: ``All 312 detention invoices for 2027 recomputed from gate events and contract free time; 19 disputed, total \$41,300; 4 issued outside the 30 day window.''
+
+\subsection{Food on the move}
+
+The FDA's food traceability rule requires firms that handle foods on its traceability list to keep records of key data elements at critical tracking events (among them harvesting, initial packing, shipping, receiving and transformation) and to give them to the agency within 24 hours when asked. Enforcement has been deferred to 20 July 2028. A certificate built in the form used in this chapter can serve the rule's purpose, provided it also carries the data elements and lot codes the rule requires: each event signed, linked and checked, and the whole history quick to produce. A firm that stamps its lots before the deadline turns a compliance cost into something it can show customers.
+
+\subsection{Customs and origin}\label{ex:sh:rvc}
+
+Tariffs make origin a question of money. Trade agreements decide whether a good qualifies for a lower rate by rules such as regional value content: the share of the good's value that comes from inside the trade area. Fruit grown in a member country usually qualifies without that calculation.
+
+\leanref{55}
+
+The threshold and the method differ by agreement and by product. One common method takes the good's value less the value of materials from outside the area, as a share of the good's value; the threshold is a parameter to be filled from the agreement itself. The proof runs over the bill of materials and the suppliers' own origin certificates. When a supplier's certificate is withdrawn, every finished good that depended on it is identified at once.
+
+\subsection{Parcels and the last mile}
+
+The same pattern reaches the parcel at the door. A delivery guarantee (``by 10:30 the next business day, or your money back'') is a rule over two events and a calendar. A shipper with thousands of parcels a day can check every one against the carrier's own scans and claim the refunds it is owed under the carrier's terms. Proof of delivery, signature requirements for valuable goods, and the condition of returns are further rules over the same events.
+
+\pmroom{158pt}
+\subsection{What a shipment stamp says}
+
+\begin{keybox}[Shipment stamp]
+Container XXXU 0000000. Bill of lading endorsed twice in the stated register; last holder First Harbor Bank; chain unbroken; bill surrendered to the carrier before release. Loaded at Paita 4 March on the stated vessel and voyage; discharged at Philadelphia 21 March; seal unchanged. Temperature within 10 to 13 degrees at every 15 minute reading. Gated out 23 March, inside free time: demurrage due \$0. Cargo: fresh mangoes recorded as grown in Peru, so no regional value test is needed. Not covered: detention, and whether the seal record, the temperature readings and the scans are true. Replay the proof.
+\end{keybox}
+
+Every party reads the same stamp. The bank sees one holder. The importer sees that no demurrage is owed. The insurer sees the cold chain. Customs sees the recorded origin. None of them has to trust the others' arithmetic.
+
+\begin{keybox}[The limit]
+A stamp proves things about the records. A seal can be cut and replaced with one bearing the same number, a sensor can sit outside the cargo it claims to measure, and a carrier's scan can be entered without anyone touching the box. These are evidence questions, weighed in the Bayes ledger with independent sources: a second logger, port authority data, vessel position reports and random inspection. The container number, the bank and the figures in the stamps of this section are invented.
+\end{keybox}

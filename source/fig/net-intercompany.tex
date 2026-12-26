@@ -1,0 +1,14 @@
+% net-intercompany: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[n/.style={minimum width=2.5cm,minimum height=1.0cm},ba/.style={{Stealth[length=4.6pt,width=4.2pt]}-{Stealth[length=4.6pt,width=4.2pt]}}]
+\node[pm/key,minimum width=2.6cm,minimum height=1.05cm] (pa) at (6.9,2.05) {Parent\\ United States};
+\node[pm/node,n] (uk) at (1.3,0) {Subsidiary\\ United Kingdom};
+\node[pm/leak,line width=0.75pt,n] (de) at (5.05,0) {Subsidiary\\ Germany};
+\node[pm/leak,line width=0.75pt,n] (mx) at (8.8,0) {Subsidiary\\ Mexico};
+\node[pm/node,n] (in) at (12.5,0) {Subsidiary\\ India};
+\foreach \s in {uk,de,mx,in} \draw[pm/link] (pa) -- (\s);
+\draw[pm/flow,ba] ([xshift=6pt]uk.south) to[bend right=30] node[pm/label,below=2pt,text=dsblue]{loan 12.0 = 12.0} ([xshift=-10pt]de.south);
+\draw[pm/flow,ba,draw=dsorange,dash pattern=on 4pt off 2.6pt] ([xshift=10pt]de.south) to[bend right=30] node[pm/label,below=2pt,text=pmorange]{sale 4.2 vs purchase 3.9} ([xshift=-10pt]mx.south);
+\draw[pm/flow,ba] ([xshift=10pt]mx.south) to[bend right=30] node[pm/label,below=2pt,text=dsblue]{service fee 1.1 = 1.1} ([xshift=-6pt]in.south);
+\node[pm/head,text=pmorange] at (6.9,-1.85) {\$0.3M unmatched: shipment in transit at quarter end};
+\pmillusnote{south east}{13.75,-2.0}
+\end{tikzpicture}

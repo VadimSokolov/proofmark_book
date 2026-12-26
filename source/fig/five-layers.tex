@@ -1,0 +1,12 @@
+% five-layers: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}[layer/.style={pm/node,text width=11.0cm,minimum height=0.95cm,anchor=west},open/.style={pm/plain,draw=dsblue!55,text width=11.0cm,minimum height=0.95cm,anchor=west}]
+\node[layer] at (0,4.32) {Registry and stamp pages: public lookup, replay button, API for insurers and regulators};
+\node[layer] at (0,3.24) {Checker service: nightly rechecks, counterexample reports, ledger updates, Comparator replay};
+\node[layer] at (0,2.16) {Data connectors: procurement, HR, rent roll,\\ recorder, recall feeds, learning systems};
+\node[open] at (0,1.08) {Rule libraries: Core, Ledger, AI, Books,\\ Business, Property, Health, Education};
+\node[open] at (0,0) {Lean 4, Mathlib, lean-us-law, Comparator, Lean4Lean};
+\draw[pmink,line width=1.6pt] (11.6,1.69) -- (11.6,4.79);
+\draw[dsblue!55,line width=1.6pt] (11.6,-0.47) -- (11.6,1.55);
+\node[pm/head,anchor=west] at (11.75,3.24) {Product};
+\node[pm/head,text=dsblue,anchor=west] at (11.75,0.54) {Open};
+\end{tikzpicture}

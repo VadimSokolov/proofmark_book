@@ -1,0 +1,198 @@
+\chapter{Lean Repositories and Sources to Encode}\label{app:repos}
+
+This appendix lists the Lean code, papers and tools that Proofmark would build on, and the legal sources it would encode first.
+
+\section{Eight repositories that matter most}
+
+Of all the code listed in this appendix, eight pieces carry most of the weight for Proofmark's first year.
+
+\runin{1. lean-us-law.}This is the single most valuable find. It already contains the Illinois hospital licensing code, which is the closest neighbor to Company A's customers. Proofmark should read its file layout before designing its own, reuse its encodings where they are faithful, and send corrections upstream where they are not. Contributing fixes builds credibility with the Lean law community, which will matter when Proofmark recruits.
+
+\runin{2. lawlib.}The value of \repo{lawlib}, whether or not the repository becomes public again, is its method, as we first read it: every parameter is an exact fraction with the date it took effect. That is how Proofmark should store deadlines, fees and thresholds, because a changed value needs a new version of the rule, and old stamps must remain valid for the dates they covered.
+
+\runin{3. The Lexifina tax model.}The tax project shows how to earn trust in a formalization: validate it against three independent calculators before claiming anything. Proofmark should do the same with every module. The property module can be validated against court decisions on deposit disputes; the healthcare module against past survey findings.
+
+\runin{4. formal-mathfin.}Its faithfulness audit makes the logical status of every claim checkable: each result is recorded as proved in full, as restating a theorem from another library, or as proving less than its name says. Proofmark's signoff scale, grades A to D in Chapter~\ref{ch:website}, is adapted from it.
+
+\runin{5. EconCSLib.}Nikhil Garg's library publishes, for each paper, artifacts that let a human check that statements were translated correctly. Statement fidelity is the central risk in Proofmark's business, and this is the best published template for managing it.
+
+\runin{6. cedar-spec.}Amazon models its Cedar policy language in Lean, proves properties of the model, and tests the production code against it. When a buyer asks whether a large company uses Lean for real authorization rules, this is the answer.
+
+\runin{7. Comparator and Lean4Lean.}These let a regulator who has the records recheck a stamp's proof without trusting Proofmark. The signoff and the data still need their own check. Both tools should be part of the public registry from day one.
+
+\runin{8. lean-zip.}This is evidence for the operating model. A single expert with Claude Code built a verified library in about two months. Proofmark's rule libraries should be simpler to prove, though each rule also needs a signoff.
+
+\section{Repositories by field}
+
+\subsection{How to read the tables}
+
+The tables are for looking things up. Many entries began as posts on X, followed through to the code. Most tables say what the code does, what license it carries and how Proofmark would use it.
+
+The license column matters. Code under MIT, Apache or public domain (CC0) licenses can be used inside a commercial product, with the license notices kept where MIT or Apache requires them. Code under the AGPL can be used, but a modified version offered as a network service must publish its source, so Proofmark should keep AGPL code in its open libraries and out of its private checker service. Code under the GPL 3.0 can be run as a service, but a product that contains it and is distributed to others must be offered with its source under the same license. Where a license was not visible in the sources, the table says ``check''. Without a license there is no permission to reuse the code, so a ``check'' entry can be read and learned from but not copied until its license is confirmed.
+
+\pmroom{196pt}
+\subsection{Law, tax and regulation}
+
+\begin{longtable}{>{\raggedright}p{3.13cm}>{\raggedright}p{4.74cm}>{\raggedright}p{1.32cm}>{\raggedright\arraybackslash}p{3.55cm}}
+\toprule
+\hd{Repository} & \hd{What it contains} & \hd{License} & \hd{Proofmark use} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{lexifina/lean-us-law} & US federal and state law in force in Lean 4. Includes the Illinois hospital licensing rules (77 Ill. Adm. Code 250). & CC0 & Starting point for Illinois healthcare and property rules. \\*
+Lexifina tax model & 2025 US income tax in Lean, validated against PolicyEngine US, Tax Calculator and UsTaxes; loophole search. & check & Template for validating a Lean model against existing calculators. \\
+\repo{than4213/lawlib} & Lean twin of PolicyEngine US: about 1,000 dated parameters and 700 formulas (tax, EITC, CTC, SNAP, SSI, ACA, Medicaid), as described when we first read it. The repository was no longer public on 21 December 2026, so these details could not be rechecked. & AGPL (to check) & Benefit eligibility stamps; keep in open library. \\
+\repo{haraldschilly/austrian-law-lean} & Parts of the Austrian civil code, including property and contract rules. & check & Model for structuring property law modules. \\
+\repo{dg996/dvns-law} & Statute formalization project in Lean. & check & Second design reference for statute layout. \\
+\repo{cedar-policy/cedar-spec} & AWS Cedar authorization language, with its semantics modeled and its validator proved sound in Lean. & Apache & Evidence that a large company uses Lean to specify and check the design of policy logic it runs. The production engine is separate Rust code, tested against the Lean model. \\
+Type Checked Compliance (arXiv 2604.01483) & Lean 4 guardrails for agentic financial systems. & paper & Design pattern for stamps on AI agent actions. \\
+MedLean & 2026 preprint: oncology guideline rules in a Lean 4 framework, audited with Z3. & check & Reference for clinical rule encoding. \\
+\repo{Pereste-Health/clinlean} & ClinLean: public treatment guidelines and FDA drug labels in Lean 4 and Z3. Its author calls it a research prototype, and its test cases were scored by its own criterion, not by independent clinicians. & Apache 2.0 & Rules that answer ``unknown'' when a test is missing; a quotation and a hash behind every rule. \\
+\repo{yangleicq/adaptcert} & AdaptCert: error rates of trials that may change course halfway, proved in Lean 4. Of 16 trials that its authors encoded, 12 were certified, seven of them only with added assumptions, reconstructed numbers or a narrower scope. & Apache 2.0 & Reference for the design of trials (Chapter~\ref{ch:trials}). \\
+StatClaim (arXiv 2611.30021) & Designs of studies as types and statistical claims as things to prove, for a list of supported designs. & paper & Second reference for the design of trials. \\
+\end{longtable}
+
+\pmroom{184pt}
+\subsection{Finance, markets and economics}
+
+\begin{longtable}{>{\raggedright}p{3.13cm}>{\raggedright}p{4.74cm}>{\raggedright}p{1.32cm}>{\raggedright\arraybackslash}p{3.55cm}}
+\toprule
+\hd{Repository} & \hd{What it contains} & \hd{License} & \hd{Proofmark use} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{formal-applied-math/mathfinlib}, formerly \repo{raphaelrrcoelho/formal-mathfin} & Verified mathematical finance: 1,485 recorded results on 23 December 2026, constructed Itô integral, binomial to Black Scholes convergence, faithfulness audit. & Apache & Pricing and actuarial stamps; its faithfulness audit is a model for expert signoff. \\*
+\repo{Mamboleano/lean4-amm-fees} & Automated market makers and fee rules in Lean. & check & Fee schedule stamps for exchanges. \\
+\repo{paradigmxyz/solidity-lean} & Formal Solidity semantics, engine of Paradigm's divergence challenge. & check & Smart contract stamps. \\
+\repo{lfglabs-dev/verity} & Verified compiler for Ethereum smart contracts, with per contract bridge theorems. & MIT & Reference architecture: one definition, executable and provable. \\
+\repo{gl-bowei/LeVer} & Autoformalization and verification of smart contracts (ACL 2026). & check & Datasets for training rule drafting prompts. \\
+\repo{nikhgarg/EconCSLib} & Cornell Tech library formalizing economics and computation papers, with artifacts to check statement fidelity. & check & Auction and matching stamps; fidelity artifacts as a template. \\
+\repo{formal-economics/formal-economics} & FormalEcon (Duke, MIT, Harvard, Yale, December 2026): Rubinstein's microeconomics lectures and four classic papers checked by AI agents, with an assumption record for every statement. & Apache 2.0 & Assumption records on every stamp; contract theory and persuasion results for negotiation rules. See Section~\ref{ch:formalecon}. \\*
+EconLib4 & Six layer economics library (finance, VCG, no regret learning), with about 210 proofs still open. & check & Mechanism design rules. \\
+\end{longtable}
+
+\pmroom{184pt}
+\subsection{Code, security and privacy}
+
+\begin{longtable}{>{\raggedright}p{3.14cm}>{\raggedright}p{4.77cm}>{\raggedright}p{1.26cm}>{\raggedright\arraybackslash}p{3.57cm}}
+\toprule
+\hd{Repository} & \hd{What it contains} & \hd{License} & \hd{Proofmark use} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{kim-em/lean-zip} & DEFLATE compression with a proved round trip, and the zlib, gzip and ZIP formats; built with AI agents, including Claude Code, in about two months. & Apache & Evidence that one person plus Claude can build a verified library. \\*
+\repo{leanprover/SampCert} & AWS verified differential privacy sampler. & Apache & Privacy stamps on data releases. \\
+\repo{Verified-zkEVM/rust-lean} & Selected Rust cryptographic primitives lifted into Lean and proved correct. & check & Future stamps on customer code. \\
+VCV-io & Framework for verified cryptographic proofs on Mathlib. & check & Background only. \\*
+TorchLean & Lean 4 framework for neural network specification and verification. & check & Future stamps on AI model behavior. \\
+\end{longtable}
+
+\pmroom{148pt}
+\subsection{Education}
+
+\begin{longtable}{>{\raggedright}p{3.14cm}>{\raggedright}p{4.77cm}>{\raggedright}p{1.26cm}>{\raggedright\arraybackslash}p{3.57cm}}
+\toprule
+\hd{Repository} & \hd{What it contains} & \hd{License} & \hd{Proofmark use} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{robertylewis/lean4-autograder-main} & Autograder for Lean assignments used in university courses. & check & Grading stamps. \\
+\repo{c0ppelius/lean-autograding} & Second autograding framework. & check & Alternative design. \\
+\repo{leanprover-community/lean4game} & The server that runs the Natural Number Game and other interactive courses. & GPL 3.0 & Credential stamps for completed courses. \\
+Lean courses & University courses taught with Lean. & n/a & Early customers for course credential stamps. \\
+\end{longtable}
+
+\pmroom{148pt}
+\subsection{Infrastructure and trust}
+
+\begin{longtable}{>{\raggedright}p{3.14cm}>{\raggedright}p{4.77cm}>{\raggedright}p{1.26cm}>{\raggedright\arraybackslash}p{3.57cm}}
+\toprule
+\hd{Tool} & \hd{What it does} & \hd{License} & \hd{Proofmark use} \\
+\midrule
+\endhead
+\pmcontinued{4}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{leanprover/lean4} & The language, compiler and kernel. & Apache & Core dependency. \\*
+\repo{leanprover-community/mathlib4} & Mathematics library: rationals, finite sets, probability. & Apache & Arithmetic and probability for ledgers. \\
+\repo{leanprover/comparator} & Replays proofs in a clean environment, checks that the statement is the one claimed, and checks axioms; now part of Lean itself as \texttt{lake comparator}. & Apache & Every proof or hybrid stamp is replayed before issue. \\
+\repo{digama0/lean4lean} & Lean kernel reimplemented in Lean, with parts of its correctness proved. & Apache & Second checker, not fully independent. \\
+Reservoir & Lean package registry. & n/a & Distribution of Proofmark libraries. \\
+Palomar & Registry of Lean verified mathematics. & n/a & Design model for the stamp registry. \\
+\repo{google-deepmind/formal-conjectures} & Lean statements of open conjectures. & Apache & Model for curating statements separate from proofs. \\
+Aristotle API (Harmonic) & Proof search and autoformalization, usage priced. & paid & Optional proof engine. \\
+AXLE API (Axiom) & Cloud Lean engine for verifying and manipulating proofs. & check & Optional proof engine. \\*
+Claude Code & Agentic coding assistant that writes and repairs Lean. & paid & Main drafting tool. \\
+\end{longtable}
+
+\pmroom{91pt}
+\subsection{New on X in late 2026}
+
+The pace of new Lean projects in the last months of 2026 was remarkable. The following were found by following X posts through Trendshift, Reservoir, arXiv and GitHub in December 2026.
+
+\begin{longtable}{>{\raggedright}p{4.44cm}>{\raggedright\arraybackslash}p{8.87cm}}
+\toprule
+\hd{Project} & \hd{What it shows} \\
+\midrule
+\endhead
+\pmcontinued{2}
+\endfoot
+\bottomrule
+\endlastfoot
+\repo{google-deepmind/formal-papers} & Public since early December 2026: AI generated Lean 4 formalizations of about 24,800 mathematics and computer science papers (project site, 21 December) across dozens of repositories sorted by period, Apache 2.0, proofs checked by the kernel with no sorry but some resting on cited results assumed as axioms, and per paper notes on difficulties in translating the paper into Lean. A sign that formalization can now run at industrial scale. \\*
+Proof carrying certificates for LLM pipelines (arXiv 2605.16407) & Lean 4 certificates for the deterministic computations around a language model: grounding, paraphrase stability and agent actions, with a sorry free axiom audit and a per call assurance card. The closest research analogue to Proofmark's AI stamps. \\
+\repo{AxiomMath/AgreeToDisagree} and EconLib & Axiom's Lean formalization of Aumann's agreement theorem, and EconLib, its planned economics library (Fortune, June 2026). \\
+\repo{NethermindEth/Clear}, \repo{EVMYulLean} & Interactive verification of Yul programs and an executable formal model of the Ethereum virtual machine in Lean. \\
+\repo{lunjiah/k-median-verification} & A corrected clustering theorem verified in Lean with an AI coding agent, with the paper proof and adversarial audit records. \\
+\repo{Th0rgal/turbo-lean} & Parallel build, verification and counterexample tooling for Lean, written in Rust: infrastructure for checking at scale. \\
+Leray Hopf in Lean & \repo{uda-lab/leray-hopf}: a Lean and Mathlib proof that Leray Hopf weak solutions of the unforced three dimensional incompressible Navier Stokes equations exist, on the periodic torus and on whole space, tested against separated variable functions. This is the classical result, not the open question of smooth solutions, and the package claims nothing about smoothness or uniqueness. Apache 2.0, on Reservoir. \\
+Lean Pool & A curated collection of completed formalization projects with search and documentation, alongside the Palomar registry. \\*
+Verified kernels & \texttt{con-leche}, a Lean checker released by the Lean FRO in late 2026 with a proof in Lean, under a set theory assumption, that it is consistent (Appendix~\ref{ch:trust}), and the Lean Kernel Arena collecting alternative kernel implementations. \\
+\end{longtable}
+
+Two patterns stand out. First, the line between research and infrastructure has blurred: libraries of tens of thousands of formalized papers, verified kernels and parallel checking tools are all public. Second, two groups arrived in 2026 at designs close to the one Proofmark proposes. Type checked compliance puts a deterministic Lean layer behind a probabilistic AI layer. The proof carrying certificates for LLM pipelines come with an axiom audit and a record of what was proved and what was assumed.
+
+\pmroom{136pt}
+\section{Sources to encode first}
+
+\begin{longtable}{>{\raggedright}p{5.19cm}>{\raggedright}p{2.84cm}>{\raggedright\arraybackslash}p{5.00cm}}
+\toprule
+\hd{Source} & \hd{Module} & \hd{Notes} \\
+\midrule
+\endhead
+\pmcontinued{3}
+\endfoot
+\bottomrule
+\endlastfoot
+Chicago Residential Landlord and Tenant Ordinance & Property & Deposits, interest, prohibited lease clauses, notices \\*
+Illinois Security Deposit Return Act & Property & Lessors of residential property; its own deadlines \\
+Illinois Conveyances Act & Property & Deeds, recording, notice \\
+Illinois Condominium Property Act & Property & Assessments, reserves, notices \\
+Chicago Zoning Ordinance & Property & Permitted uses by district \\
+Cook County Clerk recording data (formerly the Recorder of Deeds) & Property & Test data for title and lien stamps \\
+77 Ill. Adm. Code 250, Hospital Licensing & Health & Already in \repo{lean-us-law} \\
+Illinois Assisted Living and Shared Housing rules & Health & Training, staffing, resident agreements \\
+CMS requirements for long term care facilities (42 CFR Part 483, Subpart B) & Health & Federal survey requirements \\
+CMS interoperability and prior authorization rule & Health & 72 hour and 7 day decision limits \\
+Federal flammability standards for mattresses & Business & Product compliance \\
+FDA bed rail entrapment guidance & Business & Product compliance \\
+FDA and CPSC recall databases & Ledger & Evidence feeds \\*
+PolicyEngine US (\repo{lawlib}, its Lean twin, only if public again) & Health, Education & Benefit eligibility \\
+\end{longtable}

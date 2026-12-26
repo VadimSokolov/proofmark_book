@@ -1,0 +1,13 @@
+% deposit-days: drawing only; the caption and label stay in the chapter
+\begin{tikzpicture}
+\pmhbar{0}{22}{0.165}{Building A}{22}{pmmain}
+\pmhbar{1}{31}{0.165}{Building B}{31}{pmmain}
+\pmhbar{2}{58}{0.165}{Building C}{58}{pmmarked}
+\pmhbar{3}{26}{0.165}{Building D}{26}{pmmain}
+\pmhbar{4}{19}{0.165}{Building E}{19}{pmmain}
+\pmhbar{5}{41}{0.165}{Building F}{41}{pmmain}
+\draw[pmgrey,line width=0.75pt] (0,0.35) -- (0,-3.45);
+\draw[pmink,line width=0.9pt,dashed] (45*0.165,0.35) -- (45*0.165,-3.45);
+\node[anchor=south,font=\pmfb\fontseries{sb}\selectfont,text=pmink,inner sep=1pt] at (45*0.165,0.4) {45 day limit};
+\node[anchor=north west,font=\pmfc,text=pmgrey,inner sep=0pt] at (0,-3.58) {Average days to return \pmillus};
+\end{tikzpicture}
